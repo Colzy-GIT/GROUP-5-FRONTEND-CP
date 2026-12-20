@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NYSC Connect landlord messages">
+  <link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <title>Messages | NYSC Connect</title>
+  <link rel="stylesheet" href="landlord-messages.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+<svg class="msg-sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="m-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="m-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></symbol>
+  <symbol id="m-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.8"/><path d="m4 6 8 7 8-7"/></symbol>
+  <symbol id="m-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.2 8.5-8 11-4.8-2.5-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="m-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2c0-4.3 3.4-7 8-7s8 2.7 8 7v2"/></symbol>
+  <symbol id="m-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m10 2-.5 2.1-2.3 1-2-.9-2 3.4 1.6 1.6-.2 2.7-1.6 1.6 2 3.4 2-.8 2.3 1 .5 2.1h4l.5-2.1 2.3-1 2 .8 2-3.4-1.6-1.6.2-2.7 1.6-1.6-2-3.4-2 .9-2.3-1L14 2z"/></symbol>
+  <symbol id="m-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.2c.6-3.5 6-3.1 6 .5 0 2-3 2.6-3 4.5M12 18h.01"/></symbol>
+  <symbol id="m-logout" viewBox="0 0 24 24"><path d="M12 3H4v18h8M16 7l5 5-5 5M21 12H9"/></symbol>
+  <symbol id="m-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-2.5 8.5-2.5 8.5h17S18 14 18 8ZM10 21h4"/></symbol>
+  <symbol id="m-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="m-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="m-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="m-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="m-location" viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></symbol>
+  <symbol id="m-badge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
+  <symbol id="m-paperclip" viewBox="0 0 24 24"><path d="m8 11 6.8-6.8a4.2 4.2 0 0 1 6 6l-9.6 9.6a6 6 0 0 1-8.5-8.5l9.7-9.7" transform="translate(1 0) scale(.88)"/></symbol>
+  <symbol id="m-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1.6 2 6.4 2 8 0M8.5 9h.01M15.5 9h.01"/></symbol>
+  <symbol id="m-send" viewBox="0 0 24 24"><path d="m4 4 17 8-17 8 3.2-8L4 4Z"/><path d="M7.2 12H21"/></symbol>
+  <symbol id="m-warning" viewBox="0 0 24 24"><path d="m12 3 10 18H2z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="m-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
+  <symbol id="m-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v7M14 11v7"/></symbol>
+  <symbol id="m-pdf" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6zM14 2v6h5M9 13h7M9 17h6"/></symbol>
+  <symbol id="m-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 17 6-6 4 4 3-3 5 5"/></symbol>
+  <symbol id="m-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</defs></svg>
+<div class="msg-app">
+  <aside class="msg-sidebar" aria-label="Landlord navigation">
+    <a href="landlord.html" class="msg-brand nysc-brand-inline"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC<br>Connect</span></a>
+    <nav class="msg-nav" aria-label="Portal pages">
+      <a href="landlord-dashboard.html"><svg><use href="#m-grid"/></svg>Dashboard</a>
+      <a href="landlord-listings.html"><svg><use href="#m-home"/></svg>My Listings</a>
+      <a href="landlord-messages.html" class="is-active" aria-current="page"><svg><use href="#m-mail"/></svg>Messages</a>
+      <a href="landlord-verification-dashboard.html"><svg><use href="#m-shield"/></svg>Verification</a>
+      <a href="landlord-profile-overview.html"><svg><use href="#m-user"/></svg>Profile</a>
+      <button type="button" data-info="Settings"><svg><use href="#m-settings"/></svg>Settings</button>
+      <a href="landlord-support.html"><svg><use href="#m-help"/></svg>Support</a>
+    </nav>
+    <div class="msg-sidebar-bottom"><a class="msg-add" href="landlord-add-property.html"><svg><use href="#m-plus"/></svg>Add Listing</a><a class="msg-logout" href="landlord-login.html"><svg><use href="#m-logout"/></svg>Logout</a></div>
+  </aside>
+  <div class="msg-main">
+    <header class="msg-topbar"><nav aria-label="Breadcrumb"><a href="landlord-dashboard.html">Dashboard</a><span>›</span><strong>Messages</strong></nav><div class="msg-top-actions"><button id="msgNotifications" type="button" aria-label="Notifications"><svg><use href="#m-bell"/></svg><i aria-hidden="true"></i></button><button type="button" data-info="Support" aria-label="Help"><svg><use href="#m-help"/></svg></button><a href="landlord-profile-overview.html" class="msg-profile" aria-label="Landlord profile"><svg><use href="#m-user"/></svg></a></div></header>
+    <main class="msg-workspace" id="msgWorkspace" aria-label="Landlord messages">
+      <aside class="msg-conversation-list" aria-labelledby="msgListTitle">
+        <div class="msg-list-intro"><h1 id="msgListTitle">Messages</h1><p>Manage conversations<br>with prospective NYSC<br>corps members.</p></div>
+        <div class="msg-filter-tabs" role="group" aria-label="Filter messages"><button type="button" class="is-active" data-msg-filter="all" aria-pressed="true">All</button><button type="button" data-msg-filter="unread" aria-pressed="false">Unread</button><button type="button" data-msg-filter="recent" aria-pressed="false">Recent</button></div>
+        <div class="msg-threads" id="msgThreads" aria-live="polite"></div>
+      </aside>
+      <div class="msg-chat-area">
+        <section class="msg-conversation" aria-label="Selected conversation">
+          <header class="msg-chat-header"><button id="msgBack" class="msg-back" type="button" aria-label="Back to conversations"><svg><use href="#m-back"/></svg></button><div class="msg-chat-contact"><span class="msg-avatar" id="msgContactAvatar"></span><div><strong id="msgContactName"> </strong><small id="msgContactPresence"><span class="msg-online-dot"></span> Online</small></div></div><button id="msgInfoToggle" type="button" aria-label="Property details" title="Property details" class="msg-details-toggle"><svg><use href="#m-home"/></svg></button><div class="msg-menu-wrap"><button id="msgMenuToggle" type="button" aria-label="Conversation options" aria-expanded="false" aria-controls="msgMenu"><svg><use href="#m-more"/></svg></button><div id="msgMenu" class="msg-menu" hidden><button type="button" data-menu-action="report"><svg><use href="#m-warning"/></svg>Report Contact</button><button type="button" data-menu-action="block"><svg><use href="#m-block"/></svg><span id="msgBlockLabel">Block Contact</span></button><button type="button" data-menu-action="delete"><svg><use href="#m-trash"/></svg>Delete Chat</button></div></div></header>
+          <div id="msgChatScroll" class="msg-chat-scroll"><div id="msgPropertyReference" class="msg-property-ref"></div><div class="msg-today"><span>TODAY</span></div><div class="msg-bubbles" id="msgBubbles" aria-live="polite"></div></div>
+          <form id="msgComposer" class="msg-composer"><label for="msgFileInput" class="msg-attach" title="Attach file"><svg><use href="#m-paperclip"/></svg><span class="sr-only">Attach file</span></label><input id="msgFileInput" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden><div class="msg-message-field"><textarea id="msgText" aria-label="Message" rows="1" maxlength="2000" placeholder="Type a message..."></textarea><button id="msgEmojiToggle" type="button" aria-label="Choose emoji"><svg><use href="#m-smile"/></svg></button><div id="msgEmojiList" class="msg-emoji-list" hidden><button type="button">😊</button><button type="button">👍</button><button type="button">👋</button><button type="button">❤️</button><button type="button">🙏</button><button type="button">🎉</button></div><div id="msgAttachment" class="msg-attachment" hidden></div></div><button id="msgSend" class="msg-send" type="submit" aria-label="Send message"><svg><use href="#m-send"/></svg></button></form>
+        </section>
+        <aside class="msg-property-sidebar" id="msgPropertySidebar" aria-labelledby="msgPropertyHeading"><div class="msg-sidebar-head"><h2 id="msgPropertyHeading">PROPERTY DETAILS</h2><button type="button" id="msgCloseDetails" class="msg-details-close" aria-label="Close property details">×</button></div><div id="msgPropertyBody"></div><hr><section class="msg-shared"><h2>SHARED FILES</h2><div id="msgSharedFiles"></div><button id="msgViewAllFiles" class="msg-all-files" type="button">View All Files</button></section></aside>
+      </div>
+    </main>
+  </div>
+</div>
+<dialog id="msgDialog" class="msg-dialog" aria-labelledby="msgDialogTitle"><form id="msgDialogForm" method="dialog"><h2 id="msgDialogTitle">Information</h2><p id="msgDialogText"></p><div id="msgDialogFields"></div><div class="msg-dialog-actions"><button id="msgDialogCancel" value="cancel" type="button">Cancel</button><button id="msgDialogConfirm" value="confirm" type="submit">Continue</button></div></form></dialog>
+<script src="landlord-verification-ui.js"></script>
+<script src="landlord-messages.js"></script>
+</body>
+</html>

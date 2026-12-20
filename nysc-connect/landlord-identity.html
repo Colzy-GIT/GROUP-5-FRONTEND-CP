@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Landlord identity verification document upload for NYSC Connect.">
+  <title>Verify Your Identity | NYSC Connect Landlord</title>
+  <link rel="stylesheet" href="landlord-profile.css">
+  <link rel="stylesheet" href="landlord-identity.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+<div class="lp-shell lv-shell">
+  <aside class="lp-sidebar lv-sidebar" aria-label="Landlord onboarding steps">
+    <div class="lp-brand"><a class="nysc-brand-inline" href="landlord.html"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC Connect</span></a><small>Onboarding Progress</small></div>
+    <nav class="lp-steps lv-steps" aria-label="Onboarding progress">
+      <a href="landlord-profile.html" class="lp-step lv-complete"><span class="lv-step-icon lv-step-done" aria-hidden="true">✓</span>Create Profile</a>
+      <a href="landlord-identity.html" class="lp-step lp-step-current" aria-current="step"><span class="lp-step-indicator" aria-hidden="true"></span>Verify Identity</a>
+    </nav>
+    <div class="lp-help lv-help"><strong>Need Help?</strong><p>Our support team can assist with the verification process.</p><button type="button" id="lvSupport">Contact Support</button></div>
+    <nav class="lv-side-footer" aria-label="Help links"><a href="#" data-lv-info="support">ⓘ &nbsp;Support</a><a href="#" data-lv-info="faq">ⓘ &nbsp;FAQ</a></nav>
+  </aside>
+  <div class="lp-main-area lv-main-area">
+    <header class="lp-topbar lv-topbar">
+      <div><h1>Verify Your Identity</h1><p>Upload the required documents to complete landlord verification.</p></div>
+      <div class="lp-top-actions">
+        <button type="button" id="lvNotifications" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10 21h4"/></svg></button>
+        <button type="button" id="lvSettings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.5-2.4 1a8 8 0 0 0-2.1-1.2L14 3h-4l-.4 2.5A8 8 0 0 0 7.5 6.7l-2.4-1-2 3.5 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.5 2.4-1a8 8 0 0 0 2.1 1.2L10 21h4l.4-2.5a8 8 0 0 0 2.1-1.2l2.4 1 2-3.5-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg></button>
+        <button type="button" class="lp-account" id="lvAccount" aria-label="Account options" title="Account options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+      </div>
+    </header>
+    <main class="lv-content" id="mainContent">
+      <div class="lv-layout">
+        <div class="lv-form-column">
+          <form id="lvVerificationForm" novalidate>
+            <section class="lv-form-card" aria-label="Landlord identity documents">
+              <section class="lv-section" aria-labelledby="lvDocumentHeading">
+                <h2 id="lvDocumentHeading">1. Upload Valid ID</h2>
+                <p class="lv-desc">Upload a valid government-issued identification document.</p>
+                <p class="lv-subhead">Accepted Documents:</p>
+                <ul class="lv-document-types">
+                  <li><span class="lv-mini-check" aria-hidden="true">✓</span> National Identity Card</li>
+                  <li><span class="lv-mini-check" aria-hidden="true">✓</span> Driver's License</li>
+                  <li><span class="lv-mini-check" aria-hidden="true">✓</span> International Passport</li>
+                  <li><span class="lv-mini-check" aria-hidden="true">✓</span> Permanent Voter's Card</li>
+                </ul>
+                <div class="lv-id-drop" id="lvIdDrop" tabindex="0" role="button" aria-label="Choose a government ID file, or drag and drop">
+                  <span class="lv-file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4M9 16h6m-3-3v6"/></svg></span>
+                  <span class="lv-picker-look">Choose File</span>
+                  <span class="lv-id-hint">Accepted formats: JPG, PNG, PDF. Maximum size: 10MB</span>
+                  <span class="lv-file-name" id="lvIdName" aria-live="polite"></span>
+                </div>
+                <input type="file" id="lvIdFile" name="identityDocument" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf" hidden>
+                <p class="lv-error" id="lvIdError" role="alert"></p>
+              </section>
+              <section class="lv-section lv-selfie-section" aria-labelledby="lvSelfieHeading">
+                <h2 id="lvSelfieHeading">2. Take or Upload Selfie</h2>
+                <p class="lv-desc">Take a clear selfie so we can verify that your identity matches your uploaded ID.</p>
+                <button type="button" class="lv-open-camera" id="lvOpenCamera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="14" r="3"/></svg> Take Selfie with Camera <span aria-hidden="true">→</span></button>
+                <div class="lv-selfie-drop" id="lvSelfieDrop" tabindex="0" role="button" aria-label="Choose a selfie photo, or drag and drop">
+                  <span class="lv-camera-circle" id="lvSelfiePreview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h3v12H3z"/><circle cx="11.5" cy="14" r="3.5"/><path d="M21 2v7m-3.5-3.5h7"/></svg></span>
+                  <span class="lv-picker-look" id="lvSelfieBtnLabel">Upload Selfie</span>
+                  <span class="lv-selfie-hint">Ensure your face is clearly visible with good lighting.</span>
+                  <span class="lv-file-name" id="lvSelfieName" aria-live="polite"></span>
+                </div>
+                <input type="file" id="lvSelfieFile" name="selfie" accept="image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
+                <p class="lv-error" id="lvSelfieError" role="alert"></p>
+              </section>
+              <section class="lv-requirements" aria-labelledby="lvRequirementHeading">
+                <h3 id="lvRequirementHeading">VERIFICATION REQUIREMENTS</h3>
+                <div class="lv-requirements-grid">
+                  <div class="lv-requirement" id="lvReqId"><span class="lv-req-symbol" aria-hidden="true">○</span><span>Upload a valid government-issued ID.</span></div>
+                  <div class="lv-requirement" id="lvReqSelfie"><span class="lv-req-symbol" aria-hidden="true">○</span><span>Upload a clear selfie.</span></div>
+                  <label class="lv-requirement lv-req-check"><input type="checkbox" id="lvMatch" name="identityMatch"><span>Ensure your profile information matches your ID.</span></label>
+                  <div class="lv-requirement lv-requirement-note"><span class="lv-req-info" aria-hidden="true">ⓘ</span><span>Review time will be confirmed after submission.</span></div>
+                </div>
+                <p class="lv-error" id="lvMatchError" role="alert"></p>
+              </section>
+            </section>
+            <div class="lv-actions"><a href="landlord-profile.html" class="lv-back" id="lvBack">Back</a><button class="lv-submit" id="lvSubmit" type="submit">Submit Verification <span aria-hidden="true">→</span></button></div>
+            <p class="lv-privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Check that your ID and selfie are clear and match your profile details.</p>
+          </form>
+        </div>
+        <aside class="lv-aside" aria-label="Identity verification information">
+          <section class="lv-info-card lv-why"><h2>Why Verify Your Identity?</h2><ul><li><span aria-hidden="true">✺</span>Build trust with NYSC corps members.</li><li><span aria-hidden="true">⬡</span>Protect landlords and tenants.</li><li><span aria-hidden="true">☆</span>Access verified listing status.</li><li><span aria-hidden="true">◉</span>Improve listing visibility.</li></ul></section>
+          <section class="lv-info-card lv-tips"><h2>◉ &nbsp;Verification Tips</h2><ul><li><span aria-hidden="true">▤</span>Upload original documents only.</li><li><span aria-hidden="true">◉</span>Ensure documents are readable.</li><li><span aria-hidden="true">☀</span>Avoid blurry images.</li><li><span aria-hidden="true">◉</span>Ensure your selfie matches your ID.</li></ul></section>
+          <section class="lv-info-card lv-protected"><h2><span class="lv-protect-icon" aria-hidden="true">✓</span>Document Checklist</h2><p>Make sure your identification is readable, all details are visible and your selfie matches your profile.</p></section>
+        </aside>
+      </div>
+    </main>
+    <footer aria-label="NYSC Connect footer" class="lp-footer"><div class="lp-footer-grid"><div class="lp-footer-brand"><a href="index.html"><img alt="NYSC Connect logo" height="26" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" width="23"/> NYSC Connect</a><p>Helping corps members find home,<br/>community and confidence throughout<br/>their service year.</p></div><div><h2>PRODUCT</h2><a href="index.html">Find Accommodation</a><a href="community.html">Community</a><a href="community.html">Explore Your Area</a><a href="index.html">NYSC Guide</a><a href="landlord.html">For Landlords</a></div><div><h2>COMPANY</h2><a href="index.html">About Us</a><a href="index.html">Blog</a><a href="index.html">Careers</a></div><div><h2>SUPPORT</h2><a data-lp-info="help" href="#">Help Center</a><a data-lp-info="contact" href="#">Contact Us</a><a data-lp-info="privacy" href="#">Privacy Policy</a><a data-lp-info="terms" href="#">Terms of Service</a></div><div><h2>CONNECT</h2><a class="lp-footer-pill" data-lp-info="app" href="#">📱 Download App</a><a class="lp-footer-pill" href="landlord.html">🤝 For Landlords</a></div></div><div class="lp-footer-bottom"><span>© 2026 NYSC Connect. All rights reserved.</span><span>Made with ♥ for Nigerian Corps Members</span></div></footer>
+  </div>
+</div>
+<div class="lv-selfie-overlay" id="lvSelfieOverlay" hidden role="dialog" aria-modal="true" aria-label="Take a selfie">
+  <iframe id="lvSelfieFrame" title="Take a selfie" allow="camera"></iframe>
+</div>
+<dialog class="lv-dialog" id="lvDialog" aria-labelledby="lvDialogTitle" aria-describedby="lvDialogMessage"><div class="lv-dialog-icon" aria-hidden="true">✓</div><h2 id="lvDialogTitle">Document Upload</h2><p id="lvDialogMessage"></p><button id="lvDialogClose" type="button">Got it</button></dialog>
+<script src="landlord-identity.js"></script>
+</body>
+</html>

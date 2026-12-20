@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Post - NYSC Connect</title>
+<link rel="stylesheet" href="community.css">
+<link rel="stylesheet" href="create.css">
+<link rel="stylesheet" href="create-form.css">
+<link rel="stylesheet" href="nysc-brand.css">
+<script defer src="member-chat-links.js"></script>
+<script defer src="member-notification-state.js"></script>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+        <span class="logo-text"><strong>NYSC</strong> Connect</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="member-home.html" class="nav-link">Home</a>
+        <a href="member-search.html" class="nav-link">Find Accommodation</a>
+        <a href="community.html" class="nav-link is-active" aria-current="page">Community</a>
+        <a href="community.html" class="nav-link">Explore</a>
+        <a href="landlord.html" class="nav-link">Landlord</a>
+        <a href="index.html" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <a href="member-messages.html" class="icon-btn" aria-label="Messages">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <line x1="8" y1="10" x2="8.01" y2="10"/>
+            <line x1="12" y1="10" x2="12.01" y2="10"/>
+            <line x1="16" y1="10" x2="16.01" y2="10"/>
+          </svg>
+          <span class="badge-dot" hidden></span>
+        </a>
+        <a href="member-notifications.html" class="icon-btn" aria-label="Notifications" data-notification-bell>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </a>
+        <div class="user-chip">
+          <span class="user-avatar" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+            </svg>
+          </span>
+          <span class="user-text">
+            <span class="user-name" id="userName">Sarah David</span><br>
+            <span class="user-role">Corps Member</span>
+          </span>
+        </div>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== COMMUNITY LAYOUT ===== -->
+  <div class="community-layout create-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>My communities</h2>
+      <ul class="my-list" id="myList"></ul>
+
+      <nav class="side-actions" aria-label="Community shortcuts">
+        <a href="create-post-form.html" class="side-item is-active" id="createPostLink" aria-current="page">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>
+            </svg>
+          </span>
+          <span class="side-text">Create Post</span>
+        </a>
+        <a href="community.html" class="side-item">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+          <span class="side-text">Explore Communities</span>
+        </a>
+        <a href="saved-posts.html" class="side-item">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </span>
+          <span class="side-text">Saved posts</span>
+        </a>
+      </nav>
+
+      <div class="why-card">
+        <h3>Why join your LGA Community?</h3>
+        <ul>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <line x1="12" y1="20" x2="12.01" y2="20"/>
+              </svg>
+            </span>
+            Connect with corps members
+          </li>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+            </span>
+            Share updates instantly
+          </li>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            Get help &amp; Support
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="community-main form-main">
+      <div class="form-card">
+        <h1>Create Post</h1>
+
+        <form id="postForm" novalidate autocomplete="off">
+
+          <div class="field">
+            <label for="postTitle">Title</label>
+            <input type="text" class="text-input" id="postTitle" maxlength="120" placeholder="What’s on your mind?">
+            <p class="field-error" id="titleError" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="communitySelect">Community</label>
+            <div class="community-select">
+              <span id="selectCrest"></span>
+              <select id="communitySelect"></select>
+              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" id="contentLabel">Post Content</span>
+            <div class="toolbar" role="toolbar" aria-label="Text formatting">
+              <button type="button" class="fmt-btn is-bold" data-cmd="bold" aria-label="Bold" title="Bold">B</button>
+              <button type="button" class="fmt-btn is-italic" data-cmd="italic" aria-label="Italic" title="Italic">I</button>
+              <button type="button" class="fmt-btn is-underline" data-cmd="underline" aria-label="Underline" title="Underline">U</button>
+              <button type="button" class="fmt-btn" id="linkBtn" aria-label="Add a link" title="Add a link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+              </button>
+              <button type="button" class="fmt-btn poll-btn" id="pollBtn" aria-label="Add a poll" title="Add a poll">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="6" y1="20" x2="6" y2="14"/>
+                  <line x1="12" y1="20" x2="12" y2="8"/>
+                  <line x1="18" y1="20" x2="18" y2="12"/>
+                </svg>
+                <span class="poll-dot"></span>
+              </button>
+              <span class="toolbar-note" id="toolbarNote" role="status"></span>
+            </div>
+
+            <div class="editor-wrap" id="editorWrap">
+              <div class="editor" id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="contentLabel" data-placeholder="Tell us what’s on your mind?" data-empty="true"></div>
+              <span class="counter" id="counter">0 - 1000</span>
+            </div>
+            <p class="field-error" id="contentError" role="alert"></p>
+          </div>
+
+          <div class="upload-card">
+            <div class="upload-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="9" cy="9" r="2"/>
+                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+              </svg>
+              Upload Images
+            </div>
+
+            <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload images. Drag and drop, or press Enter to choose files.">
+              <span class="drop-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/>
+                  <path d="M12 12v9"/>
+                  <path d="m16 16-4-4-4 4"/>
+                </svg>
+              </span>
+              <span class="drop-title">Drag and drop images</span>
+              <span class="drop-hint">Support JPG, PNG files. Max 5MB per file.</span>
+            </div>
+            <input type="file" id="fileInput" accept="image/jpeg,image/png" multiple hidden>
+
+            <p class="field-error" id="imageError" role="alert"></p>
+            <div class="previews" id="previews"></div>
+          </div>
+
+          <div class="field">
+            <label for="tagInput">Tags (Optional)</label>
+            <div class="tags-box" id="tagsBox">
+              <span id="tagChips"></span>
+              <input type="text" id="tagInput" maxlength="24" placeholder="Add Tags" aria-describedby="tagHelp">
+            </div>
+            <p class="field-error" id="tagError" role="alert"></p>
+            <span id="tagHelp" hidden>Press Enter or comma to add a tag. Up to 5 tags.</span>
+          </div>
+
+          <p class="form-error" id="formError" role="alert"></p>
+          <div class="form-actions">
+            <button type="submit" class="btn-post" id="postBtn">Post</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+
+  <div class="notice-overlay" id="noticeOverlay" hidden>
+    <div class="notice-modal" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-describedby="noticeMessage">
+      <div class="notice-icon-wrap" aria-hidden="true">
+        <div class="notice-icon-ring">
+          <div class="notice-icon-core">!</div>
+        </div>
+      </div>
+      <h2 class="notice-title" id="noticeTitle">Notice</h2>
+      <p class="notice-message" id="noticeMessage">Please enter a text before posting your comment.</p>
+      <button type="button" class="notice-btn" id="noticeDismiss">Got it</button>
+      <p class="notice-hint">Press Enter or click button to dismiss</p>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-footer">
+          <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+          <span class="logo-text"><strong>NYSC</strong> Connect</span>
+        </a>
+        <p>Helping corps members find home, community and confidence throughout their service year.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>PRODUCT</h4>
+        <a href="index.html">Find Accommodation</a>
+        <a href="community.html">Community</a>
+        <a href="community.html">Explore Your Area</a>
+        <a href="landlord.html">For Landlords</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <a href="index.html">About Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>SUPPORT</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer-col footer-connect">
+        <h4>CONNECT</h4>
+        <a href="#" class="btn btn-footer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2"/>
+            <line x1="11" y1="18" x2="13" y2="18"/>
+          </svg>
+          Download App
+        </a>
+        <a href="landlord.html" class="btn btn-footer">🤝 For Landlords</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 NYSC Connect. All rights reserved.</p>
+      <p>Made with ♥ for Nigerian Corps Members</p>
+    </div>
+  </footer>
+
+  <script src="community-data.js"></script>
+  <script src="feed-data.js"></script>
+  <script>
+    /* ===== Mobile nav ===== */
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      navToggle.classList.toggle("is-open", isOpen);
+      navToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    mainNav.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("is-open");
+        navToggle.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* ===== Which community, and who is signed in ===== */
+    const allCommunities = [...COMMUNITIES, ...LGA_COMMUNITIES];
+    const params = new URLSearchParams(window.location.search);
+    const current = allCommunities.find((c) => c.id === params.get("c")) || COMMUNITIES[0];
+
+    let userName = "Sarah David";
+    try {
+      userName = localStorage.getItem("nyscUserName") || userName;
+    } catch (err) {
+      /* storage blocked, keep the sample name */
+    }
+    document.getElementById("userName").textContent = userName;
+    document.getElementById("createPostLink").href = `create-post-form.html?c=${current.id}`;
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function crestHtml(community) {
+      const src = community.image || PLACEHOLDER_IMAGE;
+      return `<span class="crest" aria-hidden="true"><img src="${src}" alt="" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMAGE}'"></span>`;
+    }
+
+    /* ===== My communities (left side) and the community picker ===== */
+    const STORAGE_KEY = "nyscJoinedCommunities";
+
+    function readJoined() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function myCommunities() {
+      const ids = [...DEFAULT_MINE];
+      readJoined().forEach((id) => { if (!ids.includes(id)) ids.push(id); });
+      return ids.map((id) => allCommunities.find((c) => c.id === id)).filter(Boolean);
+    }
+
+    document.getElementById("myList").innerHTML = myCommunities()
+      .map((c) => `
+        <li>
+          <a href="community-feed.html?c=${c.id}" class="${c.id === current.id ? "is-active" : ""}">
+            ${crestHtml(c)}
+            <span>${escapeHtml(c.name)}</span>
+            <span class="my-dot"></span>
+          </a>
+        </li>`)
+      .join("");
+
+    const communitySelect = document.getElementById("communitySelect");
+    const selectCrest = document.getElementById("selectCrest");
+
+    /* The community you came from is always in the list, even if you have not joined it */
+    const pickable = myCommunities();
+    if (!pickable.some((c) => c.id === current.id)) pickable.unshift(current);
+
+    communitySelect.innerHTML = pickable
+      .map((c) => `<option value="${c.id}" ${c.id === current.id ? "selected" : ""}>${escapeHtml(c.name)}</option>`)
+      .join("");
+
+    function showSelectedCrest() {
+      const chosen = allCommunities.find((c) => c.id === communitySelect.value) || current;
+      selectCrest.innerHTML = crestHtml(chosen);
+    }
+    communitySelect.addEventListener("change", showSelectedCrest);
+    showSelectedCrest();
+
+    /* ===== The writing area ===== */
+    const editor = document.getElementById("editor");
+    const editorWrap = document.getElementById("editorWrap");
+    const counter = document.getElementById("counter");
+    const contentError = document.getElementById("contentError");
+    const toolbarNote = document.getElementById("toolbarNote");
+    const MAX_CHARS = 1000;
+    let noteTimer = null;
+
+    function say(message) {
+      toolbarNote.textContent = message;
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => { toolbarNote.textContent = ""; }, 2600);
+    }
+
+    function textLength() {
+      return editor.textContent.length;
+    }
+
+    function updateEditorState() {
+      const length = textLength();
+      editor.dataset.empty = length === 0 ? "true" : "false";
+      counter.textContent = `${length} - ${MAX_CHARS}`;
+      counter.classList.toggle("is-over", length > MAX_CHARS);
+    }
+
+    editor.addEventListener("input", () => {
+      /* A leftover empty line is not content */
+      if (editor.textContent === "" && editor.innerHTML !== "") editor.innerHTML = "";
+      updateEditorState();
+      editorWrap.classList.remove("has-error");
+      contentError.textContent = "";
+    });
+
+    /* Pasting keeps only plain text, so no outside styling comes along */
+    editor.addEventListener("paste", (e) => {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData("text/plain");
+      if (document.execCommand) document.execCommand("insertText", false, text);
+      else editor.textContent += text;
+      updateEditorState();
+    });
+
+    /* Bold, italic and underline buttons. mousedown is stopped so the selection is kept. */
+    document.querySelectorAll(".fmt-btn[data-cmd]").forEach((button) => {
+      button.addEventListener("mousedown", (e) => e.preventDefault());
+      button.addEventListener("click", () => {
+        editor.focus();
+        if (document.execCommand) document.execCommand(button.dataset.cmd, false, null);
+        refreshFormatButtons();
+      });
+    });
+
+    function refreshFormatButtons() {
+      document.querySelectorAll(".fmt-btn[data-cmd]").forEach((button) => {
+        let on = false;
+        try {
+          on = document.queryCommandState ? document.queryCommandState(button.dataset.cmd) : false;
+        } catch (err) {
+          on = false;
+        }
+        button.classList.toggle("is-on", on);
+      });
+    }
+    document.addEventListener("selectionchange", () => {
+      if (document.activeElement === editor) refreshFormatButtons();
+    });
+
+    function cleanLink(raw) {
+      let url = String(raw || "").trim();
+      if (!url) return "";
+      if (/^(javascript|data|vbscript|file):/i.test(url)) return "";
+      if (!/^(https?:\/\/|mailto:)/i.test(url)) url = "https://" + url;
+      return /^(https?:\/\/|mailto:)\S+$/i.test(url) ? url : "";
+    }
+
+    const linkBtn = document.getElementById("linkBtn");
+    linkBtn.addEventListener("mousedown", (e) => e.preventDefault());
+    linkBtn.addEventListener("click", () => {
+      editor.focus();
+      const url = cleanLink(window.prompt("Paste the link address", "https://"));
+      if (!url) return;
+
+      const selection = window.getSelection ? window.getSelection() : null;
+      const hasSelection = selection && selection.toString().length > 0;
+      if (!document.execCommand) return;
+
+      if (hasSelection) document.execCommand("createLink", false, url);
+      else document.execCommand("insertHTML", false, `<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>`);
+      updateEditorState();
+    });
+
+    /* The poll button carries what you have written over to the poll page */
+    document.getElementById("pollBtn").addEventListener("click", () => {
+      const title = postTitle.value.trim();
+      const body = plainText(sanitizeHtml(editor.innerHTML)).trim();
+      try {
+        sessionStorage.setItem("nyscDraft", JSON.stringify({
+          text: [title, body].filter(Boolean).join("\n\n"),
+          tags: [...tags]
+        }));
+      } catch (err) {
+        /* storage blocked, the poll page just starts empty */
+      }
+      window.location.href = `create-post-poll.html?c=${communitySelect.value}`;
+    });
+
+    /* Keeps only a few safe tags (bold, italic, underline, links and line breaks).
+       Everything else in the writing area is turned into plain text. */
+    function sanitizeHtml(dirty) {
+      const doc = new DOMParser().parseFromString(`<body>${dirty}</body>`, "text/html");
+      const simple = { B: "b", STRONG: "b", I: "i", EM: "i", U: "u" };
+
+      function clean(node) {
+        let out = "";
+        node.childNodes.forEach((child) => {
+          if (child.nodeType === 3) {
+            out += escapeHtml(child.textContent);
+            return;
+          }
+          if (child.nodeType !== 1) return;
+
+          const tag = child.tagName;
+          if (tag === "SCRIPT" || tag === "STYLE") return;
+
+          const inner = clean(child);
+          if (simple[tag]) {
+            out += `<${simple[tag]}>${inner}</${simple[tag]}>`;
+          } else if (tag === "BR") {
+            out += "<br>";
+          } else if (tag === "A") {
+            const href = child.getAttribute("href") || "";
+            out += /^(https?:\/\/|mailto:)\S+$/i.test(href)
+              ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+              : inner;
+          } else if (tag === "DIV" || tag === "P") {
+            out += inner + "<br>";
+          } else {
+            out += inner;
+          }
+        });
+        return out;
+      }
+
+      return clean(doc.body).replace(/(<br>)+$/, "");
+    }
+
+    function plainText(html) {
+      return new DOMParser().parseFromString(html.replace(/<br>/g, "\n"), "text/html").body.textContent;
+    }
+
+    /* ===== Images ===== */
+    const MAX_IMAGES = 4;
+    const MAX_BYTES = 5 * 1024 * 1024;
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("fileInput");
+    const imageError = document.getElementById("imageError");
+    const previews = document.getElementById("previews");
+    let images = [];
+
+    /* Reads a picture and shrinks it so it can be kept in the browser until you have a backend */
+    function toDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const longest = Math.max(img.width, img.height) || 1;
+            const scale = Math.min(1, 1200 / longest);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext && canvas.getContext("2d");
+            if (!ctx) {
+              resolve(reader.result);
+              return;
+            }
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.75));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPreviews() {
+      previews.innerHTML = images
+        .map((src, i) => `
+          <div class="preview">
+            <img src="${src}" alt="Picture ${i + 1}">
+            <button type="button" data-remove="${i}" aria-label="Remove picture ${i + 1}">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>`)
+        .join("");
+    }
+
+    previews.addEventListener("click", (e) => {
+      const button = e.target.closest("[data-remove]");
+      if (!button) return;
+      images.splice(Number(button.dataset.remove), 1);
+      imageError.textContent = "";
+      renderPreviews();
+    });
+
+    async function addFiles(fileList) {
+      imageError.textContent = "";
+      const problems = [];
+
+      for (const file of Array.from(fileList)) {
+        if (!/^image\/(jpeg|png)$/.test(file.type)) {
+          problems.push(`${file.name} is not a JPG or PNG file.`);
+        } else if (file.size > MAX_BYTES) {
+          problems.push(`${file.name} is bigger than 5MB.`);
+        } else if (images.length >= MAX_IMAGES) {
+          problems.push(`You can add up to ${MAX_IMAGES} images.`);
+          break;
+        } else {
+          try {
+            images.push(await toDataUrl(file));
+          } catch (err) {
+            problems.push(`We could not read ${file.name}.`);
+          }
+        }
+      }
+
+      renderPreviews();
+      imageError.textContent = problems.join(" ");
+    }
+
+    dropZone.addEventListener("click", () => fileInput.click());
+    dropZone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+    fileInput.addEventListener("change", () => {
+      addFiles(fileInput.files);
+      fileInput.value = "";
+    });
+    ["dragenter", "dragover"].forEach((name) => {
+      dropZone.addEventListener(name, (e) => {
+        e.preventDefault();
+        dropZone.classList.add("is-over");
+      });
+    });
+    ["dragleave", "drop"].forEach((name) => {
+      dropZone.addEventListener(name, (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("is-over");
+      });
+    });
+    dropZone.addEventListener("drop", (e) => {
+      if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+    });
+
+    /* ===== Tags ===== */
+    const MAX_TAGS = 5;
+    const tagsBox = document.getElementById("tagsBox");
+    const tagInput = document.getElementById("tagInput");
+    const tagChips = document.getElementById("tagChips");
+    const tagError = document.getElementById("tagError");
+    let tags = [];
+
+    function renderTags() {
+      tagChips.innerHTML = tags
+        .map((t, i) => `<span class="tag-chip">${escapeHtml(t)}<button type="button" data-remove-tag="${i}" aria-label="Remove tag ${escapeHtml(t)}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></span>`)
+        .join(" ");
+    }
+
+    function addTag(raw) {
+      const clean = String(raw).replace(/^#+/, "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 20);
+      if (!clean) return;
+      if (tags.some((t) => t.toLowerCase() === clean.toLowerCase())) return;
+      if (tags.length >= MAX_TAGS) {
+        tagError.textContent = `You can add up to ${MAX_TAGS} tags.`;
+        return;
+      }
+      tagError.textContent = "";
+      tags.push(clean);
+      renderTags();
+    }
+
+    tagsBox.addEventListener("click", (e) => {
+      const remove = e.target.closest("[data-remove-tag]");
+      if (remove) {
+        tags.splice(Number(remove.dataset.removeTag), 1);
+        tagError.textContent = "";
+        renderTags();
+        return;
+      }
+      tagInput.focus();
+    });
+
+    tagInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === ",") {
+        e.preventDefault();
+        addTag(tagInput.value);
+        tagInput.value = "";
+      } else if (e.key === "Backspace" && tagInput.value === "" && tags.length) {
+        tags.pop();
+        renderTags();
+      }
+    });
+    tagInput.addEventListener("blur", () => {
+      addTag(tagInput.value);
+      tagInput.value = "";
+    });
+
+    /* ===== Notice modal ===== */
+    const noticeOverlay = document.getElementById("noticeOverlay");
+    const noticeDismiss = document.getElementById("noticeDismiss");
+    let noticeReturnFocus = null;
+
+    function openNotice(message, focusTarget) {
+      noticeReturnFocus = focusTarget || null;
+      document.getElementById("noticeMessage").textContent = message;
+      noticeOverlay.hidden = false;
+      document.body.classList.add("modal-open");
+      requestAnimationFrame(() => noticeDismiss.focus());
+    }
+
+    function closeNotice() {
+      noticeOverlay.hidden = true;
+      document.body.classList.remove("modal-open");
+      if (noticeReturnFocus && typeof noticeReturnFocus.focus === "function") {
+        noticeReturnFocus.focus();
+      }
+    }
+
+    noticeDismiss.addEventListener("click", closeNotice);
+    noticeOverlay.addEventListener("click", (e) => {
+      if (e.target === noticeOverlay) closeNotice();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (noticeOverlay.hidden) return;
+      if (e.key === "Enter" || e.key === "Escape") {
+        e.preventDefault();
+        closeNotice();
+      }
+    });
+
+    /* ===== Posting ===== */
+    const postForm = document.getElementById("postForm");
+    const postTitle = document.getElementById("postTitle");
+    const titleError = document.getElementById("titleError");
+    const formError = document.getElementById("formError");
+    const MY_POSTS_KEY = "nyscMyPosts";
+
+    postTitle.addEventListener("input", () => {
+      postTitle.classList.remove("has-error");
+      titleError.textContent = "";
+    });
+
+    function readAllMyPosts() {
+      try {
+        return JSON.parse(localStorage.getItem(MY_POSTS_KEY)) || {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    postForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formError.textContent = "";
+
+      const title = postTitle.value.trim();
+      const html = sanitizeHtml(editor.innerHTML);
+      const text = plainText(html).trim();
+      let valid = true;
+
+      if (title.length < 3) {
+        postTitle.classList.add("has-error");
+        titleError.textContent = "Give your post a title of at least 3 characters.";
+        valid = false;
+      }
+
+      if (!text) {
+        editorWrap.classList.add("has-error");
+        contentError.textContent = "";
+        openNotice("Please enter a text before posting your comment.", editor);
+        valid = false;
+      } else if (text.length > MAX_CHARS) {
+        editorWrap.classList.add("has-error");
+        const over = text.length - MAX_CHARS;
+        contentError.textContent = `Your post is ${over} ${over === 1 ? "character" : "characters"} over the ${MAX_CHARS} limit.`;
+        valid = false;
+      }
+
+      if (!valid) {
+        (postTitle.classList.contains("has-error") ? postTitle : editor).focus();
+        return;
+      }
+
+      addTag(tagInput.value);
+      tagInput.value = "";
+
+      const communityId = communitySelect.value;
+      const post = {
+        id: `${communityId}-mine-${Date.now()}`,
+        author: userName,
+        time: "Just now",
+        tag: "",
+        tags: [...tags],
+        title,
+        text,
+        html,
+        images: [...images],
+        votes: 0,
+        comments: 0,
+        avatar: MY_AVATAR
+      };
+
+      /* Placeholder: a real backend must save the post, and its pictures, here */
+      const all = readAllMyPosts();
+      all[communityId] = [post, ...(all[communityId] || [])];
+
+      try {
+        localStorage.setItem(MY_POSTS_KEY, JSON.stringify(all));
+      } catch (err) {
+        formError.textContent = images.length
+          ? "There is not enough browser storage for these pictures. Remove one and try again."
+          : "Your post could not be saved. Please try again.";
+        return;
+      }
+
+      document.getElementById("postBtn").disabled = true;
+      window.location.href = `community-feed.html?c=${communityId}`;
+    });
+
+    updateEditorState();
+  </script>
+</body>
+</html>

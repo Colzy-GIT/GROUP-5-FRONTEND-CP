@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Add and manage a property on NYSC Connect">
+<title id="apDocumentTitle">Add New Property | NYSC Connect</title>
+<link rel="stylesheet" href="landlord-dashboard.css">
+<link rel="stylesheet" href="landlord-add-property.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+<svg class="ap-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="ap-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="ap-building" viewBox="0 0 24 24"><path d="M3 21V8l8-5 8 5v13M8 21v-7h6v7M19 9l2 1v11H3"/></symbol>
+<symbol id="ap-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6 8 7 8-7"/></symbol>
+<symbol id="ap-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.2 8.5-8 11-4.8-2.5-8-11V5z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="ap-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2c0-4 3.3-7 8-7s8 3 8 7v2"/></symbol>
+<symbol id="ap-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.2c.6-3.5 6-3.1 6 .5 0 2-3 2.6-3 4.5M12 18h.01"/></symbol>
+<symbol id="ap-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M10 2h4l.5 2.3 2 .9 2-.9 2 3.6-1.7 1.5v3.1l1.7 1.5-2 3.6-2-.9-2 .9L14 21h-4l-.5-2.4-2-.9-2 .9-2-3.6 1.7-1.5v-3.1L3.5 8.9l2-3.6 2 .9 2-.9z"/></symbol>
+<symbol id="ap-logout" viewBox="0 0 24 24"><path d="M12 3H4v18h8M16 7l5 5-5 5M21 12H9"/></symbol>
+<symbol id="ap-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-2.5 8.5-2.5 8.5h17S18 14 18 8ZM10 21h4"/></symbol>
+<symbol id="ap-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10H3zM9 21v-7h6v7"/></symbol>
+<symbol id="ap-bed" viewBox="0 0 24 24"><path d="M3 4v16M21 20V9a3 3 0 0 0-3-3H9a3 3 0 0 0-3 3v11M3 17h18M6 10h15M6 14h15"/><path d="M6 9h5v4H6zM11 9h6v4h-6z"/></symbol>
+<symbol id="ap-bath" viewBox="0 0 24 24"><path d="M3 12h18v3a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6v-3ZM6 21l-1 2M18 21l1 2M7 12V5a3 3 0 0 1 6 0M10 5h4M11 7v2"/></symbol>
+<symbol id="ap-pin" viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></symbol>
+<symbol id="ap-camera" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="ap-cloud" viewBox="0 0 24 24"><path d="M7 19H6a4 4 0 0 1-.4-8A6.5 6.5 0 0 1 18 9.5 4.5 4.5 0 0 1 18 19H7zM12 21V12m-4 4 4-4 4 4"/></symbol>
+<symbol id="ap-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 12h7M9 16h7"/></symbol>
+<symbol id="ap-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="ap-save" viewBox="0 0 24 24"><path d="M5 3h12l3 3v15H4V3h1zm3 0v6h8V3M8 21v-8h8v8"/></symbol>
+<symbol id="ap-next" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="ap-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v7M14 11v7"/></symbol>
+<symbol id="ap-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1 1-2 1.5-2 3M12 18h.01"/></symbol>
+</defs></svg>
+<div class="ld-app ap-app">
+<aside class="ld-sidebar ap-sidebar" aria-label="Landlord navigation">
+  <a class="ld-brand nysc-brand-inline" href="landlord.html"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC<br>Connect</span></a>
+  <nav class="ld-side-nav" aria-label="Landlord sections">
+    <a href="landlord-dashboard.html" class="ld-nav-link"><svg><use href="#ap-grid"/></svg>Dashboard</a>
+    <a href="landlord-listings.html" class="ld-nav-link is-active" aria-current="page"><svg><use href="#ap-building"/></svg>My Listings</a>
+    <a href="landlord-messages.html" class="ld-nav-link"><svg><use href="#ap-mail"/></svg>Messages</a>
+    <a href="landlord-verification-dashboard.html" class="ld-nav-link"><svg><use href="#ap-shield"/></svg>Verification</a>
+    <a href="landlord-profile-overview.html" class="ld-nav-link"><svg><use href="#ap-user"/></svg>Profile</a>
+    <button class="ld-nav-link" type="button" data-ap-info="Settings"><svg><use href="#ap-settings"/></svg>Settings</button>
+    <a class="ld-nav-link" href="landlord-support.html"><svg><use href="#ap-help"/></svg>Support</a>
+  </nav>
+  <a class="ld-nav-link ld-logout" href="landlord-login.html"><svg><use href="#ap-logout"/></svg>Logout</a>
+</aside>
+<div class="ld-main ap-main">
+  <header class="ap-topbar">
+    <div><a href="landlord-listings.html" class="ap-breadcrumb">My Listings</a><span class="ap-breadcrumb-sep">›</span><strong id="apModeBreadcrumb">Add New Property</strong></div>
+    <div class="ap-account"><button class="ap-icon-btn" type="button" id="apNotifications" aria-label="Notifications"><svg><use href="#ap-bell"/></svg></button><span class="ap-account-name"><b id="apUsername">David</b><small data-landlord-verification><span data-verification-label>Pending verification</span></small></span><span class="ap-avatar"><svg><use href="#ap-user"/></svg></span></div>
+  </header>
+  <main class="ap-content">
+    <div class="ap-page-head"><div><h1 id="apPageTitle">Add New Property</h1><p id="apPageDescription">Create a property listing for NYSC corps members across Nigeria.</p></div><div class="ap-head-actions"><button id="apSaveDraft" class="ap-btn ap-btn-light" type="button"><svg><use href="#ap-save"/></svg> Save as Draft</button><button id="apPublish" class="ap-btn ap-btn-primary" type="button">Publish Listing <svg><use href="#ap-next"/></svg></button></div></div>
+    <div class="ap-layout">
+      <form id="apForm" class="ap-form-column" novalidate>
+        <section class="ap-section" aria-labelledby="apDetailsHeading"><div class="ap-section-title"><span class="ap-section-icon mint"><svg><use href="#ap-home"/></svg></span><div><h2 id="apDetailsHeading">Property Details</h2><p>Key specifications and core lease parameters</p></div></div><div class="ap-fields">
+          <label class="ap-field"><span class="ap-field-heading"><span>Property Name <em>*</em></span><small>Shown as main headline</small></span><input id="apTitle" name="title" maxlength="120" placeholder="e.g. Spacious 2 Bedroom Flat in Maitama" required></label>
+          <div class="ap-field-grid"><label class="ap-field"><span>Property Type <em>*</em></span><select id="apType" required><option value="">Select property type</option><option value="self-contained">Self-contained</option><option value="flat">2 Bedroom Flat</option><option value="executive">3+ Bed Executive</option><option value="shared">Shared Apartment</option></select></label><label class="ap-field"><span>Listing Type <em>*</em></span><select id="apListingType" required><option value="">Select listing type</option><option value="Entire Apartment">Entire Apartment</option><option value="Private Room">Private Room</option><option value="Shared Space">Shared Space</option></select></label></div>
+          <div class="ap-field-grid"><label class="ap-field"><span>Number of Available Units <em>*</em></span><select id="apUnits" required><option value="">Select units</option><option value="1">1 Unit available</option><option value="2">2 Units available</option><option value="3">3 Units available</option><option value="4">4 Units available</option><option value="5">5 Units available</option><option value="10">10 Units available</option></select></label><fieldset class="ap-field ap-suitable"><legend>Suitable For <em>*</em></legend><div class="ap-choice"><label><input type="radio" name="suitable" value="Male only"><span>Male only</span></label><label><input type="radio" name="suitable" value="Female only"><span>Female only</span></label><label><input type="radio" name="suitable" value="Anybody"><span>Anybody</span></label></div></fieldset></div>
+          <div class="ap-spec-grid" aria-label="Accommodation features">
+            <label class="ap-field"><span>Bedrooms <em>*</em></span><select id="apBeds" required><option value="">Select bedrooms</option><option value="0">Studio (0 bedrooms)</option><option value="1">1 Bedroom</option><option value="2">2 Bedrooms</option><option value="3">3 Bedrooms</option><option value="4">4 Bedrooms</option><option value="5">5 Bedrooms</option><option value="6">6 Bedrooms</option><option value="7">7 Bedrooms</option><option value="8">8 Bedrooms</option><option value="9">9 Bedrooms</option><option value="10">10 Bedrooms</option></select></label>
+            <label class="ap-field"><span>Bathrooms <em>*</em></span><select id="apBaths" required><option value="">Select bathrooms</option><option value="1">1 Bathroom</option><option value="2">2 Bathrooms</option><option value="3">3 Bathrooms</option><option value="4">4 Bathrooms</option><option value="5">5 Bathrooms</option><option value="6">6 Bathrooms</option><option value="7">7 Bathrooms</option><option value="8">8 Bathrooms</option><option value="9">9 Bathrooms</option><option value="10">10 Bathrooms</option></select></label>
+            <label class="ap-field"><span>Security <em>*</em></span><select id="apSecurity" required><option value="">Select security</option><option value="Gated">Gated</option><option value="Gated + Guard">Gated + Guard</option><option value="Security Guard">Security Guard</option><option value="CCTV">CCTV</option><option value="Access Controlled">Access Controlled</option><option value="Not Gated">Not Gated</option></select></label>
+          </div>
+          <label class="ap-field ap-rent-field"><span class="ap-rent-line"><span>Annual Rent Price (₦ / year) <em>*</em></span><small class="ap-rent-guidance">↗ NYSC Market Recommended: ₦400k - ₦650k</small></span><span class="ap-rent-input"><input type="number" id="apPrice" min="1" max="100000000000" step="1000" inputmode="numeric" placeholder="e.g. 500000" required><span>per annum</span></span></label>
+        </div></section>
+        <section class="ap-section" aria-labelledby="apLocationHeading"><div class="ap-section-title"><span class="ap-section-icon purple"><svg><use href="#ap-pin"/></svg></span><div><h2 id="apLocationHeading">Location Information</h2><p>Accurate proximity to PPA and safe landmarks increases corps member matches</p></div></div><div class="ap-fields">
+          <label class="ap-field"><span>Exact Property Address <em>*</em></span><input id="apAddress" maxlength="200" required placeholder="Plot number, street and district"></label>
+          <div class="ap-field-grid"><label class="ap-field"><span>Closest Landmark <em>*</em></span><input id="apLandmark" maxlength="120" required placeholder="e.g. Near NYSC Secretariat"></label><label class="ap-field"><span>Area / Neighbourhood <em>*</em></span><input id="apNeighbourhood" maxlength="120" required placeholder="e.g. Maitama District"></label></div>
+          <div class="ap-field-grid"><label class="ap-field"><span>State <em>*</em></span><select id="apState" required><option value="">Select state / FCT</option></select></label><label class="ap-field"><span>Local Government Area (LGA) <em>*</em></span><select id="apArea" required disabled><option value="">Select LGA / area</option></select></label></div>
+        </div></section>
+        <section class="ap-section" aria-labelledby="apMediaHeading"><div class="ap-section-title"><span class="ap-section-icon mint"><svg><use href="#ap-camera"/></svg></span><div><h2 id="apMediaHeading">Photos &amp; Media <em>*</em></h2><p>Listings with 4+ real photos rent 3x faster to posting corps members</p></div><span class="ap-photo-count" id="apPhotoCount">0 / 10 Uploaded</span></div><div class="ap-fields">
+          <div class="ap-drop" id="apDrop" tabindex="0" aria-label="Photo and video upload area; paste a screenshot here"><input type="file" id="apMediaFiles" multiple accept="image/jpeg,image/png,image/webp,video/mp4" aria-describedby="apMediaHint"><svg><use href="#ap-cloud"/></svg><strong>Drag &amp; drop photos or virtual tour videos</strong><span id="apMediaHint">Supports JPG, PNG, WebP and MP4. Up to 50 MB total</span><div class="ap-browse-row"><button class="ap-btn ap-btn-browse" type="button" id="apBrowse">Browse Files</button><span>or paste screenshot</span></div></div>
+          <label class="ap-field ap-url"><span>Property photo URL (optional)</span><input id="apPhotoUrl" type="url" placeholder="https://your-image-host.com/property.jpg" autocomplete="off"><small>Alternatively, add a direct image link. The first photograph becomes the cover.</small></label>
+          <div id="apUrlTagHost" class="ap-url-tag" hidden></div>
+          <div class="ap-thumb-grid" id="apThumbnails" aria-live="polite"></div>
+          <p class="ap-inline-error" id="apMediaError" role="alert"></p>
+        </div></section>
+        <section class="ap-section ap-legal-section" aria-labelledby="apLegalHeading">
+          <div class="ap-section-title ap-legal-heading"><span class="ap-section-icon orange"><svg><use href="#ap-shield"/></svg></span><div><h2 id="apLegalHeading">Proof of Ownership &amp; Legal Authority</h2><p>Confidential review by the NYSC Housing Compliance Unit</p></div><span class="ap-landlord-badge" data-landlord-verification><svg aria-hidden="true" data-verification-icon hidden><use href="#ap-shield"/></svg><span data-verification-label>Pending verification</span></span></div>
+          <div class="ap-fields"><div class="ap-proof">
+            <span class="ap-proof-icon"><svg><use href="#ap-shield"/></svg></span>
+            <div class="ap-proof-copy"><strong>Attach Certificate of Ownership or Authority</strong>
+              <p>Upload Deed of Conveyance, Certificate of Occupancy (C of O), Land Purchase Receipt, or Tenancy Power of Attorney. Files remain strictly encrypted and confidential.</p>
+              <div class="ap-proof-meta"><span><svg aria-hidden="true"><use href="#ap-shield"/></svg>256-bit Encrypted</span><span class="ap-proof-divider" aria-hidden="true">•</span><span>PDF, JPG, PNG up to 15MB</span></div>
+              <span id="apProofName" class="ap-proof-name" aria-live="polite"></span>
+            </div>
+            <input id="apProof" type="file" accept="application/pdf,image/jpeg,image/png" class="ap-hidden-file">
+            <button id="apProofButton" type="button" class="ap-btn ap-btn-primary ap-proof-btn"><svg aria-hidden="true"><use href="#ap-next"/></svg>Attach Legal Document</button>
+          </div></div>
+        </section>
+        <section class="ap-section" aria-labelledby="apDescHeading"><div class="ap-section-title"><span class="ap-section-icon mint"><svg><use href="#ap-file"/></svg></span><div><h2 id="apDescHeading">Property Description</h2><p>Describe amenities, water, security, electricity, and closeness to Corps camp/PPA</p></div><span class="ap-desc-count" id="apDescCount">0 / 500</span></div><div class="ap-fields"><label class="ap-field"><span class="ap-visually-hidden">Property Description</span><textarea id="apDescription" maxlength="500" rows="5" placeholder="Describe the accommodation, amenities and what makes it suitable for corps members"></textarea></label><div class="ap-description-footer"><div class="ap-description-flags"><span id="apProximityFlag" class="ap-desc-flag">○ Proximity mentioned</span><span id="apUtilitiesFlag" class="ap-desc-flag">○ Utilities detailed</span></div><small id="apAutosaveStatus" aria-live="polite">Not saved yet</small></div></div></section>
+        <p class="ap-form-error" id="apFormError" role="alert" tabindex="-1"></p>
+      </form>
+      <aside class="ap-right" aria-label="Listing preview and progress">
+        <section class="ap-preview-card"><div class="ap-side-title"><strong><span class="ap-dot"></span> LIVE LISTING PREVIEW</strong><span class="ap-signal">● ●</span></div><div class="ap-preview-body"><div class="ap-cover"><img id="apCoverImg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="Illustrative interior photograph" referrerpolicy="no-referrer"><div class="ap-cover-label"><span class="ap-cover-verified" id="apPreviewVerified" hidden><svg aria-hidden="true"><use href="#ap-shield"/></svg>Verified</span><span class="ap-cover-availability">Available</span></div><div class="ap-cover-rent">ANNUAL RENT<strong id="apPreviewRent">₦0 <small>/year</small></strong></div></div><h3 id="apPreviewTitle">Your property name</h3><p class="ap-preview-location"><svg><use href="#ap-pin"/></svg><span id="apPreviewLocation">Select a location</span></p><div class="ap-preview-details"><span><svg aria-hidden="true"><use href="#ap-bed"/></svg><b id="apPreviewBeds">Bed</b></span><span><svg aria-hidden="true"><use href="#ap-bath"/></svg><b id="apPreviewBaths">Bath</b></span><span><svg aria-hidden="true"><use href="#ap-shield"/></svg><b id="apPreviewSecurity">Security</b></span></div><div class="ap-preview-foot"><span class="ap-estate-manager"><b>EM</b> Estate Manager</span><span id="apPreviewStatus">Inspection not arranged</span></div></div></section>
+        <section class="ap-progress-card"><div class="ap-progress-title"><strong>COMPLETION PROGRESS</strong><b id="apProgressPercent">0%</b></div><div class="ap-progress-track" role="progressbar" aria-label="Listing completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="apProgressBar"><span id="apProgressFill"></span></div><ul id="apChecklist"><li data-check="property"><span class="ap-checkmark">○</span>Property Information <small>Pending</small></li><li data-check="location"><span class="ap-checkmark">○</span>Location Details <small>Pending</small></li><li data-check="media"><span class="ap-checkmark">○</span><span id="apImagesChecklistLabel">High-Res Images (0)</span> <small>Pending</small></li><li data-check="pricing"><span class="ap-checkmark">○</span>Pricing &amp; Rental Terms <small>Pending</small></li><li data-check="description"><span class="ap-checkmark">○</span>Property Description <small>Pending</small></li><li data-check="proof"><span class="ap-checkmark">○</span>Verification Documents <small>Pending</small></li></ul></section>
+        <section class="ap-tips" aria-labelledby="apTipsHeading">
+          <h2 id="apTipsHeading"><svg aria-hidden="true"><use href="#ap-shield"/></svg> Verification Tips</h2>
+          <ul class="ap-tips-list">
+            <li><svg aria-hidden="true"><use href="#ap-check"/></svg><span>Upload official property proof (Deed, C of O, or Tenancy Agreement) for expedited review.</span></li>
+            <li><svg aria-hidden="true"><use href="#ap-check"/></svg><span>Ensure the property landmark matches official NYSC community zoning maps.</span></li>
+            <li><svg aria-hidden="true"><use href="#ap-check"/></svg><span>High-quality, bright photos increase corps member inquiries by over 40%.</span></li>
+          </ul>
+          <div class="ap-tips-time">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div><strong>Verification:</strong><span>24 – 48 business hours</span></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</div>
+<dialog id="apNotice" class="ap-modal" aria-labelledby="apNoticeTitle"><h2 id="apNoticeTitle"></h2><p id="apNoticeMessage"></p><div class="ap-notice-actions"><button type="button" class="ap-btn ap-btn-light" id="apNoticeClose">Continue editing</button><a class="ap-btn ap-btn-primary" id="apGoListings" href="landlord-listings.html">Go to My Listings</a></div></dialog>
+<script src="landlord-verification-ui.js"></script>
+<script src="landlord-add-property.js"></script>
+</body>
+</html>

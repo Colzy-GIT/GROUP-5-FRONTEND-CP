@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listing Details | NYSC Connect</title>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+<link rel="stylesheet" href="member-home.css">
+<link rel="stylesheet" href="member-listings.css">
+<link rel="stylesheet" href="member-listing-details.css">
+<link rel="stylesheet" href="nysc-brand.css">
+<script defer src="member-listing-details.js"></script>
+<script defer src="member-chat-links.js"></script>
+<script defer src="member-notification-state.js"></script>
+</head>
+<body>
+<svg class="mh-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mh-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/></symbol>
+    <symbol id="mh-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-4 7 4v12M9 21v-7h6v7M9 11h.01M15 11h.01"/></symbol>
+    <symbol id="mh-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5z"/></symbol>
+    <symbol id="mh-community" viewBox="0 0 24 24"><circle cx="8" cy="6" r="2.2"/><circle cx="17" cy="17" r="2.2"/><circle cx="5" cy="18" r="2.2"/><path d="M10 7.3 16 15M7 16l1-7"/></symbol>
+    <symbol id="mh-message" viewBox="0 0 24 24"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v10a2.5 2.5 0 0 1-2.5 2.5H7z"/><path d="M8 9h8M8 13h5"/></symbol>
+    <symbol id="mh-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="mh-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></symbol>
+    <symbol id="mh-settings" viewBox="0 0 24 24"><path d="M10 2h4l.7 2.4 2 1.2 2.4-.5 2 3.5-1.6 1.9v2.4l1.6 1.9-2 3.5-2.4-.5-2 1.2L14 22h-4l-.7-2.4-2-1.2-2.4.5-2-3.5 1.6-1.9v-2.4L2.9 9.2l2-3.5 2.4.5 2-1.2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="mh-logout" viewBox="0 0 24 24"><path d="M10 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h6M13 7l5 5-5 5M7 12h11"/></symbol>
+    <symbol id="mh-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="mh-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></symbol>
+    <symbol id="mh-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="mh-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></symbol>
+    <symbol id="mh-heart" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="mh-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="mh-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5.2-3.3 8.7-8 11-4.7-2.3-8-5.8-8-11V5z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="mh-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="mh-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="mh-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="mh-play" viewBox="0 0 24 24"><path d="m9 6 10 6-10 6z"/></symbol>
+    <symbol id="mh-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="ml-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.5 7.5V19l-3-1.5v-5L4 5z"/></symbol>
+    <symbol id="mh-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="mp-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.9 7.5-4.7M8.2 13.2l7.5 4.6"/></symbol>
+  <symbol id="mp-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="mp-bed" viewBox="0 0 24 24"><path d="M3 19v-8m18 8v-8M3 16h18M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M3 11h18M7 8h4m2 0h4"/></symbol>
+  <symbol id="mp-bath" viewBox="0 0 24 24"><path d="M3 12h18v2a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6v-2zm4-1V5a3 3 0 0 1 6 0m-3 3h5M6 20v2m12-2v2"/></symbol>
+  <symbol id="mp-drop" viewBox="0 0 24 24"><path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13zM9 16a3.5 3.5 0 0 0 3 3.5"/></symbol>
+  <symbol id="mp-bolt" viewBox="0 0 24 24"><path d="m13 2-8 11h7l-1 9 8-11h-7z"/></symbol>
+  <symbol id="mp-parking" viewBox="0 0 24 24"><path d="M7 21V3h6a5 5 0 0 1 0 10H7"/></symbol>
+  <symbol id="mp-flag" viewBox="0 0 24 24"><path d="M5 22V3m0 1c5-3 9 3 15 0v11c-6 3-10-3-15 0"/></symbol>
+  <symbol id="mp-chevron-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+  <symbol id="mp-chevron-right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+  <symbol id="mp-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m4 18 6-6 4 4 2-2 4 4"/></symbol>
+  </svg>
+<div class="mh-shell mp-shell" id="mhShell">
+  <aside class="mh-sidebar ml-sidebar mp-sidebar" id="mhSidebar" aria-label="Main navigation">
+    <a class="mh-brand" href="member-home.html" aria-label="NYSC Connect Home"><img class="mh-brand-mark" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" decoding="async"><span class="mh-brand-words"><strong>NYSC</strong><small>CONNECT</small></span></a>
+    <nav class="mh-nav" aria-label="Member sections">
+      <a class="mh-nav-link is-active" data-nav="home" href="member-home.html"><svg class="mh-icon"><use href="#mh-home"/></svg><span>Home</span></a>
+      <a class="mh-nav-link" data-nav="accommodation" href="member-search.html"><svg class="mh-icon"><use href="#mh-building"/></svg><span>Accommodation</span></a>
+      <a class="mh-nav-link mp-explore" href="member-listings.html"><svg class="mh-icon"><use href="#mh-compass"/></svg><span>Explore</span></a>
+      <a class="mh-nav-link" href="community.html"><svg class="mh-icon"><use href="#mh-community"/></svg><span>Community</span></a>
+      <a href="member-messages.html" class="mh-nav-link"><svg class="mh-icon"><use href="#mh-message"/></svg><span>Messages</span></a>
+      <a href="member-notifications.html" class="mh-nav-link"><svg class="mh-icon"><use href="#mh-bell"/></svg><span>Notifications</span></a>
+      <a class="mh-nav-link" href="profile-setup.html"><svg class="mh-icon"><use href="#mh-user"/></svg><span>Profile</span></a>
+      <button type="button" class="mh-nav-link" data-feature="Settings"><svg class="mh-icon"><use href="#mh-settings"/></svg><span>Settings</span></button>
+    </nav>
+    <a class="mh-logout" href="login.html"><svg class="mh-icon"><use href="#mh-logout"/></svg><span>Logout</span></a>
+  </aside>
+  <button type="button" class="mh-screen-cover" id="mhCover" aria-label="Close navigation" hidden></button>
+  <div class="mh-workspace ml-workspace mp-workspace">
+    <header class="ml-topbar mp-topbar">
+      <div class="ml-top-left"><button id="mhOpenMenu" class="mh-menu-button" type="button" aria-label="Open navigation" aria-controls="mhSidebar" aria-expanded="false"><svg class="mh-icon"><use href="#mh-menu"/></svg></button><a class="ml-back" href="member-listings.html" aria-label="Back to Listings"><svg class="mh-icon"><use href="#mh-arrow"/></svg></a><h1>Listings</h1></div>
+      <div class="ml-top-right mp-top-actions">
+        <button type="button" class="ml-icon-button" id="mpShare" aria-label="Share listing"><svg class="mh-icon"><use href="#mp-share"/></svg></button>
+        <div class="mp-menu-wrap"><button type="button" class="ml-icon-button mp-dots-button" id="mpMore" aria-label="Listing options" aria-expanded="false" aria-controls="mpMoreMenu"><svg class="mh-icon"><use href="#mp-dots"/></svg></button><div class="mp-more-menu" id="mpMoreMenu" hidden><button type="button" id="mpMenuSave"><svg class="mh-icon"><use href="#mh-heart"/></svg><span>Save Listing</span></button><button type="button" id="mpReport"><svg class="mh-icon"><use href="#mp-flag"/></svg><span>Report Listing</span></button></div></div>
+        <a href="member-notifications.html" class="ml-icon-button" aria-label="Notifications" data-notification-bell><svg class="mh-icon"><use href="#mh-bell"/></svg></a><a class="ml-avatar mp-avatar" href="profile-setup.html" aria-label="Profile"><svg class="mh-icon"><use href="#mh-user"/></svg></a>
+      </div>
+    </header>
+    <main class="mp-main" id="mpMain">
+      <section class="mp-empty" id="mpEmpty" aria-live="polite"><svg class="mh-icon"><use href="#mp-image"/></svg><h2>Listing unavailable</h2><p>This property is no longer available, or its information has not been loaded.</p><a href="member-listings.html">Back to Listings</a></section>
+      <div class="mp-content" id="mpContent" hidden>
+        <div class="mp-left">
+          <div class="mp-gallery" id="mpGallery">
+            <img id="mpPhoto" alt="Property photograph" src="" loading="eager">
+            <div class="mp-photo-fallback" id="mpPhotoFallback" hidden><svg class="mh-icon"><use href="#mp-image"/></svg></div>
+            <button id="mpPrevPhoto" class="mp-gallery-arrow is-prev" type="button" aria-label="Previous photograph"><svg class="mh-icon"><use href="#mp-chevron-left"/></svg></button>
+            <button id="mpNextPhoto" class="mp-gallery-arrow is-next" type="button" aria-label="Next photograph"><svg class="mh-icon"><use href="#mp-chevron-right"/></svg></button>
+            <div class="mp-gallery-progress"><span id="mpGalleryTrack"></span></div>
+            <span class="mp-counter" id="mpPhotoCounter">1/1</span>
+          </div>
+          <section class="mp-summary mp-box">
+            <h2 id="mpTitle">Royal Lodge</h2>
+            <div class="mp-location"><svg class="mh-icon"><use href="#mh-pin"/></svg><span id="mpLocation">Ikeja, Lagos</span></div>
+            <div class="mp-status"><span id="mpVerifiedBadge" class="mp-chip"><svg class="mh-icon"><use href="#mh-check"/></svg>Verified Listing</span><span class="mp-chip"><span class="mp-dot"></span>Available for Rent</span></div>
+            <div class="mp-price"><strong id="mpPrice">₦80,000</strong><span> / year</span></div>
+          </section>
+          <section class="mp-specs mp-box" aria-label="Property details"><div class="mp-spec"><span class="mp-spec-icon"><svg class="mh-icon"><use href="#mp-bed"/></svg></span><span id="mpBedrooms">1 Bedroom</span></div><div class="mp-spec"><span class="mp-spec-icon"><svg class="mh-icon"><use href="#mp-bath"/></svg></span><span id="mpBathrooms">1 Bathroom</span></div><div class="mp-spec"><span class="mp-spec-icon"><svg class="mh-icon"><use href="#mh-building"/></svg></span><span id="mpType">Self Contain</span></div></section>
+          <section class="mp-about mp-box"><h2>About this property</h2><p id="mpDescription"></p></section>
+          <section class="mp-amenities mp-box"><h2>Amenities <svg class="mh-icon"><use href="#mh-chevron"/></svg></h2><div class="mp-amenity-grid" id="mpAmenities"></div></section>
+        </div>
+        <aside class="mp-right mp-box" aria-label="Property contact">
+          <h2 id="mpRightTitle">Royal Lodge</h2>
+          <div class="mp-location"><svg class="mh-icon"><use href="#mh-pin"/></svg><span id="mpRightLocation">Ikeja, Lagos</span></div>
+          <div class="mp-price"><strong id="mpRightPrice">₦80,000</strong><span> / year</span></div>
+          <div class="mp-right-divider"></div>
+          <button type="button" class="mp-contact" id="mpContact">Contact Landlord</button>
+          <button type="button" class="mp-save" id="mpSave">Save Listings</button>
+          <p class="mp-safety"><svg class="mh-icon"><use href="#mh-shield"/></svg><span id="mpSafetyText">Always ensure you view the property in person before making any payments.</span></p>
+          <a class="mp-landlord-link" id="mpLandlordProfile" href="member-landlord-profile.html" hidden><svg class="mh-icon"><use href="#mh-user"/></svg>View Landlord Profile</a>
+        </aside>
+      </div>
+    </main>
+    <div id="mpToast" class="mp-toast" role="status" hidden></div>
+  </div>
+</div>
+<dialog id="mpDialog" class="mh-dialog mp-dialog" aria-labelledby="mpDialogTitle"><div class="mh-dialog-head"><h2 id="mpDialogTitle"></h2><button type="button" id="mpDialogClose" aria-label="Close"><svg class="mh-icon"><use href="#mh-close"/></svg></button></div><div id="mpDialogBody"></div></dialog>
+</body>
+</html>

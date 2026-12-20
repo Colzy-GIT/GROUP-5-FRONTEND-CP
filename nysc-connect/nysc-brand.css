@@ -1,0 +1,42 @@
+/* Shared official NYSC Connect logo, updated December 2026. */
+/* The external image contains the icon only; keep each page's existing wordmark text. */
+a.nysc-brand-inline { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; text-decoration: none; }
+.nysc-brand-inline .nysc-brand-symbol { width: 36px; height: 42px; min-width: 0; max-width: none; flex: 0 0 auto; object-fit: contain; display: block; }
+.nysc-brand-inline .nysc-brand-wordmark { display: inline-block; line-height: 1.12; }
+/* Compact headings and mobile layouts retain their original proportions. */
+.msg-brand.nysc-brand-inline .nysc-brand-symbol,
+.po-brand.nysc-brand-inline .nysc-brand-symbol,
+.ml-brand.nysc-brand-inline .nysc-brand-symbol,
+.su-brand.nysc-brand-inline .nysc-brand-symbol { width: 32px; height: 38px; }
+.signup-brand.nysc-brand-inline .nysc-brand-symbol { width: 30px; height: 35px; }
+.signup-info-brand.nysc-brand-inline .nysc-brand-symbol { width: 23px; height: 28px; }
+.lp-brand a.nysc-brand-inline .nysc-brand-symbol { width: 27px; height: 32px; }
+.lp-brand a.nysc-brand-inline .nysc-brand-wordmark { font-size: 16px; }
+/* Do not expose the verification dashboard's hidden mobile header on desktop. */
+.vd-mobile-brand.nysc-brand-inline { display: none; }
+.vd-mobile-brand .nysc-brand-symbol { width: 22px; height: 26px; }
+@media (max-width: 760px) {
+  .nysc-brand-inline .nysc-brand-symbol { width: 28px; height: 33px; }
+  .msg-brand.nysc-brand-inline .nysc-brand-symbol { width: 25px; height: 30px; }
+}
+
+/* Preserve the shape of the original symbol in the member sidebar and footer. */
+.mh-brand-mark, .mh-footer-mark { object-fit: contain; display: block; }
+/* Onboarding sidebars have a compact width: keep the new symbol and subtitle inside. */
+.lp-brand { flex-wrap: wrap; }
+
+/* The same unread indicator is used across the member portal and community. */
+[data-notification-bell] { position: relative; }
+[data-notification-bell].has-unread::after {
+  content: "";
+  position: absolute;
+  top: 10%;
+  right: 12%;
+  width: 6px;
+  height: 6px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #db1519;
+  box-sizing: content-box;
+  pointer-events: none;
+}

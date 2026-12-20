@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home and Accommodation | NYSC Connect</title>
+  <link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <link rel="stylesheet" href="member-home.css">
+  <script src="nigeria-locations.js" defer></script>
+  <script src="member-home.js" defer></script>
+<link rel="stylesheet" href="nysc-brand.css">
+<script defer src="member-chat-links.js"></script>
+<script defer src="member-notification-state.js"></script>
+</head>
+<body>
+  <svg class="mh-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mh-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/></symbol>
+    <symbol id="mh-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-4 7 4v12M9 21v-7h6v7M9 11h.01M15 11h.01"/></symbol>
+    <symbol id="mh-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5z"/></symbol>
+    <symbol id="mh-community" viewBox="0 0 24 24"><circle cx="8" cy="6" r="2.2"/><circle cx="17" cy="17" r="2.2"/><circle cx="5" cy="18" r="2.2"/><path d="M10 7.3 16 15M7 16l1-7"/></symbol>
+    <symbol id="mh-message" viewBox="0 0 24 24"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v10a2.5 2.5 0 0 1-2.5 2.5H7z"/><path d="M8 9h8M8 13h5"/></symbol>
+    <symbol id="mh-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="mh-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></symbol>
+    <symbol id="mh-settings" viewBox="0 0 24 24"><path d="M10 2h4l.7 2.4 2 1.2 2.4-.5 2 3.5-1.6 1.9v2.4l1.6 1.9-2 3.5-2.4-.5-2 1.2L14 22h-4l-.7-2.4-2-1.2-2.4.5-2-3.5 1.6-1.9v-2.4L2.9 9.2l2-3.5 2.4.5 2-1.2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="mh-logout" viewBox="0 0 24 24"><path d="M10 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h6M13 7l5 5-5 5M7 12h11"/></symbol>
+    <symbol id="mh-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="mh-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></symbol>
+    <symbol id="mh-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></symbol>
+    <symbol id="mh-heart" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="mh-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="mh-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5.2-3.3 8.7-8 11-4.7-2.3-8-5.8-8-11V5z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="mh-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="mh-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="mh-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="mh-play" viewBox="0 0 24 24"><path d="m9 6 10 6-10 6z"/></symbol>
+    <symbol id="mh-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="mh-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  </svg>
+
+  <div class="mh-shell" id="mhShell">
+    <aside class="mh-sidebar" id="mhSidebar" aria-label="Main navigation">
+      <a class="mh-brand" href="member-home.html" aria-label="NYSC Connect Home">
+        <img class="mh-brand-mark" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" decoding="async">
+        <span class="mh-brand-words"><strong>NYSC</strong><small>CONNECT</small></span>
+      </a>
+      <nav class="mh-nav" aria-label="Member sections">
+        <a class="mh-nav-link is-active" data-nav="home" href="member-home.html"><svg class="mh-icon"><use href="#mh-home"/></svg><span>Home</span></a>
+        <a class="mh-nav-link" data-nav="accommodation" href="member-search.html"><svg class="mh-icon"><use href="#mh-building"/></svg><span>Accommodation</span></a>
+        <a class="mh-nav-link" href="member-listings.html"><svg class="mh-icon"><use href="#mh-compass"/></svg><span>Explore</span></a>
+        <a class="mh-nav-link" href="community.html"><svg class="mh-icon"><use href="#mh-community"/></svg><span>Community</span></a>
+        <a href="member-messages.html" class="mh-nav-link"><svg class="mh-icon"><use href="#mh-message"/></svg><span>Messages</span><span class="mh-unread" id="mhUnread" hidden></span></a>
+        <a href="member-notifications.html" class="mh-nav-link"><svg class="mh-icon"><use href="#mh-bell"/></svg><span>Notifications</span></a>
+        <a class="mh-nav-link" href="profile-setup.html"><svg class="mh-icon"><use href="#mh-user"/></svg><span>Profile</span></a>
+        <button type="button" class="mh-nav-link" data-feature="settings"><svg class="mh-icon"><use href="#mh-settings"/></svg><span>Settings</span></button>
+      </nav>
+      <a class="mh-logout" href="login.html"><svg class="mh-icon"><use href="#mh-logout"/></svg>Logout</a>
+    </aside>
+    <button type="button" class="mh-screen-cover" id="mhCover" aria-label="Close menu" hidden></button>
+
+    <div class="mh-workspace">
+      <header class="mh-header">
+        <button type="button" class="mh-menu-button" id="mhOpenMenu" aria-label="Open navigation" aria-expanded="false" aria-controls="mhSidebar"><svg class="mh-icon"><use href="#mh-menu"/></svg></button>
+        <div class="mh-greeting"><h1 id="mhGreeting">Good Morning, Nelson 👋</h1><p>Find trusted places, Connect with ease.</p></div>
+        <div class="mh-header-actions">
+          <a href="member-notifications.html" class="mh-icon-button" aria-label="Notifications" data-notification-bell><svg class="mh-icon"><use href="#mh-bell"/></svg></a>
+          <span class="mh-header-divider"></span>
+          <a class="mh-user-button" href="profile-setup.html" aria-label="Profile"><svg class="mh-icon"><use href="#mh-user"/></svg></a>
+        </div>
+      </header>
+
+      <main class="mh-main">
+        <section class="mh-search-bar" aria-label="Search accommodation">
+          <svg class="mh-icon" aria-hidden="true"><use href="#mh-search"/></svg>
+          <input type="search" id="mhSearch" placeholder="Search places, services or locations in Lagos..." aria-label="Search places, services or locations in Lagos" autocomplete="off">
+          <button type="button" class="mh-filter-button" id="mhFilterButton" aria-expanded="false" aria-controls="mhFilters"><svg class="mh-icon"><use href="#mh-sliders"/></svg>Filters</button>
+        </section>
+        <form class="mh-filter-panel" id="mhFilters" hidden>
+          <label>State<select id="mhState" aria-label="State"><option value="">All states</option></select></label>
+          <label>Local Government Area (LGA)<select id="mhLga" aria-label="Local Government Area (LGA)" disabled><option value="">All LGAs</option></select></label>
+          <label>Maximum annual rent (₦)<input id="mhMaxRent" type="number" min="0" step="1000" placeholder="Any amount"></label>
+          <label>Sort by<select id="mhSort"><option value="relevant">Most Relevant</option><option value="lowest">Lowest Price</option><option value="highest">Highest Price</option></select></label>
+          <label class="mh-filter-check"><input type="checkbox" id="mhVerifiedOnly">Verified host only</label>
+          <button type="button" id="mhClearFilters" class="mh-reset">Reset filters</button>
+        </form>
+
+        <section class="mh-quick-grid" aria-label="Explore NYSC Connect">
+          <a class="mh-quick-card" href="member-search.html"><span class="mh-quick-icon is-green"><svg class="mh-icon"><use href="#mh-home"/></svg></span><span><b>Accommodation</b><small>Verified lodges &amp;<br>flats</small></span></a>
+          <a class="mh-quick-card" href="community.html"><span class="mh-quick-icon"><svg class="mh-icon"><use href="#mh-community"/></svg></span><span><b>Community</b><small>CDS groups &amp;<br>corps</small></span></a>
+          <button type="button" class="mh-quick-card" data-feature="events"><span class="mh-quick-icon"><svg class="mh-icon"><use href="#mh-calendar"/></svg></span><span><b>Events</b><small>Meetups &amp; POP info</small></span></button>
+          <a class="mh-quick-card" href="member-home.html?view=saved"><span class="mh-quick-icon is-favourite"><svg class="mh-icon"><use href="#mh-heart"/></svg></span><span><b>Saved</b><small><span id="mhSavedCount">0</span> bookmarks</small></span></a>
+        </section>
+
+        <section class="mh-community-section" id="mhCommunitySection">
+          <div class="mh-section-head"><h2>Nearby Communities</h2><a href="community.html">View All</a></div>
+          <div class="mh-communities" id="mhCommunities">
+            <article class="mh-community-card"><span class="mh-community-symbol"><svg class="mh-icon"><use href="#mh-user"/></svg></span><div><strong>Lagos Main Community</strong><p>Active CDS groups</p></div><a class="mh-community-cta" href="community.html">View</a></article>
+            <article class="mh-community-card"><span class="mh-community-symbol is-orange"><svg class="mh-icon"><use href="#mh-play"/></svg></span><div><strong>Ikeja CDS &amp; Orientation</strong><p>Lagos Mainland</p></div><a class="mh-community-cta" href="community.html">View</a></article>
+          </div>
+        </section>
+
+        <section class="mh-properties-section" id="mhAccommodation">
+          <div class="mh-section-head mh-listing-header"><div><h2 id="mhPropertiesTitle">Popular in your area</h2><p>Verified accommodations safe for NYSC corps members</p></div><span class="mh-sort-label">Sorted by: <strong id="mhSortLabel">Most Relevant</strong></span></div>
+          <div class="mh-properties-grid" id="mhProperties" aria-live="polite"></div>
+          <div class="mh-empty" id="mhEmpty" hidden><svg class="mh-icon"><use href="#mh-home"/></svg><h3 id="mhEmptyTitle">No accommodation listings available yet</h3><p id="mhEmptyCopy">Please check back when verified properties have been published.</p><button type="button" id="mhEmptyReset" hidden>Clear filters</button></div>
+        </section>
+
+        <section class="mh-safety"><span class="mh-safety-icon"><svg class="mh-icon"><use href="#mh-shield"/></svg></span><div><h3>Corps Member Accommodation Safety</h3><p>Always inspect lodges in daylight and keep transactions strictly within verified NYSC Connect partners.</p></div><button type="button" id="mhSafetyGuidelines">Safety Guidelines</button></section>
+
+        <footer class="mh-footer" aria-label="NYSC Connect footer">
+          <div class="mh-footer-grid">
+            <div class="mh-footer-about">
+              <div class="mh-footer-brand">
+                <img class="mh-footer-mark" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" decoding="async">
+                <span><strong>NYSC</strong> Connect</span>
+              </div>
+              <p>Helping corps members find home, community and confidence throughout their service year.</p>
+            </div>
+            <nav class="mh-footer-column" aria-label="Product">
+              <h2>PRODUCT</h2>
+              <a href="member-search.html">Find Accommodation</a>
+              <a href="community.html">Community</a>
+              <a href="member-listings.html">Explore Your Area</a>
+              <a href="landlord.html">For Landlords</a>
+            </nav>
+            <nav class="mh-footer-column" aria-label="Company">
+              <h2>COMPANY</h2>
+              <a href="index.html">About Us</a>
+            </nav>
+            <nav class="mh-footer-column" aria-label="Support">
+              <h2>SUPPORT</h2>
+              <button type="button" data-feature="help">Help Center</button>
+              <button type="button" data-feature="contact">Contact Us</button>
+              <button type="button" data-feature="privacy">Privacy Policy</button>
+              <button type="button" data-feature="terms">Terms of Service</button>
+            </nav>
+            <div class="mh-footer-column mh-footer-connect">
+              <h2>CONNECT</h2>
+              <button type="button" class="mh-footer-action" data-feature="download"><span aria-hidden="true">📱</span> Download App</button>
+              <a class="mh-footer-action" href="landlord.html"><span aria-hidden="true">🤝</span> For Landlords</a>
+            </div>
+          </div>
+          <div class="mh-footer-bottom">
+            <span>© 2026 NYSC Connect. All rights reserved.</span>
+            <span>Made with ♥ for Nigerian Corps Members</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <div class="mh-toast" id="mhToast" role="status" aria-live="polite" hidden></div>
+  <dialog id="mhDialog" class="mh-dialog" aria-labelledby="mhDialogTitle"><div class="mh-dialog-head"><h2 id="mhDialogTitle">Details</h2><button type="button" id="mhDialogClose" aria-label="Close"><svg class="mh-icon"><use href="#mh-close"/></svg></button></div><div id="mhDialogBody"></div></dialog>
+</body>
+</html>

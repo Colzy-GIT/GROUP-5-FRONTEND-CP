@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications | NYSC Connect</title>
+  <link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <link rel="stylesheet" href="member-home.css">
+  <link rel="stylesheet" href="nysc-brand.css">
+  <link rel="stylesheet" href="member-notifications.css">
+  <script defer src="member-chat-links.js"></script>
+<script defer src="member-notification-state.js"></script>
+  <script defer src="member-notifications.js"></script>
+</head>
+<body>
+  <svg class="mh-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="home" viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12h-6v-8h-4v8Z"/></symbol>
+    <symbol id="building" viewBox="0 0 24 24"><path d="M3 21V7h5V3h8v8h5v10h-7v-5h-4v5ZM8 6h5M6 10h7M6 13h7M6 16h1m-1 2h1m9-4h2m-2 3h2" stroke-width="1.7"/><path d="M9.5 5v9m2-9v9" stroke-width="1.3"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.4 8.6-1.8 5-5 1.8 1.8-5Z"/></symbol>
+    <symbol id="community" viewBox="0 0 24 24">
+      <circle cx="12" cy="9" r="2.1"/><path d="M6.7 17v-1.3c0-2.9 10.6-2.9 10.6 0V17Z"/>
+      <path fill="currentColor" stroke="none" d="M4 9a2 2 0 1 0 .01 0M20 9a2 2 0 1 0 .01 0M0 18v-1.6c0-1.7 2.5-2.7 5.7-2.3C4.6 15 4.5 16 4.5 18Zm24 0v-1.6c0-1.7-2.5-2.7-5.7-2.3 1.1.9 1.2 1.9 1.2 3.9Z"/>
+    </symbol>
+    <symbol id="message" viewBox="0 0 24 24"><path d="M3 20V4h18v13H6Z"/><path d="M6 8h12M6 11h12M6 14h7"/></symbol>
+    <symbol id="message-fill" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" stroke="none" d="M2 22V4q0-2 2-2h16q2 0 2 2v12q0 2-2 2H6ZM6 6v2h12V6Zm0 3v2h12V9Zm0 3v2h8v-2Z"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M5 18v-8a7 7 0 0 1 14 0v8M3 18h18M12 3V1M10 21q2 2 4 0"/></symbol>
+    <symbol id="bell-fill" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 19v-2l2-2V9a6 6 0 0 1 4.5-6V1h3v2A6 6 0 0 1 18 9v6l2 2v2Zm6 1h4a2 2 0 1 1-4 0"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M4.5 20v-2c0-4.8 15-4.8 15 0v2Z"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M10 2h4l.7 2.4 2 1.2 2.4-.5 2 3.5-1.6 1.9v2.4l1.6 1.9-2 3.5-2.4-.5-2 1.2L14 22h-4l-.7-2.4-2-1.2-2.4.5-2-3.5 1.6-1.9v-2.4L2.9 9.2l2-3.5 2.4.5 2-1.2Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="logout" viewBox="0 0 24 24"><path d="M12 3H4v18h8M9 12h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path stroke-width="2.8" d="M21 12H4m8-8-8 8 8 8"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12c4-8.5 16-8.5 20 0-4 8.5-16 8.5-20 0Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+  </svg>
+
+  <div class="mh-shell" id="mnShell">
+    <aside class="mh-sidebar" id="mnSidebar" aria-label="Main navigation">
+      <a class="mh-brand" href="member-home.html" aria-label="NYSC Connect Home">
+        <span class="mn-mark" aria-hidden="true">
+          <svg viewBox="0 0 120 136" role="presentation">
+            <path fill="currentColor" d="M60 136C32 110 0 88 0 55A60 55 0 1 1 120 55C120 88 88 110 60 136Z"/>
+            <path fill="white" d="M23 76A48 48 0 1 1 97 76L60 50Z"/>
+            <path fill="#ffa01d" d="M71 58Q95 56 96 75Z"/><path fill="currentColor" d="M23 76Q21 54 52 59Z"/>
+            <circle cx="40" cy="36" r="9" fill="currentColor"/><circle cx="77" cy="36" r="9" fill="#ffa01d"/>
+            <path fill="#fff" d="M52 87h6v6h-6zm10 0h6v6h-6zm0 9h6v6h-6zm-10 0h6v6h-6z"/>
+          </svg>
+          <img class="mh-brand-mark" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="">
+        </span>
+        <span class="mh-brand-words"><strong>NYSC</strong><small>CONNECT</small></span>
+      </a>
+      <nav class="mh-nav" aria-label="Member sections">
+        <a class="mh-nav-link is-active" href="member-home.html"><svg class="mh-icon"><use href="#home"/></svg>Home</a>
+        <a class="mh-nav-link" href="member-search.html"><svg class="mh-icon"><use href="#building"/></svg>Accommodation</a>
+        <a class="mh-nav-link mn-explore" href="member-listings.html"><svg class="mh-icon"><use href="#compass"/></svg>Explore</a>
+        <a class="mh-nav-link" href="community.html"><svg class="mh-icon"><use href="#community"/></svg>Community</a>
+        <a href="member-messages.html" class="mh-nav-link"><svg class="mh-icon"><use href="#message"/></svg>Messages</a>
+        <a class="mh-nav-link" href="member-notifications.html" aria-current="page"><svg class="mh-icon"><use href="#bell"/></svg>Notifications</a>
+        <a class="mh-nav-link" href="profile-setup.html"><svg class="mh-icon"><use href="#user"/></svg>Profile</a>
+        <button class="mh-nav-link" type="button" id="mnSettings"><svg class="mh-icon"><use href="#settings"/></svg>Settings</button>
+      </nav>
+      <a class="mh-logout" href="login.html"><svg class="mh-icon"><use href="#logout"/></svg>Logout</a>
+    </aside>
+    <button type="button" class="mh-screen-cover" id="mnCover" aria-label="Close menu" hidden></button>
+    <div class="mh-workspace" id="mnWorkspace">
+      <header class="mn-header">
+        <button type="button" class="mh-menu-button" id="mnMenu" aria-label="Open navigation" aria-expanded="false" aria-controls="mnSidebar"><svg class="mh-icon"><use href="#menu"/></svg></button>
+        <a class="mn-back" id="mnBack" href="member-home.html" aria-label="Back"><svg class="mh-icon"><use href="#arrow"/></svg></a>
+        <h1>Notifications</h1>
+        <a class="mn-bell" href="member-notifications.html" aria-label="Notifications" data-notification-bell><svg class="mh-icon"><use href="#bell-fill"/></svg></a>
+        <a class="mn-profile" href="profile-setup.html" aria-label="Profile"><svg class="mh-icon"><use href="#user"/></svg></a>
+      </header>
+
+      <main class="mn-main">
+        <nav class="mn-filters" aria-label="Filter notifications">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="unread" aria-pressed="false">Unread</button>
+          <button type="button" data-filter="mentions" aria-pressed="false">Mentions</button>
+        </nav>
+        <div class="mn-columns">
+          <section class="mn-list mn-card" aria-label="Notifications">
+            <div id="mnRows"></div>
+            <p class="mn-empty" id="mnEmpty" role="status" hidden></p>
+            <button type="button" class="mn-more" id="mnMore" aria-controls="mnRows" aria-expanded="false" hidden>View all</button>
+          </section>
+          <article class="mn-detail mn-card" id="mnDetail" aria-labelledby="mnHeading" aria-live="polite" hidden>
+            <div id="mnArt"></div>
+            <h2 id="mnHeading" tabindex="-1"></h2>
+            <time id="mnReceived"></time>
+            <p id="mnBody"></p>
+            <section class="mn-facts" id="mnFacts" hidden>
+              <h3>DETAILS</h3>
+              <div id="mnLocation"></div>
+              <div id="mnType"></div>
+            </section>
+            <a class="mn-action" id="mnLink" hidden><svg class="mh-icon" aria-hidden="true"><use href="#eye"/></svg><span></span></a>
+            <button type="button" class="mn-action" id="mnChat" hidden><svg class="mh-icon" aria-hidden="true"><use href="#message"/></svg>View Message</button>
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+  <dialog id="mnDialog" class="mh-dialog" aria-labelledby="mnDialogTitle">
+    <div class="mh-dialog-head"><h2 id="mnDialogTitle"></h2><button type="button" aria-label="Close" id="mnClose">×</button></div>
+    <p id="mnDialogText"></p>
+    <label id="mnPreference" hidden><input type="checkbox" id="mnIndicator"> Show unread notification indicator</label>
+  </dialog>
+</body>
+</html>

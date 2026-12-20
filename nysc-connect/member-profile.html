@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Profile | NYSC Connect</title>
+<link rel="stylesheet" href="community.css">
+<link rel="stylesheet" href="member-profile.css">
+<link rel="stylesheet" href="nysc-brand.css">
+<script defer src="member-chat-links.js"></script>
+<script defer src="member-notification-state.js"></script>
+</head>
+<body class="profile-page">
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+        <span class="logo-text"><strong>NYSC</strong> Connect</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="member-home.html" class="nav-link">Home</a>
+        <a href="member-search.html" class="nav-link">Find Accommodation</a>
+        <a href="community.html" class="nav-link is-active" aria-current="page">Community</a>
+        <a href="community.html" class="nav-link">Explore</a>
+        <a href="landlord.html" class="nav-link">Landlord</a>
+        <a href="index.html" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <a href="member-messages.html" class="icon-btn" aria-label="Messages">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <line x1="8" y1="10" x2="8.01" y2="10"/>
+            <line x1="12" y1="10" x2="12.01" y2="10"/>
+            <line x1="16" y1="10" x2="16.01" y2="10"/>
+          </svg>
+          <span class="badge-dot" hidden></span>
+        </a>
+        <a href="member-notifications.html" class="icon-btn" aria-label="Notifications" data-notification-bell>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </a>
+        <div class="user-chip">
+          <span class="user-avatar" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+            </svg>
+          </span>
+          <span class="user-text">
+            <span class="user-name" id="userName">Sarah David</span><br>
+            <span class="user-role">Corps Member</span>
+          </span>
+        </div>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="community-layout profile-layout">
+    <aside class="sidebar">
+      <h2>My communities</h2>
+      <ul class="my-list" id="myList"></ul>
+
+      <nav class="side-actions" aria-label="Community shortcuts">
+        <a href="create-post.html" class="side-item" id="createPostLink">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>
+            </svg>
+          </span>
+          <span class="side-text">Create Post</span>
+        </a>
+        <a href="community.html" class="side-item">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+          <span class="side-text">Explore Communities</span>
+        </a>
+        <a href="saved-posts.html" class="side-item" id="savedPostsLink">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </span>
+          <span class="side-text">Saved posts</span>
+        </a>
+      </nav>
+
+      <div class="why-card">
+        <h3>Why join your LGA Community?</h3>
+        <ul>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <line x1="12" y1="20" x2="12.01" y2="20"/>
+              </svg>
+            </span>
+            Connect with corps members
+          </li>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+            </span>
+            Share updates instantly
+          </li>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            Get help &amp; Support
+          </li>
+        </ul>
+      </div>
+    </aside>
+    <main class="community-main profile-main" id="mainContent">
+      <section class="profile-shell" aria-label="Member profile">
+        <div class="profile-cover">
+          <!-- Replace the image URL directly below when you have the member's real cover. -->
+          <img id="profileCover" src="https://images.unsplash.com/photo-1744123101963-60e85ddb71fe?auto=format&amp;fit=crop&amp;w=1500&amp;q=85" alt="Green geometric cover photograph">
+          <a id="profileBack" class="profile-back" href="community-members.html?c=lagos" title="Back to community members" aria-label="Back to community members"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></a>
+          <button class="profile-cover-more" id="coverMore" type="button" aria-label="More cover options" aria-expanded="false">•••</button>
+        </div>
+        <div class="profile-body">
+          <div class="profile-identity-top">
+            <div class="profile-portrait-wrap"><img id="profileAvatar" class="profile-portrait" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;w=500&amp;h=500&amp;q=85" alt="Profile picture"><span id="profileOnline" class="profile-online-dot"></span></div>
+            <div class="profile-identity-actions">
+              <button id="messageProfile" class="profile-message" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="m3 7 9 7 9-7"/></svg>Message</button>
+              <div class="profile-action-wrap"><button id="profileActions" class="profile-more" type="button" aria-label="Profile options" aria-expanded="false">•••</button><div class="profile-action-menu" id="profileActionMenu" hidden><button type="button" id="profileFollowAction">Follow member</button><button type="button" id="profileCopyAction">Copy profile link</button></div></div>
+            </div>
+          </div>
+          <div class="profile-grid">
+            <div class="profile-primary">
+              <div class="profile-heading"><h1 id="profileName">Adekunle Bello</h1><span class="profile-verified" aria-label="Verified community member" title="Community member"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 2.5 2 3.1-.4.9 3 2.8 1.4-.9 3 1.4 2.7-2.2 2.2.1 3.1-3 .6-1.7 2.5-3-1.2-3 1.2-1.7-2.5-3-.6.1-3.1-2.2-2.2 1.4-2.7-.9-3 2.8-1.4.9-3 3.1.4Z"/><path d="m8.5 12 2.2 2.2 4.8-4.9"/></svg></span></div>
+              <p class="profile-handle" id="profileHandle">@adekunle_NYSC</p>
+              <div class="profile-location"><span id="profileLga">Surulere LGA</span><span id="profileState">Lagos State</span></div>
+              <p class="profile-bio" id="profileBio">A proactive corper, passionate about community development and personal growth. Always ready to learn, share and make an impact. 💚</p>
+              <div class="profile-meta"><span>▣ Joined <span id="profileJoined">Jun 15, 2024</span></span><span id="profileFollowerText">1.2k Followers</span><span id="profileFollowingText">234 Following</span></div>
+              <div class="profile-stat-grid"><div><strong id="profilePostCount">42</strong><span>Posts</span></div><div><strong id="profileCommentCount">16</strong><span>Comments</span></div><div><strong id="profileFollowerCount">1.2k</strong><span>Followers</span></div><div><strong id="profileFollowingCount">234</strong><span>Following</span></div></div>
+              <div class="profile-tabs" role="tablist" aria-label="Profile content"><button type="button" class="is-active" role="tab" aria-selected="true" data-profile-tab="posts">Posts <small id="profileTabPostCount">42</small></button><button type="button" role="tab" aria-selected="false" data-profile-tab="comments">Comments</button><button type="button" role="tab" aria-selected="false" data-profile-tab="media">Media</button><button type="button" role="tab" aria-selected="false" data-profile-tab="about">About</button></div>
+              <div id="profileTabPanel" role="tabpanel" aria-live="polite"></div>
+            </div>
+            <aside class="profile-side" aria-label="Profile and community information">
+              <section class="profile-about-card"><div class="profile-side-heading"><h2>About this member</h2><span aria-hidden="true" class="profile-side-mark">▣</span></div><p id="profileAbout">A proactive corper, passionate about community development and personal growth.</p><ul class="profile-facts"><li><span>▣</span>Created on <span id="profileCreated">Jun 15, 2024</span></li><li><span>◉</span>Public Community Member</li><li><span>▤</span><span id="profileSidePosts">42</span> Posts published</li><li><span>▣</span><span id="profileSideComments">16</span> Comments written</li><li><span>♙</span><span id="profileSideFollowers">1.2k</span> Followers</li><li><span>♧</span><span id="profileSideFollowing">234</span> Following</li></ul></section>
+              <section class="profile-online-card"><div class="profile-side-heading"><h2>ONLINE MEMBERS</h2><a id="profileViewMembers" href="community-members.html?c=lagos">View All</a></div><div class="profile-online-list" id="profileOnlineMembers"></div></section>
+              <section class="profile-rules-card"><div class="profile-side-heading"><h2>Community Rules</h2><span aria-hidden="true">♧</span></div><p><strong>Be respectful</strong> and polite to everyone in the hub.</p><p><strong>No spam</strong> or irrelevant rental broker scams.</p><p><strong>No harassment</strong> or toxic conduct.</p><p><strong>Keep community clean</strong> and verify LGA credentials.</p><a id="profileGuidelinesLink" href="community-feed.html?c=lagos">View all community guidelines ›</a></section>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="profile-toast" id="profileToast" role="status" aria-live="polite"></div>
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-footer">
+          <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+          <span class="logo-text"><strong>NYSC</strong> Connect</span>
+        </a>
+        <p>Helping corps members find home, community and confidence throughout their service year.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>PRODUCT</h4>
+        <a href="index.html">Find Accommodation</a>
+        <a href="community.html">Community</a>
+        <a href="community.html">Explore Your Area</a>
+        <a href="landlord.html">For Landlords</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <a href="index.html">About Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>SUPPORT</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer-col footer-connect">
+        <h4>CONNECT</h4>
+        <a href="#" class="btn btn-footer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2"/>
+            <line x1="11" y1="18" x2="13" y2="18"/>
+          </svg>
+          Download App
+        </a>
+        <a href="landlord.html" class="btn btn-footer">🤝 For Landlords</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 NYSC Connect. All rights reserved.</p>
+      <p>Made with ♥ for Nigerian Corps Members</p>
+    </div>
+  </footer>
+
+  <script src="community-data.js"></script>
+  <script src="feed-data.js"></script>
+  <script src="member-profile.js"></script>
+</body>
+</html>

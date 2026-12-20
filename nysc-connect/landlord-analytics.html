@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Landlord property performance analytics for NYSC Connect">
+  <title>Performance Analytics | NYSC Connect</title>
+  <link rel="stylesheet" href="landlord-dashboard.css">
+  <link rel="stylesheet" href="landlord-analytics.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="ana-sprites" aria-hidden="true"><defs>
+  <symbol id="a-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="a-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M7 15l4-5 3 2 5-7"/><path d="m16 5 3 0 0 3"/></symbol>
+  <symbol id="a-building" viewBox="0 0 24 24"><path d="M4 21V4h10v17M14 10h6v11M2 21h20M7 8h3M7 12h3M7 16h3M17 14h.01M17 17h.01"/></symbol>
+  <symbol id="a-message" viewBox="0 0 24 24"><path d="M4 4h16v13H8l-4 3zM8 9h8M8 12h6"/></symbol>
+  <symbol id="a-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.2 8.5-8 11-4.8-2.5-8-11V5z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="a-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2c0-4 3.3-7 8-7s8 3 8 7v2"/></symbol>
+  <symbol id="a-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.7 2.7 0 0 1 5 .5c0 1.7-2.5 2.5-2.5 4.5M12 18h.01"/></symbol>
+  <symbol id="a-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M10 2h4l.5 2.3 2 .9 2-.9 2 3.6-1.7 1.5v3.1l1.7 1.5-2 3.6-2-.9-2 .9L14 21h-4l-.5-2.4-2-.9-2 .9-2-3.6 1.7-1.5v-3.1L3.5 8.9l2-3.6 2 .9 2-.9z"/></symbol>
+  <symbol id="a-logout" viewBox="0 0 24 24"><path d="M12 3H4v18h8M16 7l5 5-5 5M21 12H9"/></symbol>
+  <symbol id="a-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5M17 3v5M3 10h18"/></symbol>
+  <symbol id="a-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/></symbol>
+  <symbol id="a-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-2.5 8.5-2.5 8.5h17S18 14 18 8ZM10 21h4"/></symbol>
+  <symbol id="a-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="a-key" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5"/><path d="M12 12h9v3h-3v3h-3v-3"/></symbol>
+  <symbol id="a-money" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 9h.01M19 15h.01"/></symbol>
+  <symbol id="a-arrow" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></symbol>
+  <symbol id="a-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</defs></svg>
+<div class="ld-app ana-app">
+  <aside class="ld-sidebar ana-sidebar" aria-label="Landlord navigation">
+    <a class="ld-brand nysc-brand-inline" href="landlord.html" aria-label="NYSC Connect home"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC<br>Connect</span></a>
+    <nav class="ld-side-nav" aria-label="Landlord portal sections">
+      <a href="landlord-dashboard.html" class="ld-nav-link ana-dashboard-link"><svg aria-hidden="true"><use href="#a-grid"/></svg>Dashboard</a>
+      <a href="landlord-analytics.html" class="ld-nav-link ana-current" aria-current="page"><svg aria-hidden="true"><use href="#a-chart"/></svg>Analytics</a>
+      <a href="landlord-listings.html" class="ld-nav-link"><svg aria-hidden="true"><use href="#a-building"/></svg>My Listings</a>
+      <a href="landlord-messages.html" class="ld-nav-link"><svg aria-hidden="true"><use href="#a-message"/></svg>Messages</a>
+      <a href="landlord-verification-dashboard.html" class="ld-nav-link"><svg aria-hidden="true"><use href="#a-shield"/></svg>Verification</a>
+      <a href="landlord-profile-overview.html" class="ld-nav-link"><svg aria-hidden="true"><use href="#a-user"/></svg>Profile</a>
+      <a class="ld-nav-link" href="landlord-support.html"><svg aria-hidden="true"><use href="#a-help"/></svg>Support</a>
+      <button type="button" class="ld-nav-link" data-ana-dialog="settings"><svg aria-hidden="true"><use href="#a-settings"/></svg>Settings</button>
+    </nav>
+    <a href="landlord-login.html" class="ld-nav-link ld-logout"><svg aria-hidden="true"><use href="#a-logout"/></svg>Log out</a>
+  </aside>
+  <div class="ld-main ana-main">
+    <header class="ana-header">
+      <div class="ana-heading">
+        <a href="landlord-dashboard.html" class="ana-back"><svg aria-hidden="true"><use href="#a-arrow"/></svg> Back to Dashboard</a>
+        <h1>Performance Analytics</h1>
+        <p>Track your listings' views, inquiries, and occupancy at a glance.</p>
+      </div>
+      <div class="ana-header-tools">
+        <div class="ana-controls">
+          <label for="anaRange" class="ana-range-wrap"><svg aria-hidden="true"><use href="#a-calendar"/></svg><select id="anaRange" aria-label="Analytics date range"><option value="7">Last 7 Days</option><option value="30" selected>Last 30 Days</option><option value="90">Last 90 Days</option></select><svg class="ana-chevron" aria-hidden="true"><use href="#a-chevron"/></svg></label>
+          <button type="button" class="ana-export" id="anaExport"><svg aria-hidden="true"><use href="#a-download"/></svg>Export</button>
+          <button type="button" class="ana-icon-button" id="anaNotify" aria-label="Notifications"><svg aria-hidden="true"><use href="#a-bell"/></svg></button>
+        </div>
+        <div class="ana-account"><span class="ana-account-avatar" id="anaInitial">D</span><div><strong id="anaName">David O.</strong><span data-landlord-verification><svg data-verification-icon aria-hidden="true" hidden viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.2 8.5-8 11-4.8-2.5-8-11V5zM8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-verification-label>Pending verification</span></span></div></div>
+      </div>
+    </header>
+    <main class="ana-content">
+      <section class="ana-metrics" aria-label="Performance overview">
+        <article class="ana-metric"><div class="ana-metric-head"><span>Total Views</span><svg aria-hidden="true"><use href="#a-eye"/></svg></div><strong id="anaTotalViews" class="ana-metric-number">0</strong><p id="anaViewsTrend" class="ana-metric-note">No views recorded</p></article>
+        <article class="ana-metric"><div class="ana-metric-head"><span>Inquiries Received</span><svg aria-hidden="true"><use href="#a-message"/></svg></div><strong id="anaInquiries" class="ana-metric-number">0</strong><p id="anaInquiriesTrend" class="ana-metric-note">No inquiries recorded</p></article>
+        <article class="ana-metric"><div class="ana-metric-head"><span>Occupancy Rate</span><svg aria-hidden="true"><use href="#a-key"/></svg></div><strong id="anaOccupancy" class="ana-metric-number">—</strong><p id="anaUnitsLine" class="ana-metric-note">No rental units recorded</p></article>
+        <article class="ana-metric"><div class="ana-metric-head"><span>Total Earnings</span><svg aria-hidden="true"><use href="#a-money"/></svg></div><strong id="anaEarnings" class="ana-metric-number">₦0</strong><p class="ana-metric-note">Rental payments recorded</p></article>
+      </section>
+      <div class="ana-detail-grid">
+        <section class="ana-panel ana-views" aria-labelledby="anaChartHeading">
+          <div class="ana-views-heading"><div><h2 id="anaChartHeading">Property Views (Weekly)</h2><p>Total views per day over the current week</p></div><div id="anaPeak" class="ana-peak" aria-live="polite"></div></div>
+          <div class="ana-chart-grid"><div class="ana-dashline ana-dash-1"></div><div class="ana-dashline ana-dash-2"></div><div class="ana-dashline ana-dash-3"></div><div id="anaBars" class="ana-bars" role="img" aria-label="Property views chart for the last seven days"></div></div>
+          <div class="ana-day-labels" id="anaDayLabels" aria-hidden="true"></div>
+        </section>
+        <section class="ana-panel ana-occupancy-panel" aria-labelledby="anaOccupancyHeading">
+          <h2 id="anaOccupancyHeading">Occupancy Overview</h2>
+          <p id="anaTotalUnits">0 total rental units</p>
+          <div class="ana-donut" id="anaDonut" role="img" aria-label="Occupancy not available"><div class="ana-donut-inner"><strong id="anaDonutPercent">—</strong><span>Occupied</span></div></div>
+          <div class="ana-occupancy-details"><div><span>Occupied Units</span><strong id="anaOccupiedUnits">0 units</strong></div><div><span>Available for Rent</span><strong id="anaAvailableUnits">0 units</strong></div></div>
+        </section>
+      </div>
+      <p class="ana-export-status" id="anaExportStatus" role="status" aria-live="polite"></p>
+    </main>
+  </div>
+</div>
+<dialog class="ana-dialog" id="anaDialog" aria-labelledby="anaDialogTitle"><div class="ana-dialog-title"><h2 id="anaDialogTitle">Notification</h2><button type="button" id="anaDialogClose" aria-label="Close">×</button></div><p id="anaDialogText"></p><button type="button" id="anaDialogOkay">Close</button></dialog>
+<script src="landlord-verification-ui.js"></script>
+<script src="landlord-analytics.js"></script>
+</body>
+</html>

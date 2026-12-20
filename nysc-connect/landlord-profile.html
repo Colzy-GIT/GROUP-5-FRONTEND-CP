@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Complete your NYSC Connect landlord profile before identity verification.">
+  <title>Create Your Profile | NYSC Connect Landlord</title>
+  <link rel="stylesheet" href="landlord-profile.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+  <div class="lp-shell">
+    <aside class="lp-sidebar" aria-label="Landlord onboarding steps">
+      <div class="lp-brand"><a class="nysc-brand-inline" href="landlord.html"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC Connect</span></a><small>LANDLORD PORTAL</small></div>
+      <div class="lp-steps-title"><strong>Create Profile</strong><span>Step 1 of 2</span></div>
+      <nav class="lp-steps" aria-label="Registration progress">
+        <a href="landlord-profile.html" class="lp-step lp-step-current" aria-current="step"><span class="lp-step-indicator" aria-hidden="true"></span>Create Profile</a>
+        <a href="landlord-identity.html" class="lp-step lp-step-next"><span class="lp-step-indicator" aria-hidden="true"></span>Verify Identity</a>
+      </nav>
+      <div class="lp-help"><strong>Need Help?</strong><p>Our team is available to assist you.</p><button type="button" id="lpSupport">Contact Support</button></div>
+    </aside>
+
+    <div class="lp-main-area">
+      <header class="lp-topbar">
+        <div><h1>Create Your Profile</h1><p>Complete your personal information before verifying your identity.</p></div>
+        <div class="lp-top-actions">
+          <button id="lpNotifications" type="button" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10 21h4"/></svg></button>
+          <button id="lpAccount" class="lp-account" type="button" aria-label="Account options" title="Account options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+        </div>
+      </header>
+
+      <main class="lp-content">
+        <div class="lp-content-grid">
+          <div class="lp-form-column">
+            <section class="lp-form-card" aria-labelledby="lpPersonalHeading">
+              <div class="lp-card-heading"><h2 id="lpPersonalHeading">Personal Information</h2><p>Tell us about yourself to help us build your landlord profile.</p></div>
+              <form id="landlordProfileForm" novalidate>
+                <div class="lp-form-body">
+                  <div class="lp-field"><label for="lpName">Full Name</label><input id="lpName" name="fullName" type="text" placeholder="Enter full name" autocomplete="name" minlength="3" maxlength="100" required><span class="lp-field-error" id="lpNameError" role="alert"></span></div>
+                  <div class="lp-two-col">
+                    <div class="lp-field"><label for="lpEmail">Email Address</label><input id="lpEmail" name="email" type="email" inputmode="email" placeholder="o.adedayo@email.com" autocomplete="email" maxlength="160" required><span class="lp-field-error" id="lpEmailError" role="alert"></span></div>
+                    <div class="lp-field"><label for="lpPhone">Phone Number</label><input id="lpPhone" name="phone" type="tel" inputmode="tel" placeholder="+234 803 123 4567" autocomplete="tel" maxlength="20" required><span class="lp-field-error" id="lpPhoneError" role="alert"></span></div>
+                  </div>
+                  <div class="lp-two-col">
+                    <div class="lp-field"><label for="lpState">State of Residence</label><select id="lpState" name="state" required><option value="">Select state</option></select><span class="lp-field-error" id="lpStateError" role="alert"></span></div>
+                    <div class="lp-field"><label for="lpLga">Local Government Area (LGA)</label><select id="lpLga" name="lga" required><option value="">Select LGA</option></select><span class="lp-field-error" id="lpLgaError" role="alert"></span></div>
+                  </div>
+                  <div class="lp-field"><label for="lpAddress">Residential Address</label><textarea id="lpAddress" name="address" placeholder="12 Admiralty Way, Lekki Phase 1" rows="3" maxlength="300" autocomplete="street-address" required></textarea><span class="lp-field-error" id="lpAddressError" role="alert"></span></div>
+                  <div class="lp-photo-section"><label>Profile Photo</label><div class="lp-photo-row"><div class="lp-photo-preview" id="lpPhotoPreview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.1"/><path d="M5.5 20c0-4 2.9-6.5 6.5-6.5s6.5 2.5 6.5 6.5"/></svg></div><div class="lp-photo-actions"><div class="lp-photo-buttons"><label for="lpPhoto" class="lp-upload-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg> Upload Photo</label><button type="button" id="lpRemovePhoto" class="lp-remove">Remove</button></div><p>Supported: JPG, PNG. Maximum 5MB</p></div></div><input id="lpPhoto" type="file" accept="image/jpeg,image/png" hidden><span class="lp-field-error" id="lpPhotoError" role="alert"></span></div>
+                </div>
+                <div class="lp-form-actions"><a href="landlord-login.html" class="lp-back">Back</a><button type="submit" class="lp-next">Continue to Identity Verification</button></div>
+              </form>
+            </section>
+            <p class="lp-security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Review your personal information carefully before continuing to identity verification.</p>
+          </div>
+          <aside class="lp-info-aside" aria-label="Profile progress and benefits">
+            <section class="lp-side-card lp-progress"><div class="lp-progress-head"><h2>Profile Completion</h2><strong id="lpPercent">0%</strong></div><div class="lp-progress-track" role="progressbar" aria-label="Profile completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lpProgress"><span id="lpProgressBar"></span></div><p><span aria-hidden="true">◉</span> Profile Started</p></section>
+            <section class="lp-side-card lp-why"><h2>Why we need this</h2><ul><li><span class="lp-check" aria-hidden="true">✓</span><div><strong>Verify your landlord account</strong><p>Helps identify legitimate property owners on the portal.</p></div></li><li><span class="lp-check" aria-hidden="true">✓</span><div><strong>Build trust with corps members</strong><p>Verified profiles receive more enquiries from potential tenants.</p></div></li><li><span class="lp-check" aria-hidden="true">✓</span><div><strong>Faster approval process</strong><p>Complete information helps with the review process.</p></div></li><li><span class="lp-check" aria-hidden="true">✓</span><div><strong>Secure identity verification</strong><p>Protects you and the system from fraudulent activities.</p></div></li></ul></section>
+          </aside>
+        </div>
+      </main>
+      <footer class="lp-footer" aria-label="NYSC Connect footer"><div class="lp-footer-grid"><div class="lp-footer-brand"><a href="index.html"><img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect logo" width="23" height="26"> NYSC Connect</a><p>Helping corps members find home,<br>community and confidence throughout<br>their service year.</p></div><div><h2>PRODUCT</h2><a href="index.html">Find Accommodation</a><a href="community.html">Community</a><a href="community.html">Explore Your Area</a><a href="index.html">NYSC Guide</a><a href="landlord.html">For Landlords</a></div><div><h2>COMPANY</h2><a href="index.html">About Us</a><a href="index.html">Blog</a><a href="index.html">Careers</a></div><div><h2>SUPPORT</h2><a href="#" data-lp-info="help">Help Center</a><a href="#" data-lp-info="contact">Contact Us</a><a href="#" data-lp-info="privacy">Privacy Policy</a><a href="#" data-lp-info="terms">Terms of Service</a></div><div><h2>CONNECT</h2><a class="lp-footer-pill" href="#" data-lp-info="app">📱 Download App</a><a class="lp-footer-pill" href="landlord.html">🤝 For Landlords</a></div></div><div class="lp-footer-bottom"><span>© 2026 NYSC Connect. All rights reserved.</span><span>Made with ♥ for Nigerian Corps Members</span></div></footer>
+    </div>
+  </div>
+  <dialog id="lpDialog" class="lp-dialog" aria-labelledby="lpDialogTitle" aria-describedby="lpDialogMessage"><h2 id="lpDialogTitle">NYSC Connect</h2><p id="lpDialogMessage"></p><button type="button" id="lpDialogClose">Got it</button></dialog>
+  <script src="landlord-profile.js"></script>
+</body>
+</html>

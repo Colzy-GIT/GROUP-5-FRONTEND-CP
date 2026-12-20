@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Post - NYSC Connect</title>
+<link rel="stylesheet" href="community.css">
+<link rel="stylesheet" href="create.css">
+<link rel="stylesheet" href="create-poll.css">
+<link rel="stylesheet" href="nysc-brand.css">
+<script defer src="member-chat-links.js"></script>
+<script defer src="member-notification-state.js"></script>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+        <span class="logo-text"><strong>NYSC</strong> Connect</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="member-home.html" class="nav-link">Home</a>
+        <a href="member-search.html" class="nav-link">Find Accommodation</a>
+        <a href="community.html" class="nav-link is-active" aria-current="page">Community</a>
+        <a href="community.html" class="nav-link">Explore</a>
+        <a href="landlord.html" class="nav-link">Landlord</a>
+        <a href="index.html" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <a href="member-messages.html" class="icon-btn" aria-label="Messages">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <line x1="8" y1="10" x2="8.01" y2="10"/>
+            <line x1="12" y1="10" x2="12.01" y2="10"/>
+            <line x1="16" y1="10" x2="16.01" y2="10"/>
+          </svg>
+          <span class="badge-dot" hidden></span>
+        </a>
+        <a href="member-notifications.html" class="icon-btn" aria-label="Notifications" data-notification-bell>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </a>
+        <div class="user-chip">
+          <span class="user-avatar" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+            </svg>
+          </span>
+          <span class="user-text">
+            <span class="user-name" id="userName">Sarah David</span><br>
+            <span class="user-role">Corps Member</span>
+          </span>
+        </div>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== COMMUNITY LAYOUT ===== -->
+  <div class="community-layout create-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>My communities</h2>
+      <ul class="my-list" id="myList"></ul>
+
+      <nav class="side-actions" aria-label="Community shortcuts">
+        <a href="create-post.html" class="side-item is-active" aria-current="page">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>
+            </svg>
+          </span>
+          <span class="side-text">Create Post</span>
+        </a>
+        <a href="community.html" class="side-item">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+          <span class="side-text">Explore Communities</span>
+        </a>
+        <a href="saved-posts.html" class="side-item">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </span>
+          <span class="side-text">Saved posts</span>
+        </a>
+      </nav>
+
+      <div class="why-card">
+        <h3>Why join your LGA Community?</h3>
+        <ul>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <line x1="12" y1="20" x2="12.01" y2="20"/>
+              </svg>
+            </span>
+            Connect with corps members
+          </li>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+            </span>
+            Share updates instantly
+          </li>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            Get help &amp; Support
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="community-main poll-main">
+      <div class="poll-grid">
+
+        <!-- Writing card -->
+        <section class="compose-card" aria-label="Create a post">
+          <header class="compose-head">
+            <button type="button" class="head-btn" id="backBtn" aria-label="Back">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <h1>Create Post</h1>
+            <button type="button" class="head-btn" id="closeBtn" aria-label="Close">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <button type="button" class="publish-dark" id="publishBtn">
+              Publish
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+          </header>
+
+          <div class="author-row">
+            <span class="author-avatar">
+              <img class="avatar" id="authorAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=80" alt="">
+              <span class="online-badge"></span>
+            </span>
+            <div>
+              <div class="author-name" id="authorName">Sarah David</div>
+              <div class="author-community" id="authorCommunity">Lagos State Community</div>
+            </div>
+            <span class="public-chip mono">Public Post</span>
+          </div>
+
+          <textarea class="post-text-input" id="postText" maxlength="500" placeholder="What’s on your mind?" aria-label="Write your post"></textarea>
+          <p class="field-error" id="textError" role="alert"></p>
+          <div class="previews" id="previews"></div>
+          <p class="field-error" id="imageError" role="alert"></p>
+
+          <div class="chip-row">
+            <button type="button" class="soft-chip" id="addTagBtn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Tag
+            </button>
+            <button type="button" class="soft-chip is-on" id="pollChip" aria-pressed="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="11"/></svg>
+              <span id="pollChipText">Poll Attached</span>
+              <svg id="pollChipCheck" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="soft-chip" id="locationChip" aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="locationChipText">Add PPA Location</span>
+            </button>
+          </div>
+
+          <div class="cat-head">
+            <span class="mono">CATEGORIES &amp; TAGS</span>
+            <span class="count mono" id="tagCount">0 tags selected</span>
+          </div>
+          <div class="tag-row2" id="tagRow">
+            <span id="tagChips"></span>
+            <input type="text" class="tag-inline" id="tagInline" maxlength="24" placeholder="New tag" aria-label="New tag" hidden>
+            <button type="button" class="soft-chip" id="tagLgaBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+              + Tag LGA
+            </button>
+          </div>
+          <p class="field-error" id="tagError" role="alert"></p>
+
+          <!-- Poll -->
+          <section class="poll-card" id="pollCard" aria-label="Community poll">
+            <div class="poll-head">
+              <span class="poll-badge" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="11"/></svg>
+              </span>
+              <h2>COMMUNITY POLL</h2>
+              <button type="button" class="remove-poll" id="removePoll">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                Remove Poll
+              </button>
+            </div>
+
+            <div class="poll-section">
+              <div class="poll-label"><span class="mono">POLL QUESTION</span><span class="mono note">Max 120 chars</span></div>
+              <input type="text" class="poll-input" id="pollQuestion" maxlength="120" placeholder="Ask corpers a question" aria-label="Poll question">
+              <p class="field-error" id="questionError" role="alert"></p>
+            </div>
+
+            <div class="poll-section">
+              <div class="poll-label"><span class="mono">OPTIONS</span><span class="note">Corpers can choose one answer</span></div>
+              <div class="option-list" id="optionList"></div>
+              <p class="field-error" id="optionsError" role="alert"></p>
+            </div>
+
+            <div class="poll-foot">
+              <button type="button" class="add-option" id="addOption">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Add option
+              </button>
+              <label class="duration">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Poll Duration:
+                <select id="pollDays" aria-label="Poll duration">
+                  <option value="1">1 day</option>
+                  <option value="3" selected>3 days</option>
+                  <option value="7">7 days</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <!-- Bottom toolbar -->
+          <div class="compose-foot">
+            <button type="button" class="foot-btn" id="imageBtn" aria-label="Add pictures">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            </button>
+            <button type="button" class="foot-btn" id="videoBtn" aria-label="Add a video">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+            </button>
+            <button type="button" class="foot-btn" id="linkBtn" aria-label="Add a link">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </button>
+            <button type="button" class="foot-btn is-on" id="pollBtn" aria-label="Add or remove the poll" aria-pressed="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="17" x2="8" y2="12"/><line x1="12" y1="17" x2="12" y2="7"/><line x1="16" y1="17" x2="16" y2="10"/></svg>
+            </button>
+            <span class="foot-note" id="footNote" role="status"></span>
+            <span class="char-count mono"><span id="charCount">0 / 500</span><span class="char-dot" id="charDot"></span></span>
+          </div>
+          <input type="file" id="fileInput" accept="image/jpeg,image/png" multiple hidden>
+
+          <p class="form-error" id="formError" role="alert"></p>
+        </section>
+
+        <!-- Right column -->
+        <aside class="poll-side" aria-label="Community information">
+          <div class="side-head">
+            <h2>Online members</h2>
+            <a href="#">View All</a>
+          </div>
+          <div class="side-avatars" id="sideAvatars"></div>
+
+          <div class="rules-card">
+            <div class="rules-head">
+              <h2>Community Rules</h2>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"/><path d="m16 16 6-6"/><path d="m21.5 10.5-8-8"/><path d="m8 8 6-6"/><path d="m8.5 7.5 8 8"/></svg>
+            </div>
+            <ul>
+              <li><strong>Be respectful</strong> and polite to everyone in the hub.</li>
+              <li><strong>No spam</strong> or irrelevant rental broker scams.</li>
+              <li><strong>No harassment</strong> or toxic conduct.</li>
+              <li><strong>Keep community clean</strong> and verify LGA credentials.</li>
+            </ul>
+            <a href="#" class="guidelines">
+              View all community guidelines
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-footer">
+          <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+          <span class="logo-text"><strong>NYSC</strong> Connect</span>
+        </a>
+        <p>Helping corps members find home, community and confidence throughout their service year.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>PRODUCT</h4>
+        <a href="index.html">Find Accommodation</a>
+        <a href="community.html">Community</a>
+        <a href="community.html">Explore Your Area</a>
+        <a href="landlord.html">For Landlords</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <a href="index.html">About Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>SUPPORT</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer-col footer-connect">
+        <h4>CONNECT</h4>
+        <a href="#" class="btn btn-footer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2"/>
+            <line x1="11" y1="18" x2="13" y2="18"/>
+          </svg>
+          Download App
+        </a>
+        <a href="landlord.html" class="btn btn-footer">🤝 For Landlords</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 NYSC Connect. All rights reserved.</p>
+      <p>Made with ♥ for Nigerian Corps Members</p>
+    </div>
+  </footer>
+
+  <script src="community-data.js"></script>
+  <script src="feed-data.js"></script>
+  <script>
+    /* ===== Mobile nav ===== */
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      navToggle.classList.toggle("is-open", isOpen);
+      navToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    mainNav.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("is-open");
+        navToggle.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* ===== Which community, who is signed in, and their profile ===== */
+    const allCommunities = [...COMMUNITIES, ...LGA_COMMUNITIES];
+    const params = new URLSearchParams(window.location.search);
+    const current = allCommunities.find((c) => c.id === params.get("c")) || COMMUNITIES[0];
+
+    let userName = "Sarah David";
+    try {
+      userName = localStorage.getItem("nyscUserName") || userName;
+    } catch (err) {
+      /* storage blocked, keep the sample name */
+    }
+
+    let profile = {};
+    try {
+      profile = JSON.parse(localStorage.getItem("nyscProfile")) || {};
+    } catch (err) {
+      profile = {};
+    }
+    const myLga = (profile.lga || "Epe").replace(/ LGA$/i, "");
+    const myPpa = profile.ppa || "Government College";
+
+    document.getElementById("userName").textContent = userName;
+    document.getElementById("authorName").textContent = userName;
+    document.getElementById("authorCommunity").textContent = current.name;
+    document.querySelector(".side-item.is-active").href = `create-post.html?c=${current.id}`;
+    document.title = `Create Post - ${current.name} - NYSC Connect`;
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function crestHtml(community) {
+      const src = community.image || PLACEHOLDER_IMAGE;
+      return `<span class="crest" aria-hidden="true"><img src="${src}" alt="" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMAGE}'"></span>`;
+    }
+
+    /* ===== My communities (left side) and online members (right side) ===== */
+    const STORAGE_KEY = "nyscJoinedCommunities";
+
+    function readJoined() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    const mineIds = [...DEFAULT_MINE];
+    readJoined().forEach((id) => { if (!mineIds.includes(id)) mineIds.push(id); });
+
+    document.getElementById("myList").innerHTML = mineIds
+      .map((id) => allCommunities.find((c) => c.id === id))
+      .filter(Boolean)
+      .map((c) => `
+        <li>
+          <a href="community-feed.html?c=${c.id}" class="${c.id === current.id ? "is-active" : ""}">
+            ${crestHtml(c)}
+            <span>${escapeHtml(c.name)}</span>
+            <span class="my-dot"></span>
+          </a>
+        </li>`)
+      .join("");
+
+    document.getElementById("sideAvatars").innerHTML =
+      ONLINE_MEMBERS.map((m) => `<img class="avatar" src="${m.avatar || PLACEHOLDER_AVATAR}" alt="" onerror="this.onerror=null;this.src='${PLACEHOLDER_AVATAR}'">`).join("") +
+      (ONLINE_MORE ? `<span class="more-bubble">+${ONLINE_MORE}</span>` : "");
+
+    /* ===== The text ===== */
+    const MAX_CHARS = 500;
+    const postText = document.getElementById("postText");
+    const textError = document.getElementById("textError");
+    const footNote = document.getElementById("footNote");
+    let noteTimer = null;
+
+    function say(message) {
+      footNote.textContent = message;
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => { footNote.textContent = ""; }, 2600);
+    }
+
+    function growText() {
+      postText.style.height = "auto";
+      postText.style.height = Math.max(130, postText.scrollHeight) + "px";
+    }
+
+    function updateCount() {
+      const length = postText.value.length;
+      document.getElementById("charCount").textContent = `${length} / ${MAX_CHARS}`;
+      document.getElementById("charDot").classList.toggle("is-full", length >= MAX_CHARS);
+    }
+
+    postText.addEventListener("input", () => {
+      growText();
+      updateCount();
+      textError.textContent = "";
+    });
+
+    function insertAtCursor(text) {
+      const start = postText.selectionStart ?? postText.value.length;
+      const end = postText.selectionEnd ?? postText.value.length;
+      postText.value = (postText.value.slice(0, start) + text + postText.value.slice(end)).slice(0, MAX_CHARS);
+      const pos = Math.min(start + text.length, MAX_CHARS);
+      postText.focus();
+      postText.setSelectionRange(pos, pos);
+      growText();
+      updateCount();
+    }
+
+    /* ===== Tags ===== */
+    const MAX_TAGS = 5;
+    const tagChips = document.getElementById("tagChips");
+    const tagInline = document.getElementById("tagInline");
+    const tagError = document.getElementById("tagError");
+    let tags = [];
+
+    function renderTags() {
+      tagChips.innerHTML = tags
+        .map((t, i) => `<span class="tag-chip2">#${escapeHtml(t)}<button type="button" data-remove-tag="${i}" aria-label="Remove tag ${escapeHtml(t)}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></span>`)
+        .join(" ");
+      document.getElementById("tagCount").textContent = `${tags.length} ${tags.length === 1 ? "tag" : "tags"} selected`;
+    }
+
+    function addTag(raw) {
+      const clean = String(raw).replace(/^#+/, "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 20);
+      if (!clean) return false;
+      if (tags.some((t) => t.toLowerCase() === clean.toLowerCase())) return true;
+      if (tags.length >= MAX_TAGS) {
+        tagError.textContent = `You can add up to ${MAX_TAGS} tags.`;
+        return false;
+      }
+      tagError.textContent = "";
+      tags.push(clean);
+      renderTags();
+      return true;
+    }
+
+    function removeTagByName(name) {
+      const i = tags.findIndex((t) => t.toLowerCase() === name.toLowerCase());
+      if (i >= 0) {
+        tags.splice(i, 1);
+        renderTags();
+      }
+    }
+
+    document.getElementById("tagRow").addEventListener("click", (e) => {
+      const remove = e.target.closest("[data-remove-tag]");
+      if (!remove) return;
+      /* Removing the Poll tag does not remove the poll itself */
+      tags.splice(Number(remove.dataset.removeTag), 1);
+      tagError.textContent = "";
+      renderTags();
+    });
+
+    document.getElementById("addTagBtn").addEventListener("click", () => {
+      tagInline.hidden = false;
+      tagInline.focus();
+    });
+
+    tagInline.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === ",") {
+        e.preventDefault();
+        if (addTag(tagInline.value)) tagInline.value = "";
+      } else if (e.key === "Escape") {
+        tagInline.value = "";
+        tagInline.hidden = true;
+      }
+    });
+    tagInline.addEventListener("blur", () => {
+      if (tagInline.value) addTag(tagInline.value);
+      tagInline.value = "";
+      tagInline.hidden = true;
+    });
+
+    document.getElementById("tagLgaBtn").addEventListener("click", () => addTag(myLga));
+
+    /* ===== PPA location ===== */
+    const locationChip = document.getElementById("locationChip");
+    let ppaLocation = "";
+
+    locationChip.addEventListener("click", () => {
+      ppaLocation = ppaLocation ? "" : myPpa;
+      locationChip.classList.toggle("is-on", Boolean(ppaLocation));
+      locationChip.setAttribute("aria-pressed", String(Boolean(ppaLocation)));
+      document.getElementById("locationChipText").textContent = ppaLocation || "Add PPA Location";
+    });
+
+    /* ===== The poll ===== */
+    const MIN_OPTIONS = 2;
+    const MAX_OPTIONS = 6;
+    const pollCard = document.getElementById("pollCard");
+    const pollQuestion = document.getElementById("pollQuestion");
+    const optionList = document.getElementById("optionList");
+    const addOptionBtn = document.getElementById("addOption");
+    const pollChip = document.getElementById("pollChip");
+    const pollBtn = document.getElementById("pollBtn");
+    let pollOn = true;
+    let options = ["", "", ""];
+
+    function renderOptions() {
+      optionList.innerHTML = options
+        .map((value, i) => `
+          <div class="option-row">
+            <span class="num">${i + 1}</span>
+            <input type="text" maxlength="60" value="${escapeHtml(value)}" data-option="${i}" placeholder="Option ${i + 1}" aria-label="Option ${i + 1}">
+            <button type="button" class="x" data-remove-option="${i}" aria-label="Remove option ${i + 1}" ${options.length <= MIN_OPTIONS ? "disabled" : ""}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>`)
+        .join("");
+      addOptionBtn.disabled = options.length >= MAX_OPTIONS;
+    }
+
+    optionList.addEventListener("input", (e) => {
+      const input = e.target.closest("[data-option]");
+      if (!input) return;
+      options[Number(input.dataset.option)] = input.value;
+      input.closest(".option-row").classList.remove("has-error");
+      document.getElementById("optionsError").textContent = "";
+    });
+
+    optionList.addEventListener("click", (e) => {
+      const remove = e.target.closest("[data-remove-option]");
+      if (!remove || remove.disabled) return;
+      options.splice(Number(remove.dataset.removeOption), 1);
+      renderOptions();
+    });
+
+    addOptionBtn.addEventListener("click", () => {
+      if (options.length >= MAX_OPTIONS) return;
+      options.push("");
+      renderOptions();
+      const inputs = optionList.querySelectorAll("input");
+      inputs[inputs.length - 1].focus();
+    });
+
+    pollQuestion.addEventListener("input", () => {
+      pollQuestion.classList.remove("has-error");
+      document.getElementById("questionError").textContent = "";
+    });
+
+    function setPoll(on) {
+      pollOn = on;
+      pollCard.hidden = !on;
+      pollChip.classList.toggle("is-on", on);
+      pollChip.setAttribute("aria-pressed", String(on));
+      pollBtn.classList.toggle("is-on", on);
+      pollBtn.setAttribute("aria-pressed", String(on));
+      document.getElementById("pollChipText").textContent = on ? "Poll Attached" : "Add Poll";
+      document.getElementById("pollChipCheck").style.display = on ? "" : "none";
+
+      if (on) addTag("Poll");
+      else removeTagByName("Poll");
+    }
+
+    document.getElementById("removePoll").addEventListener("click", () => setPoll(false));
+    pollChip.addEventListener("click", () => setPoll(!pollOn));
+    pollBtn.addEventListener("click", () => setPoll(!pollOn));
+
+    /* ===== Pictures, video and links ===== */
+    const MAX_IMAGES = 4;
+    const MAX_BYTES = 5 * 1024 * 1024;
+    const fileInput = document.getElementById("fileInput");
+    const imageError = document.getElementById("imageError");
+    const previews = document.getElementById("previews");
+    let images = [];
+
+    function toDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const longest = Math.max(img.width, img.height) || 1;
+            const scale = Math.min(1, 1200 / longest);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext && canvas.getContext("2d");
+            if (!ctx) {
+              resolve(reader.result);
+              return;
+            }
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.75));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPreviews() {
+      previews.innerHTML = images
+        .map((src, i) => `
+          <div class="preview">
+            <img src="${src}" alt="Picture ${i + 1}">
+            <button type="button" data-remove-image="${i}" aria-label="Remove picture ${i + 1}">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>`)
+        .join("");
+    }
+
+    previews.addEventListener("click", (e) => {
+      const button = e.target.closest("[data-remove-image]");
+      if (!button) return;
+      images.splice(Number(button.dataset.removeImage), 1);
+      imageError.textContent = "";
+      renderPreviews();
+    });
+
+    async function addFiles(fileList) {
+      imageError.textContent = "";
+      const problems = [];
+
+      for (const file of Array.from(fileList)) {
+        if (!/^image\/(jpeg|png)$/.test(file.type)) {
+          problems.push(`${file.name} is not a JPG or PNG file.`);
+        } else if (file.size > MAX_BYTES) {
+          problems.push(`${file.name} is bigger than 5MB.`);
+        } else if (images.length >= MAX_IMAGES) {
+          problems.push(`You can add up to ${MAX_IMAGES} pictures.`);
+          break;
+        } else {
+          try {
+            images.push(await toDataUrl(file));
+          } catch (err) {
+            problems.push(`We could not read ${file.name}.`);
+          }
+        }
+      }
+
+      renderPreviews();
+      imageError.textContent = problems.join(" ");
+    }
+
+    document.getElementById("imageBtn").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      addFiles(fileInput.files);
+      fileInput.value = "";
+    });
+
+    document.getElementById("videoBtn").addEventListener("click", () => say("This post currently supports images rather than video."));
+
+    document.getElementById("linkBtn").addEventListener("click", () => {
+      let url = String(window.prompt("Paste the link address", "https://") || "").trim();
+      if (!url || /^(javascript|data|vbscript|file):/i.test(url)) return;
+      if (!/^(https?:\/\/|mailto:)/i.test(url)) url = "https://" + url;
+      if (!/^(https?:\/\/|mailto:)\S+$/i.test(url)) return;
+      insertAtCursor(url + " ");
+    });
+
+    /* ===== Leaving without posting ===== */
+    function hasWork() {
+      return Boolean(postText.value.trim() || pollQuestion.value.trim() || options.some((o) => o.trim()) || images.length);
+    }
+
+    function leave() {
+      if (hasWork() && !window.confirm("Discard this post?")) return;
+      window.location.href = `community-feed.html?c=${current.id}`;
+    }
+
+    document.getElementById("backBtn").addEventListener("click", leave);
+    document.getElementById("closeBtn").addEventListener("click", leave);
+
+    /* ===== Publishing ===== */
+    const MY_POSTS_KEY = "nyscMyPosts";
+    const formError = document.getElementById("formError");
+
+    function readAllMyPosts() {
+      try {
+        return JSON.parse(localStorage.getItem(MY_POSTS_KEY)) || {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function publish() {
+      formError.textContent = "";
+      let valid = true;
+      const text = postText.value.trim();
+
+      if (!text) {
+        textError.textContent = "Write something for your post.";
+        valid = false;
+      }
+
+      let poll = null;
+      if (pollOn) {
+        const question = pollQuestion.value.trim();
+        const filled = options.map((o) => o.trim()).filter(Boolean);
+        const unique = new Set(filled.map((o) => o.toLowerCase()));
+
+        if (question.length < 3) {
+          pollQuestion.classList.add("has-error");
+          document.getElementById("questionError").textContent = "Add a question for the poll.";
+          valid = false;
+        }
+
+        if (filled.length < MIN_OPTIONS) {
+          document.getElementById("optionsError").textContent = "Fill in at least two options.";
+          optionList.querySelectorAll(".option-row").forEach((row, i) => {
+            if (!options[i].trim()) row.classList.add("has-error");
+          });
+          valid = false;
+        } else if (unique.size !== filled.length) {
+          document.getElementById("optionsError").textContent = "Each option must be different.";
+          valid = false;
+        }
+
+        if (valid) {
+          const days = Number(document.getElementById("pollDays").value);
+          poll = {
+            question,
+            options: filled.map((o) => ({ text: o, votes: 0 })),
+            days,
+            endsAt: Date.now() + days * 24 * 60 * 60 * 1000
+          };
+        }
+      }
+
+      if (!valid) {
+        (!text ? postText : pollQuestion).focus();
+        return;
+      }
+
+      const post = {
+        id: `${current.id}-mine-${Date.now()}`,
+        author: userName,
+        time: "Just now",
+        tag: "",
+        tags: [...tags],
+        title: "",
+        text,
+        images: [...images],
+        poll,
+        location: ppaLocation,
+        votes: 0,
+        comments: 0,
+        avatar: MY_AVATAR
+      };
+
+      /* Placeholder: a real backend must save the post, its poll and its pictures here */
+      const all = readAllMyPosts();
+      all[current.id] = [post, ...(all[current.id] || [])];
+
+      try {
+        localStorage.setItem(MY_POSTS_KEY, JSON.stringify(all));
+      } catch (err) {
+        formError.textContent = images.length
+          ? "There is not enough browser storage for these pictures. Remove one and try again."
+          : "Your post could not be saved. Please try again.";
+        return;
+      }
+
+      document.getElementById("publishBtn").disabled = true;
+      window.location.href = `community-feed.html?c=${current.id}`;
+    }
+
+    document.getElementById("publishBtn").addEventListener("click", publish);
+
+    /* ===== Starting point =====
+       A draft from the Create Post form comes along, and #preview fills in the design's example. */
+    let draft = null;
+    try {
+      draft = JSON.parse(sessionStorage.getItem("nyscDraft"));
+      sessionStorage.removeItem("nyscDraft");
+    } catch (err) {
+      draft = null;
+    }
+
+    if (draft) {
+      postText.value = String(draft.text || "").slice(0, MAX_CHARS);
+      (draft.tags || []).forEach((t) => addTag(t));
+    }
+
+    renderOptions();
+    setPoll(true);
+
+    /* Preview helper (REMOVE BEFORE LAUNCH): add #preview to the page address to see the design's example */
+    if (window.location.hash === "#preview") {
+      postText.value = "Fellow Corpers, please participate in this quick check to help us coordinate transportation and lodge handovers for new arrivals at our PPA clusters!";
+      tags = [];
+      ["CDS", "Poll", "LagosCorpers"].forEach((t) => addTag(t));
+      pollQuestion.value = "When is your PPA resumption date?";
+      options = ["Immediate (This week)", "Next week Monday", "Next month"];
+      renderOptions();
+    }
+
+    growText();
+    updateCount();
+  </script>
+</body>
+</html>

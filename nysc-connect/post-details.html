@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post Details - NYSC Connect</title>
+<link rel="stylesheet" href="community.css">
+<link rel="stylesheet" href="feed.css">
+<link rel="stylesheet" href="post-details.css">
+<link rel="stylesheet" href="nysc-brand.css">
+<script defer src="member-chat-links.js"></script>
+<script defer src="member-notification-state.js"></script>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+        <span class="logo-text"><strong>NYSC</strong> Connect</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="member-home.html" class="nav-link">Home</a>
+        <a href="member-search.html" class="nav-link">Find Accommodation</a>
+        <a href="community.html" class="nav-link is-active" aria-current="page">Community</a>
+        <a href="community.html" class="nav-link">Explore</a>
+        <a href="landlord.html" class="nav-link">Landlord</a>
+        <a href="index.html" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <a href="member-messages.html" class="icon-btn" aria-label="Messages">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <line x1="8" y1="10" x2="8.01" y2="10"/>
+            <line x1="12" y1="10" x2="12.01" y2="10"/>
+            <line x1="16" y1="10" x2="16.01" y2="10"/>
+          </svg>
+          <span class="badge-dot" hidden></span>
+        </a>
+        <a href="member-notifications.html" class="icon-btn" aria-label="Notifications" data-notification-bell>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </a>
+        <div class="user-chip">
+          <span class="user-avatar" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+            </svg>
+          </span>
+          <span class="user-text">
+            <span class="user-name" id="userName">Sarah David</span><br>
+            <span class="user-role">Corps Member</span>
+          </span>
+        </div>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <div class="community-layout details-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>My communities</h2>
+      <ul class="my-list" id="myList"></ul>
+
+      <nav class="side-actions" aria-label="Community shortcuts">
+        <a href="create-post.html" class="side-item" id="createPostLink">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>
+            </svg>
+          </span>
+          <span class="side-text">Create Post</span>
+        </a>
+        <a href="community.html" class="side-item">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+          <span class="side-text">Explore Communities</span>
+        </a>
+        <a href="#" class="side-item" id="savedPostsLink">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </span>
+          <span class="side-text">Saved posts</span>
+        </a>
+      </nav>
+
+      <div class="why-card">
+        <h3>Why join your LGA Community?</h3>
+        <ul>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <line x1="12" y1="20" x2="12.01" y2="20"/>
+              </svg>
+            </span>
+            Connect with corps members
+          </li>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+            </span>
+            Share updates instantly
+          </li>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            Get help &amp; Support
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+
+    <main class="community-main details-main" id="mainContent">
+      <div class="details-grid">
+        <section class="details-thread" aria-label="Post and replies">
+          <div class="details-content" id="postDetailsContent">
+            <article class="details-post" id="mainPost">
+              <div class="details-post-author">
+                <a id="detailAvatarLink" class="details-profile-link" href="member-profile.html?c=lagos&member=adeola-esther" aria-label="View Adeola's profile"><img id="detailAvatar" class="details-avatar" src="https://images.unsplash.com/photo-1580383922741-c7e160e88953?auto=format&fit=crop&w=240&h=240&q=80" alt=""></a>
+                <div class="details-byline"><a id="detailAuthorLink" class="details-author-link" href="member-profile.html?c=lagos&member=adeola-esther"><strong id="detailAuthor">Adeola</strong></a><span id="detailTime">2h ago</span></div>
+                <button type="button" class="details-more" id="postMenuButton" aria-label="More post options" title="More post options"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button>
+              </div>
+              <div class="details-tags" id="detailTags"><span class="details-tag">Accommodation</span></div>
+              <p class="details-body" id="detailText">Looking for a room around surulere. Budget 100k-150k<br>Anyone interested?</p>
+              <div class="details-photos" id="detailPhotos" aria-label="Post photos"></div>
+              <div class="details-poll" id="detailPoll" hidden></div>
+              <div class="details-actions" id="mainActions">
+                <div class="details-voting">
+                  <button type="button" class="detail-action" data-action="up" aria-label="Like this post" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 14 5-5 5 5"/><path d="M12 19V9"/><path d="M8 6h8"/></svg></button>
+                  <span id="detailLikes">42</span>
+                  <button type="button" class="detail-action" data-action="down" aria-label="Dislike this post" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/><path d="M12 5v10"/><path d="M8 18h8"/></svg></button>
+                </div>
+                <button class="detail-action" data-action="comment" type="button" aria-label="Write a reply"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span id="detailCommentCount">18</span></button>
+                <button class="detail-action" data-action="share" type="button"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19v-7a5 5 0 0 1 5-5h9"/><path d="m14 3 5 4-5 4"/></svg><span>Share</span></button>
+                <button class="detail-action" data-action="save" type="button" aria-label="Save post" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+              </div>
+            </article>
+            <div class="details-comments-toolbar">
+              <span class="details-comments-label">Comments</span>
+              <button type="button" class="details-filter-trigger" id="openCommentFilters" aria-haspopup="dialog" aria-controls="commentFilterDialog">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+                Sort &amp; Filter
+              </button>
+            </div>
+            <div class="details-comments" id="detailComments" aria-label="Replies"></div>
+            <section class="details-reply-area" id="replyArea" hidden aria-label="Write a reply">
+              <form class="details-reply-form" id="replyForm">
+                <label for="replyText">Write a reply</label>
+                <textarea id="replyText" maxlength="400" required placeholder="Write your comment..." rows="3"></textarea>
+                <div><button type="submit">Post comment</button><button type="button" id="cancelReply">Cancel</button></div>
+              </form>
+            </section>
+            <button type="button" class="details-open-reply" id="openReply">Write a comment</button>
+          </div>
+          <div class="details-not-found" id="postNotFound" hidden><h1>Post not found</h1><p>This post may no longer be available in this community.</p><a href="community-feed.html" id="returnFeed">Return to community feed</a></div>
+        </section>
+        <aside class="details-aside" aria-label="Community information">
+          <nav class="details-aside-links" aria-label="Community shortcuts">
+            <button type="button" class="details-side-link" id="showMembers"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span><b>View Community Members</b><small>See all members in this community</small></span><span class="side-chevron" aria-hidden="true">›</span></button>
+            <button type="button" class="details-side-link" id="showGuidelines"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span><b>View Community Guidelines</b><small>Please review our guidelines to keep this community respectful and safe.</small></span></button>
+            <button type="button" class="details-side-link is-danger" id="exitCommunity"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span><b>Exit Community</b><small>Leave this community</small></span></button>
+          </nav>
+          <div class="details-members">
+            <div class="details-members-heading"><h2>ONLINE MEMBERS</h2><button type="button" id="showAllMembers">View All</button></div>
+            <div class="details-member-avatars" id="detailOnline"></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <dialog id="detailMembersModal" class="details-modal" aria-labelledby="membersTitle"><div class="details-modal-heading"><h2 id="membersTitle">Community members</h2><button type="button" data-close-dialog aria-label="Close dialog">×</button></div><p>Explore members of this community.</p><div id="memberList"></div></dialog>
+  <dialog class="ny-guidelines-dialog" id="detailGuidelinesModal" aria-labelledby="guidelinesTitle" aria-describedby="guidelinesDescription">
+    <div class="ny-guidelines-content">
+      <div class="ny-guidelines-top">
+        <div class="ny-guidelines-heading-row">
+          <span class="ny-guidelines-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2 3.5 5.5V11c0 5.7 3.7 9.6 8.5 11 4.8-1.4 8.5-5.3 8.5-11V5.5L12 2Zm-1.3 13.6-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4-6 6Z"/></svg> OFFICIAL CODE &amp; POLICY • NYSC CONNECT</span>
+          <button type="button" class="ny-guidelines-close" data-close-dialog aria-label="Close community guidelines"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <h2 id="guidelinesTitle">Community Guidelines</h2>
+        <p id="guidelinesDescription" class="ny-guidelines-subtitle">Standards and principles governing all members across NYSC Connect platforms nationwide.</p>
+        <div class="ny-guidelines-intro"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg><p>Our community thrives on <strong>mutual respect</strong> and <strong>shared support</strong>. Please review the 4 fundamental standards below before participating:</p></div>
+      </div>
+      <div class="ny-guidelines-scroll" tabindex="0" aria-label="Community guidelines sections">
+        <section class="ny-guidelines-rule">
+          <span class="ny-guidelines-number">1</span>
+          <div><h3>Respect &amp; Courtesy <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></h3><ul><li>Treat every Corps Member with dignity regardless of background, state of origin, religion, or platoon.</li><li>Communicate constructively and resolve disagreements politely without hostility or derogatory slurs.</li></ul></div>
+        </section>
+        <section class="ny-guidelines-rule">
+          <span class="ny-guidelines-number">2</span>
+          <div><h3>Helpful &amp; Relevant Posts <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h13v11H7l-3 3V4Zm16 6v10l-3-3h-7"/></svg></h3><ul><li>Keep questions and discussions centred on NYSC life, PPA relocations, camp advice, allowances, and career growth.</li><li>Share accurate, verified info. Clarify personal opinions and cite trusted official NYSC directorate updates.</li></ul></div>
+        </section>
+        <section class="ny-guidelines-rule ny-guidelines-rule-danger">
+          <span class="ny-guidelines-number">3</span>
+          <div><h3>Zero Tolerance Violations <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M10 3l11 11M3 10l11 11M4 20h16"/></svg></h3><p class="ny-guidelines-warning"><strong>No harassment, bullying, or hate speech:</strong> Discrimination, ethnic intimidation, or targeted abuse is prohibited. Reports of misconduct will be reviewed and may lead to account restrictions.</p><ul><li>Do not threaten, intimidate, or target other members.</li></ul></div>
+        </section>
+        <section class="ny-guidelines-rule">
+          <span class="ny-guidelines-number">4</span>
+          <div><h3>Safety &amp; Privacy <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></h3><ul><li>Do not share other people's personal details or photographs without their permission.</li><li>Avoid scams, spam, and misleading accommodation adverts. Verify listings and PPA information before relying on them.</li></ul></div>
+        </section>
+      </div>
+    </div>
+    <div class="ny-guidelines-footer"><p><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9 18H4v-7h5Zm2-8h5l2-5a2 2 0 0 1 4 1l-1 6 1 1v5a3 3 0 0 1-3 3h-8v-3l-2-4Z"/></svg> By continuing, you pledge to protect the NYSC community.</p><div class="ny-guidelines-footer-buttons"><button type="button" class="ny-guidelines-later" data-guidelines-later>Review Later</button><button type="button" class="ny-guidelines-agree" data-guidelines-agree>I Understand &amp; Agree</button></div></div>
+  </dialog>
+  <dialog id="imagePreview" class="details-image-modal" aria-label="Photo preview"><button type="button" id="closeImage" aria-label="Close image">×</button><img id="previewImage" alt="Enlarged post photograph"></dialog>
+  <!-- Action restricted notice: displayed only when the current member tries to react to their own post. -->
+  <dialog class="action-restricted-modal" id="actionRestrictedModal" aria-labelledby="actionRestrictedTitle" aria-describedby="actionRestrictedMessage">
+    <div class="action-restricted-icon" aria-hidden="true"><span>!</span></div>
+    <h2 id="actionRestrictedTitle">Action Restricted</h2>
+    <p id="actionRestrictedMessage">You cannot upvote your own post. Upvotes are for fellow corps members to acknowledge your contribution.</p>
+    <button type="button" class="action-restricted-button" id="actionRestrictedDismiss" autofocus>Understood</button>
+    <div class="action-restricted-footer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span>Community Integrity • NYSC Connect</span></div>
+  </dialog>
+  <!-- Sort and filter comments: scoped to this post and does not change the community feed. -->
+  <dialog class="comments-filter-modal" id="commentFilterDialog" aria-labelledby="commentFilterTitle" aria-describedby="commentFilterDescription">
+    <form id="commentFilterForm" method="dialog">
+      <div class="comments-filter-head">
+        <span class="comments-filter-status-dot" aria-hidden="true"></span>
+        <h2 id="commentFilterTitle">SORT &amp; FILTER COMMENTS</h2>
+        <span class="comments-filter-badge">Active</span>
+        <button type="button" class="comments-filter-close" id="closeCommentFilters" aria-label="Close sort and filter comments">&times;</button>
+      </div>
+      <p class="comments-filter-sr-only" id="commentFilterDescription">Choose an order and optionally restrict replies by posting area or admin status.</p>
+      <fieldset class="comments-filter-sort">
+        <legend>SORT BY</legend>
+        <label class="comments-filter-sort-option">
+          <input type="radio" name="commentsSort" value="top" checked>
+          <span class="comments-filter-sort-text"><strong>Top Comments</strong><small>Most upvoted community discussions</small></span>
+          <span class="comments-filter-check" aria-hidden="true">&#10003;</span>
+        </label>
+        <label class="comments-filter-sort-option">
+          <input type="radio" name="commentsSort" value="newest">
+          <span class="comments-filter-sort-text"><strong>Newest First</strong><small>Latest replies &amp; activity</small></span>
+          <span class="comments-filter-check" aria-hidden="true">&#10003;</span>
+        </label>
+        <label class="comments-filter-sort-option">
+          <input type="radio" name="commentsSort" value="oldest">
+          <span class="comments-filter-sort-text"><strong>Oldest First</strong><small>Chronological conversation order</small></span>
+          <span class="comments-filter-check" aria-hidden="true">&#10003;</span>
+        </label>
+      </fieldset>
+      <fieldset class="comments-filter-options">
+        <legend>FILTER BY</legend>
+        <label class="comments-filter-switch-row">
+          <span class="comments-filter-switch-copy"><strong>Corps members in your LGA</strong><small id="commentsLgaDescription">Surulere &amp; Ikeja postings only</small></span>
+          <input type="checkbox" id="commentsLgaOnly" class="comments-filter-switch-input" checked>
+          <span class="comments-filter-switch-track" aria-hidden="true"></span>
+        </label>
+        <label class="comments-filter-switch-row">
+          <span class="comments-filter-switch-copy"><strong>ADMIN</strong><small>Hide unofficial peer responses</small></span>
+          <input type="checkbox" id="commentsAdminOnly" class="comments-filter-switch-input">
+          <span class="comments-filter-switch-track" aria-hidden="true"></span>
+        </label>
+      </fieldset>
+      <button type="submit" class="comments-filter-apply">Apply Filter <span aria-hidden="true">&#8594;</span></button>
+    </form>
+  </dialog>
+
+  <!-- Post Options: one shared menu for the three-dot button on any feed post. -->
+  <div class="post-options-layer" id="postOptionsLayer" hidden>
+    <button type="button" class="post-options-shade" id="postOptionsShade" aria-label="Close post options"></button>
+    <div class="post-options-menu" id="postOptionsMenu" role="dialog" aria-modal="true" aria-label="Post or comment options" tabindex="-1">
+      <button class="post-options-item" type="button" data-post-option="save">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></svg>
+        <span class="post-options-label" id="postOptionsSaveLabel">Save Post</span>
+      </button>
+      <button class="post-options-item" type="button" data-post-option="share">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16 20 8l-8-6v4c-7 0-10 4-10 12 2-4 5-6 10-6v4Z"/></svg>
+        <span class="post-options-label">Share Post</span>
+      </button>
+      <button class="post-options-item" type="button" data-post-option="copy">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1L11.6 5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.8-1.8"/></svg>
+        <span class="post-options-label">Copy link</span>
+      </button>
+      <button class="post-options-item post-options-with-detail" type="button" data-post-option="hide">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10 5.3A11 11 0 0 1 12 5c5 0 9.2 3.3 10 7a10.5 10.5 0 0 1-3.3 5.3M6.4 6.4C4.2 7.6 2.6 9.5 2 12c.8 3.7 5 7 10 7 1.4 0 2.7-.3 3.9-.7M10 10a3 3 0 0 0 4 4"/></svg>
+        <span class="post-options-label">Hide Post<small>See fewer posts like this</small></span>
+      </button>
+      <button class="post-options-item post-options-report post-options-with-detail" type="button" data-post-option="report">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z"/><path d="M12 7v6m0 3h.01"/></svg>
+        <span class="post-options-label">Report Post<small>Report this post or user</small></span>
+      </button>
+      <button type="button" class="post-options-cancel" id="postOptionsCancel">Cancel</button>
+    </div>
+  </div>
+  <!-- Report Content: frontend-only form, opened from a post's Report Post option. -->
+  <dialog class="report-content-dialog" id="reportContentDialog" aria-labelledby="reportContentTitle" aria-describedby="reportContentPrompt">
+    <form id="reportContentForm" novalidate>
+      <h2 id="reportContentTitle">Report Content</h2>
+      <fieldset class="report-content-reasons" id="reportContentReasons">
+        <legend id="reportContentPrompt">Why are you reporting this?</legend>
+        <label class="report-content-reason"><span>Spam</span><input type="radio" name="reportReason" value="Spam"></label>
+        <label class="report-content-reason"><span>Harassment or bullying</span><input type="radio" name="reportReason" value="Harassment or bullying"></label>
+        <label class="report-content-reason"><span>False information</span><input type="radio" name="reportReason" value="False information"></label>
+        <label class="report-content-reason"><span>Scam or fraud</span><input type="radio" name="reportReason" value="Scam or fraud"></label>
+        <label class="report-content-reason"><span>Inappropriate content</span><input type="radio" name="reportReason" value="Inappropriate content"></label>
+        <label class="report-content-reason"><span>Other</span><input type="radio" name="reportReason" value="Other"></label>
+      </fieldset>
+      <p class="report-content-error" id="reportContentError" role="alert" aria-live="polite"></p>
+      <label class="report-content-details-label" for="reportContentDetails">Additional details (optional)</label>
+      <textarea id="reportContentDetails" name="details" rows="4" maxlength="1000" placeholder="Tell us more about the issue....."></textarea>
+      <div class="report-content-actions">
+        <button type="button" class="report-content-cancel" id="reportContentCancel">Cancel</button>
+        <button type="submit" class="report-content-submit">Report Content</button>
+      </div>
+    </form>
+  </dialog>
+  <!-- Report success receipt. IDs and reports are stored in this browser until a backend exists. -->
+  <dialog class="report-success-dialog" id="reportSuccessDialog" tabindex="-1" aria-labelledby="reportSuccessTitle" aria-describedby="reportSuccessMessage">
+    <div class="report-success-emblem" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="50" height="50" fill="none">
+        <path d="M24 3 40 9v13c0 11-7.2 18.5-16 23-8.8-4.5-16-12-16-23V9L24 3Z" fill="#006643"/>
+        <path d="m16.5 24 5 5 10-11" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2 id="reportSuccessTitle">Report Saved</h2>
+    <p class="report-success-intro" id="reportSuccessMessage">Your report details have been saved on this device. Keep the reference below for your records.</p>
+    <section class="report-success-next" aria-labelledby="reportSuccessNextTitle">
+      <h3 id="reportSuccessNextTitle">What happens next?</h3>
+      <div class="report-success-info-row">
+        <span class="report-success-minicon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+        </span>
+        <p>Keep your report reference for future enquiries about this content.</p>
+      </div>
+      <div class="report-success-info-row report-success-reference-row">
+        <span class="report-success-minicon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <div class="report-success-reference">
+          <span>Report ID</span>
+          <strong id="reportSuccessId"></strong>
+        </div>
+        <button type="button" class="report-success-copy" id="reportSuccessCopy" aria-label="Copy report ID" title="Copy report ID">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+        </button>
+      </div>
+    </section>
+    <p class="report-success-copy-status" id="reportSuccessCopyStatus" role="status" aria-live="polite"></p>
+    <div class="report-success-actions">
+      <button type="button" class="report-success-done" id="reportSuccessDone">Done</button>
+      <button type="button" class="report-success-back" id="reportSuccessBack">Go back to community</button>
+    </div>
+  </dialog>
+
+  <div class="details-toast" id="detailsToast" role="status" aria-live="polite"></div>
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-footer">
+          <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+          <span class="logo-text"><strong>NYSC</strong> Connect</span>
+        </a>
+        <p>Helping corps members find home, community and confidence throughout their service year.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>PRODUCT</h4>
+        <a href="index.html">Find Accommodation</a>
+        <a href="community.html">Community</a>
+        <a href="community.html">Explore Your Area</a>
+        <a href="landlord.html">For Landlords</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <a href="index.html">About Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>SUPPORT</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer-col footer-connect">
+        <h4>CONNECT</h4>
+        <a href="#" class="btn btn-footer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2"/>
+            <line x1="11" y1="18" x2="13" y2="18"/>
+          </svg>
+          Download App
+        </a>
+        <a href="landlord.html" class="btn btn-footer">🤝 For Landlords</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 NYSC Connect. All rights reserved.</p>
+      <p>Made with ♥ for Nigerian Corps Members</p>
+    </div>
+  </footer>
+
+  <script src="community-data.js"></script>
+  <script src="feed-data.js"></script>
+  <script src="post-details.js"></script>
+</body>
+</html>

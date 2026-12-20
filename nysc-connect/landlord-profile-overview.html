@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View and manage your NYSC Connect landlord account profile.">
+  <title>My Profile | NYSC Connect Landlord</title>
+  <link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <link rel="stylesheet" href="landlord-profile-overview.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="po-sprite" aria-hidden="true"><defs>
+ <symbol id="po-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+ <symbol id="po-property" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-7v-7h-4v7H3z"/><path d="M17 3h4v5"/></symbol>
+ <symbol id="po-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6 8 7 8-7"/></symbol>
+ <symbol id="po-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.2 8.5-8 11-4.8-2.5-8-6-8-11V5Z"/><path d="m8 12 3 3 5-6"/></symbol>
+ <symbol id="po-verified" viewBox="0 0 24 24"><path d="m12 2.5 2.2 1.3 2.5-.1 1.2 2.2 2.2 1.3-.1 2.5L21 12l-1.1 2.3.1 2.5-2.2 1.3-1.2 2.2-2.5-.1L12 21.5l-2.2-1.3-2.5.1-1.2-2.2-2.2-1.3.1-2.5L3 12l1.1-2.3-.1-2.5L6.2 6l1.2-2.2 2.5.1L12 2.5Z"/><path d="m8.2 12 2.4 2.5 5.1-5.5"/></symbol>
+ <symbol id="po-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.5 21v-1.7c0-4 3.1-6.6 7.5-6.6s7.5 2.6 7.5 6.6V21Z"/></symbol>
+ <symbol id="po-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M10 2h4l.5 2.2 2 1 2-.8 2 3.5-1.6 1.6v3l1.6 1.6-2 3.5-2-.8-2 1L14 21h-4l-.5-2.2-2-1-2 .8-2-3.5 1.6-1.6v-3L3.5 7.9l2-3.5 2 .8 2-1z"/></symbol>
+ <symbol id="po-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.4a2.7 2.7 0 0 1 5.2.7c0 1.6-2.7 2.4-2.7 4.1M12 17.7h.01"/></symbol>
+ <symbol id="po-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-2.5 8.5-2.5 8.5h17S18 14 18 8ZM10 21h4"/></symbol>
+ <symbol id="po-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.1 4.2-2 1.5c1.1 2.6 3 4.6 5.6 5.6l1.5-2 4.2 1.1v3c0 1.2-1 2-2.3 2C9.7 20 4 14.3 4 6.4 4 5.2 5 3 6.5 3Z"/></symbol>
+ <symbol id="po-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></symbol>
+ <symbol id="po-edit" viewBox="0 0 24 24"><path d="m4 15 11-11 5 5-11 11-6 1 1-6Z"/><path d="m12.5 6.5 5 5"/></symbol>
+ <symbol id="po-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="po-logout" viewBox="0 0 24 24"><path d="M12 3H4v18h8M16 7l5 5-5 5M21 12H9"/></symbol>
+ <symbol id="po-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M19 19a5 5 0 0 1-5 3h-3"/></symbol>
+ <symbol id="po-message" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="m7 19-2 3v-3"/></symbol>
+ <symbol id="po-user-settings" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1a7 7 0 0 1 11.5-5.3"/><circle cx="18" cy="17" r="2"/><path d="M18 12.5v2M18 19v2M13.5 17h2M20.5 17h2"/></symbol>
+</defs></svg>
+<div class="po-shell">
+ <aside class="po-sidebar" aria-label="Landlord portal navigation">
+  <a class="po-brand nysc-brand-inline" href="landlord.html"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC<br>Connect</span></a>
+  <nav class="po-nav" aria-label="Portal sections">
+   <a href="landlord-dashboard.html"><svg><use href="#po-grid"/></svg>Dashboard</a>
+   <a href="landlord-listings.html"><svg><use href="#po-property"/></svg>My Listings</a>
+   <a href="landlord-messages.html"><svg><use href="#po-mail"/></svg>Messages</a>
+   <a href="landlord-verification-dashboard.html"><svg><use href="#po-shield"/></svg>Verification</a>
+   <a href="landlord-profile-overview.html" class="po-active" aria-current="page"><svg><use href="#po-user"/></svg>Profile</a>
+   <button type="button" data-po-dialog="settings"><svg><use href="#po-settings"/></svg>Settings</button>
+   <a href="landlord-support.html"><svg><use href="#po-help"/></svg>Support</a>
+  </nav>
+  <a href="landlord-login.html" class="po-logout"><svg><use href="#po-logout"/></svg>Logout</a>
+ </aside>
+ <div class="po-main">
+  <header class="po-topbar">
+   <nav aria-label="Breadcrumb"><a href="landlord-dashboard.html">Dashboard</a><span>›</span><strong>Profile</strong></nav>
+   <div class="po-top-actions"><button type="button" id="poBell" aria-label="Notifications"><svg><use href="#po-bell"/></svg></button><div class="po-top-account"><span id="poTopName">David</span><span class="po-verification" data-landlord-verification><svg data-verification-icon hidden><use href="#po-verified"/></svg><span data-verification-label>Pending verification</span></span></div><a href="landlord-profile-overview.html" class="po-top-avatar" aria-label="Profile"><svg><use href="#po-user"/></svg></a></div>
+  </header>
+  <main class="po-content">
+   <div class="po-intro"><div><h1>My Profile</h1><p>View your account information and manage your landlord account.</p></div><a href="landlord-profile.html?edit=1" class="po-edit"><svg><use href="#po-edit"/></svg>Edit Profile</a></div>
+   <div class="po-layout">
+    <div class="po-primary">
+     <section class="po-card po-profile-card" aria-label="Landlord profile details">
+      <div class="po-avatar"><img id="poPhoto" alt="" hidden><svg id="poAvatarIcon"><use href="#po-user"/></svg><span class="po-avatar-dot" id="poAvatarDot" hidden><svg><use href="#po-verified"/></svg></span></div>
+      <h2 id="poFullName">David Adekunle</h2>
+      <div class="po-profile-badge po-verification" data-landlord-verification><svg data-verification-icon hidden><use href="#po-verified"/></svg><span data-verification-label>Pending verification</span></div>
+      <p class="po-member" id="poMemberSince">Member since —</p>
+      <div class="po-contact-grid"><div class="po-contact"><span class="po-contact-icon"><svg><use href="#po-mail"/></svg></span><div><span class="po-contact-label">EMAIL ADDRESS</span><span id="poEmail">Not provided</span></div></div><div class="po-contact"><span class="po-contact-icon"><svg><use href="#po-phone"/></svg></span><div><span class="po-contact-label">PHONE NUMBER</span><span id="poPhone">Not provided</span></div></div></div>
+     </section>
+     <section class="po-card po-overview" aria-labelledby="poOverviewTitle"><h2 id="poOverviewTitle">Account Overview</h2><div class="po-stat-grid"><a href="landlord-listings.html" class="po-stat"><svg><use href="#po-property"/></svg><strong id="poProperties">0</strong><span>PROPERTIES</span></a><a href="landlord-verification-dashboard.html" class="po-stat"><svg><use href="#po-shield"/></svg><strong id="poStatus">Pending</strong><span>STATUS</span></a><a href="landlord-messages.html" class="po-stat"><svg><use href="#po-message"/></svg><strong id="poMessages">0</strong><span>MESSAGES</span></a><div class="po-stat"><svg><use href="#po-calendar"/></svg><strong id="poJoined">—</strong><span>JOINED</span></div></div></section>
+    </div>
+    <aside class="po-side-cards" aria-label="Account actions">
+     <a href="landlord-verification-dashboard.html" class="po-side-card"><span class="po-side-icon po-side-green"><svg><use href="#po-verified"/></svg></span><span class="po-side-copy"><strong>Verification Status</strong><small class="po-status-small" id="poStatusSide">Pending verification</small></span><svg class="po-chevron"><use href="#po-chevron"/></svg></a>
+     <button type="button" class="po-side-card" data-po-dialog="settings"><span class="po-side-icon po-side-blue"><svg><use href="#po-user-settings"/></svg></span><span class="po-side-copy"><strong>Account Settings</strong><small>Update security and preferences</small></span><svg class="po-chevron"><use href="#po-chevron"/></svg></button>
+     <button type="button" class="po-side-card" data-po-dialog="notifications"><span class="po-side-icon po-side-blue"><svg><use href="#po-bell"/></svg></span><span class="po-side-copy"><strong>Notifications</strong><small>Manage your alerts</small></span><svg class="po-chevron"><use href="#po-chevron"/></svg></button>
+     <a href="landlord-support.html" class="po-side-card"><span class="po-side-icon po-side-blue"><svg><use href="#po-headphones"/></svg></span><span class="po-side-copy"><strong>Contact Support</strong><small>Get help with your account</small></span><svg class="po-chevron"><use href="#po-chevron"/></svg></a>
+     <a href="landlord-login.html" class="po-side-card po-logout-card"><span class="po-side-icon po-side-red"><svg><use href="#po-logout"/></svg></span><span class="po-side-copy"><strong>Logout</strong><small>Securely sign out</small></span><svg class="po-chevron"><use href="#po-logout"/></svg></a>
+    </aside>
+   </div>
+  </main>
+ </div>
+</div>
+<dialog class="po-dialog" id="poDialog" aria-labelledby="poDialogTitle"><h2 id="poDialogTitle"></h2><p id="poDialogText"></p><button type="button" id="poDialogClose">Close</button></dialog>
+<script src="landlord-verification-ui.js"></script>
+<script src="landlord-profile-overview.js"></script>
+</body>
+</html>

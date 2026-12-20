@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forgot Password - NYSC Connect</title>
+<link rel="stylesheet" href="forgot.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+        <span class="logo-text"><strong>NYSC</strong> Connect</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link">Find Accommodation</a>
+        <a href="community.html" class="nav-link">Community</a>
+        <a href="community.html" class="nav-link">Explore</a>
+        <a href="landlord.html" class="nav-link">Landlord</a>
+        <a href="index.html" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="link-login">Log In</a>
+        <a href="signup.html" class="btn btn-primary">Get Started</a>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== FORGOT PASSWORD SPLIT SECTION ===== -->
+  <section class="forgot-split">
+
+    <!-- Left: form -->
+    <div class="forgot-form-panel">
+      <div class="forgot-form-wrap">
+        <div class="lock-badge" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="11" width="16" height="10" rx="2"/>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            <circle cx="12" cy="16" r="1"/>
+          </svg>
+        </div>
+
+        <h1>Forgot Password?</h1>
+        <p class="forgot-intro">No worries! Enter your registered email or phone number and we'll generate a secure reset link for you.</p>
+
+        <form class="forgot-form" id="forgotForm" novalidate>
+          <div class="form-group">
+            <label for="identifier">Email or Phone Number</label>
+            <input type="text" id="identifier" name="identifier" placeholder="e.g. sarah@email.com" autocomplete="username" required>
+            <span class="error-text" id="identifierError">Please enter a valid email address or phone number.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="sendBtn"><span class="btn-spinner" id="sendSpinner" hidden></span><span id="sendText">Send Reset Link</span></button>
+        </form>
+
+        <p class="back-line">Remember your password? <a href="login.html" class="link-accent" id="backLogin">Log In</a></p>
+      </div>
+    </div>
+
+    <!-- Right: green panel -->
+    <div class="forgot-panel">
+      <div class="forgot-panel-inner">
+        <span class="step-pill">1 OF 3</span>
+
+        <div class="shield-wrap">
+          <img src="https://i.postimg.cc/RZs1LwTb/Shield.png" alt="Shield with a padlock">
+        </div>
+
+        <h2>Secure Account Recovery</h2>
+        <p class="forgot-panel-text">We make getting back into your NYSC Connect account fast, safe, and friction free so you can continue your service year journey uninterrupted.</p>
+
+        <p class="panel-foot">NYSC Connect Authorization Security</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-footer">
+          <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+          <span class="logo-text"><strong>NYSC</strong> Connect</span>
+        </a>
+        <p>Helping corps members find home, community and confidence throughout their service year.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>PRODUCT</h4>
+        <a href="index.html">Find Accommodation</a>
+        <a href="community.html">Community</a>
+        <a href="community.html">Explore Your Area</a>
+        <a href="index.html">NYSC Guide</a>
+        <a href="landlord.html">For Landlords</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <a href="index.html">About Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>SUPPORT</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer-col footer-connect">
+        <h4>CONNECT</h4>
+        <a href="#" class="btn btn-footer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2"/>
+            <line x1="11" y1="18" x2="13" y2="18"/>
+          </svg>
+          Download App
+        </a>
+        <a href="landlord.html" class="btn btn-footer">🤝 For Landlords</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 NYSC Connect. All rights reserved.</p>
+      <p>Made with ♥ for Nigerian Corps Members</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== Mobile nav ===== */
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      navToggle.classList.toggle("is-open", isOpen);
+      navToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    mainNav.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("is-open");
+        navToggle.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* ===== Form ===== */
+    const form = document.getElementById("forgotForm");
+    const identifier = document.getElementById("identifier");
+
+    function isValidIdentifier(value) {
+      const text = value.trim();
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
+      const isPhone = /^(\+?234|0)\d{10}$/.test(text.replace(/[\s-]/g, ""));
+      return isEmail || isPhone;
+    }
+
+    const sendBtn = document.getElementById("sendBtn");
+    const sendSpinner = document.getElementById("sendSpinner");
+    const sendText = document.getElementById("sendText");
+    const identifierError = document.getElementById("identifierError");
+    const backLogin = document.getElementById("backLogin");
+    const INVALID_TEXT = identifierError.textContent;
+    let sending = false;
+
+    /* Sending: the box locks, the button greys out with a spinner and Log In stops being clickable */
+    function setSending(isSending) {
+      sending = isSending;
+      sendBtn.disabled = isSending;
+      sendBtn.classList.toggle("is-sending", isSending);
+      sendSpinner.hidden = !isSending;
+      sendText.textContent = isSending ? "Sending reset link..." : "Send Reset Link";
+      identifier.readOnly = isSending;
+      backLogin.classList.toggle("is-disabled", isSending);
+      if (isSending) backLogin.setAttribute("aria-disabled", "true");
+      else backLogin.removeAttribute("aria-disabled");
+    }
+
+    /* Placeholder: replace this with a real request to your backend that sends the reset link.
+       It should resolve true when the link was sent and false when it could not be sent.
+       For now it waits a moment and says yes. */
+    function sendResetLink(value) {
+      return new Promise((resolve) => setTimeout(() => resolve(true), 1200));
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (sending) return;
+
+      const group = identifier.closest(".form-group");
+      const valid = isValidIdentifier(identifier.value);
+      identifierError.textContent = INVALID_TEXT;
+      group.classList.toggle("has-error", !valid);
+      if (!valid) return;
+
+      const value = identifier.value.trim();
+
+      try {
+        sessionStorage.setItem("resetIdentifier", value);
+      } catch (err) {
+        /* storage blocked, carry on */
+      }
+
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      setSending(true);
+
+      sendResetLink(value)
+        .then((sent) => {
+          if (sent) {
+            window.location.href = isEmail ? "reset-verify.html" : "reset-verify-sms.html";
+          } else {
+            setSending(false);
+            identifierError.textContent = "We couldn’t send the reset link. Please try again.";
+            group.classList.add("has-error");
+          }
+        })
+        .catch(() => {
+          setSending(false);
+          identifierError.textContent = "Something went wrong. Please try again.";
+          group.classList.add("has-error");
+        });
+    });
+
+    identifier.addEventListener("input", () => {
+      identifier.closest(".form-group").classList.remove("has-error");
+    });
+
+    /* Preview helper (REMOVE BEFORE LAUNCH): add #sending to the page address to see the sending state */
+    if (window.location.hash === "#sending") {
+      identifier.value = "sarah@email.com";
+      setSending(true);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage your property listings on NYSC Connect">
+  <title>My Listings | NYSC Connect</title>
+  <link rel="stylesheet" href="landlord-dashboard.css">
+  <link rel="stylesheet" href="landlord-listings.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+<!-- Icons are inline vector shapes, with no external asset dependencies. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="ll-sprite" aria-hidden="true"><defs>
+  <symbol id="l-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="l-building" viewBox="0 0 24 24"><path d="M3 21V8l8-5 8 5v13M8 21v-7h6v7M19 9l2 1v11H3"/></symbol>
+  <symbol id="l-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6 8 7 8-7"/></symbol>
+  <symbol id="l-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.2 8.5-8 11-4.8-2.5-8-11V5z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="l-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2c0-4 3.3-7 8-7s8 3 8 7v2"/></symbol>
+  <symbol id="l-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.2c.6-3.5 6-3.1 6 .5 0 2-3 2.6-3 4.5M12 18h.01"/></symbol>
+  <symbol id="l-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M10 2h4l.5 2.3 2 .9 2-.9 2 3.6-1.7 1.5v3.1l1.7 1.5-2 3.6-2-.9-2 .9L14 21h-4l-.5-2.4-2-.9-2 .9-2-3.6 1.7-1.5v-3.1L3.5 8.9l2-3.6 2 .9 2-.9z"/></symbol>
+  <symbol id="l-logout" viewBox="0 0 24 24"><path d="M12 3H4v18h8M16 7l5 5-5 5M21 12H9"/></symbol>
+  <symbol id="l-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-2.5 8.5-2.5 8.5h17S18 14 18 8ZM10 21h4"/></symbol>
+  <symbol id="l-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="l-back" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></symbol>
+  <symbol id="l-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="l-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+  <symbol id="l-pin" viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></symbol>
+  <symbol id="l-edit" viewBox="0 0 24 24"><path d="m4 16 11-11 4 4-11 11-5 1zM13 7l4 4"/></symbol>
+  <symbol id="l-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v7M14 11v7"/></symbol>
+  <symbol id="l-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="l-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="l-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5 10 6.5 10 6.5-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="l-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 17 6-6 4 4 3-3 5 5"/></symbol>
+</defs></svg>
+<div class="ld-app ll-app">
+  <aside class="ld-sidebar ll-sidebar" aria-label="Landlord portal navigation">
+    <a class="ld-brand nysc-brand-inline" href="landlord.html" aria-label="NYSC Connect landlord home"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC<br>Connect</span></a>
+    <div class="ll-side-account"><span class="ll-side-avatar"><svg><use href="#l-user"/></svg></span><strong id="llSideName">David</strong></div>
+    <nav class="ld-side-nav" aria-label="Landlord sections">
+      <a class="ld-nav-link" href="landlord-dashboard.html"><svg><use href="#l-grid"/></svg>Dashboard</a>
+      <a class="ld-nav-link is-active" href="landlord-listings.html" aria-current="page"><svg><use href="#l-building"/></svg>My Listings</a>
+      <a href="landlord-messages.html" class="ld-nav-link"><svg><use href="#l-mail"/></svg>Messages</a>
+      <a class="ld-nav-link" href="landlord-verification-dashboard.html"><svg><use href="#l-shield"/></svg>Verification</a>
+      <a class="ld-nav-link" href="landlord-profile-overview.html"><svg><use href="#l-user"/></svg>Profile</a>
+      <button class="ld-nav-link" type="button" data-info="settings"><svg><use href="#l-settings"/></svg>Settings</button>
+      <a class="ld-nav-link" href="landlord-support.html"><svg><use href="#l-help"/></svg>Support</a>
+    </nav>
+    <a class="ld-nav-link ld-logout" href="landlord-login.html"><svg><use href="#l-logout"/></svg>Logout</a>
+  </aside>
+  <div class="ld-main ll-main">
+    <header class="ll-topbar">
+      <div class="ll-heading"><a class="ll-back" href="landlord-dashboard.html" aria-label="Back to dashboard"><svg><use href="#l-back"/></svg></a><div><h1>My Listings</h1><p>Manage, edit and monitor NYSC lodge accommodations</p></div></div>
+      <div class="ll-top-actions"><button id="llBell" class="ll-icon-btn" aria-label="Notifications" type="button"><svg><use href="#l-bell"/></svg></button><div class="ll-account"><span class="ll-account-text"><b id="llName">David</b><small data-landlord-verification><svg data-verification-icon aria-hidden="true" hidden><use href="#l-shield"/></svg><span data-verification-label>Pending verification</span></small></span><span class="ll-profile-avatar"><svg><use href="#l-user"/></svg></span></div></div>
+    </header>
+    <main class="ll-content">
+      <div class="ll-tabs" id="llTabs" role="group" aria-label="Filter by listing status">
+        <button class="ll-tab is-active" data-tab="all" aria-pressed="true" type="button">All (<span id="llAllCount">0</span>)</button>
+        <button class="ll-tab" data-tab="available" aria-pressed="false" type="button">Active (<span id="llActiveCount">0</span>)</button>
+        <button class="ll-tab" data-tab="occupied" aria-pressed="false" type="button">Occupied (<span id="llOccupiedCount">0</span>)</button>
+        <button class="ll-tab" data-tab="review" aria-pressed="false" type="button">Under Review (<span id="llReviewCount">0</span>)</button>
+      </div>
+      <div class="ll-toolbar">
+        <label class="ll-search"><svg><use href="#l-search"/></svg><input id="llSearch" type="search" placeholder="Search title, location or ID..." aria-label="Search listings"></label>
+        <div class="ll-filters-anchor" id="llFilterAnchor">
+          <button type="button" class="ll-filter-toggle" id="llOpenFilters" aria-expanded="false" aria-controls="llFilters"><svg><use href="#l-filter"/></svg>Filters <svg class="ll-chev"><use href="#l-chevron"/></svg></button>
+          <div class="ll-filter-panel" id="llFilters" hidden>
+            <div class="ll-filter-title"><h2>Filter Properties <span id="llFilterCount" class="ll-filter-count">0 active</span></h2><button type="button" id="llCloseFilters" aria-label="Close filters">×</button></div>
+            <div class="ll-filter-group"><label class="ll-group-label" for="llFilterStatus">STATUS</label><div class="ll-choice-row" id="llStatusChoices" role="group" aria-label="Property status">
+              <button type="button" class="is-active" data-status="all" aria-pressed="true">All</button><button type="button" data-status="available" aria-pressed="false">Available</button><button type="button" data-status="occupied" aria-pressed="false">Occupied</button><button type="button" data-status="review" aria-pressed="false">Pending</button><button type="button" data-status="draft" aria-pressed="false">Draft</button><button type="button" data-status="paused" aria-pressed="false">Paused</button>
+            </div></div>
+            <div class="ll-filter-group"><span class="ll-group-label">PROPERTY TYPE</span><div class="ll-type-choices" id="llTypeChoices" role="group" aria-label="Property type"><button type="button" class="is-active" data-type="all" aria-pressed="true">All types</button><button type="button" data-type="self-contained" aria-pressed="false">Self-contained</button><button type="button" data-type="flat" aria-pressed="false">1–2 Bed Flat</button><button type="button" data-type="executive" aria-pressed="false">3+ Bed Exec</button><button type="button" data-type="shared" aria-pressed="false">Shared</button></div></div>
+            <div class="ll-filter-group"><span class="ll-group-label">LOCATION / ZONE</span>
+              <div class="ll-location-pair">
+                <label class="ll-field-caption" for="llLocationState">State / FCT<select id="llLocationState" aria-label="Filter by state"><option value="all">All states</option></select></label>
+                <label class="ll-field-caption" for="llLocationArea">LGA / area<select id="llLocationArea" aria-label="Filter by LGA or area" disabled><option value="all">All areas</option></select></label>
+              </div></div>
+            <div class="ll-filter-group"><div class="ll-range-head"><span class="ll-group-label">PRICE RANGE (ANNUAL)</span><strong id="llRangeText">₦0 – ₦2M+</strong></div><div class="ll-ranges"><label class="ll-sr" for="llMin">Minimum price</label><input id="llMin" type="range" min="0" max="2000000" step="50000" value="0"><label class="ll-sr" for="llMax">Maximum price</label><input id="llMax" type="range" min="0" max="2000000" step="50000" value="2000000"></div><div class="ll-range-ticks"><span>₦0</span><span>₦1M</span><span>₦2M+</span></div></div>
+            <div class="ll-filter-footer"><button type="button" id="llReset">Reset All</button><button type="button" id="llApply">Apply Filters</button></div>
+          </div>
+        </div>
+        <label class="ll-sort">Sort: <select id="llSort" aria-label="Sort listings"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option></select></label>
+        <span class="ll-results-count" id="llResultsCount" aria-live="polite">Showing 0 of 0</span>
+      </div>
+      <section class="ll-listing-list" id="llListingList" aria-label="Your properties" aria-live="polite"></section>
+      <div class="ll-add-wrap"><button class="ll-add-button" id="llAdd" type="button"><svg><use href="#l-plus"/></svg>Add New Property</button></div>
+    </main>
+  </div>
+</div>
+<dialog id="llEditor" class="ll-dialog" aria-labelledby="llEditorTitle">
+  <form id="llEditorForm" novalidate>
+    <div class="ll-dialog-head"><h2 id="llEditorTitle">Add New Property</h2><button type="button" class="ll-dialog-close" data-close="llEditor" aria-label="Close">×</button></div>
+    <div class="ll-form-fields">
+      <label for="llTitle">Property title <span>*</span></label><input id="llTitle" name="title" maxlength="120" placeholder="e.g. 2 Bedroom Flat" required>
+      <label for="llAddress">Property address / zone <span>*</span></label><input id="llAddress" name="address" maxlength="200" placeholder="e.g. Yaba, Lagos State" required>
+      <div class="ll-form-pair ll-location-editor"><div><label for="llPropertyState">State / FCT (optional)</label><select id="llPropertyState"><option value="">Select state</option></select></div><div><label for="llPropertyArea">LGA / area (optional)</label><select id="llPropertyArea" disabled><option value="">Select LGA / area</option></select></div></div>
+      <div class="ll-form-pair"><div><label for="llPrice">Annual rent (₦)</label><input id="llPrice" type="number" min="0" step="1000" placeholder="e.g. 500000"></div><div><label for="llType">Property type</label><select id="llType"><option value="self-contained">Self-contained</option><option value="flat">1–2 Bed Flat</option><option value="executive">3+ Bed Exec</option><option value="shared">Shared</option></select></div></div>
+      <label for="llPhotoFile">Upload a property photo</label>
+      <div class="ll-photo-upload"><input id="llPhotoFile" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="llPhotoHint"><button type="button" id="llRemovePhoto" class="ll-remove-photo" hidden>Remove photo</button></div>
+      <p class="ll-form-hint" id="llPhotoHint">JPG, PNG or WebP. Up to 5 MB.</p>
+      <label for="llPhoto">Property photo URL (optional)</label><input id="llPhoto" type="url" placeholder="https://..." autocomplete="off"><p class="ll-form-hint">Alternatively, paste a direct image link. The most recently selected photo source is used.</p>
+      <div id="llPhotoPreview" class="ll-photo-preview" hidden><img id="llPhotoPreviewImg" alt="Selected property photo preview"></div>
+      <label for="llUnits">Number of rental units</label><input id="llUnits" type="number" min="1" max="9999" step="1" value="1">
+      <label for="llNotes">Additional details (optional)</label><textarea id="llNotes" maxlength="500" rows="3"></textarea>
+      <p id="llFormError" class="ll-error" role="alert"></p>
+    </div>
+    <div class="ll-dialog-actions"><button type="button" class="ll-plain-button" data-close="llEditor">Cancel</button><button type="submit" class="ll-solid-button" id="llSave">Save Property Draft</button></div>
+  </form>
+</dialog>
+<dialog id="llConfirm" class="ll-dialog ll-confirm" aria-labelledby="llConfirmTitle"><div class="ll-dialog-head"><h2 id="llConfirmTitle">Delete listing?</h2><button type="button" class="ll-dialog-close" data-close="llConfirm" aria-label="Close">×</button></div><p id="llConfirmBody"></p><div class="ll-dialog-actions"><button type="button" class="ll-plain-button" data-close="llConfirm">Cancel</button><button id="llConfirmDelete" class="ll-danger-button" type="button">Delete</button></div></dialog>
+<dialog id="llMessage" class="ll-dialog ll-info-dialog" aria-labelledby="llMessageTitle"><div class="ll-dialog-head"><h2 id="llMessageTitle"></h2><button type="button" class="ll-dialog-close" data-close="llMessage" aria-label="Close">×</button></div><p id="llMessageBody"></p><div class="ll-dialog-actions"><button class="ll-plain-button" type="button" data-close="llMessage">Close</button></div></dialog>
+<script src="landlord-verification-ui.js"></script>
+<script src="landlord-listings.js"></script>
+</body>
+</html>

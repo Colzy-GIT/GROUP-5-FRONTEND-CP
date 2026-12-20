@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View the posts you bookmarked on NYSC Connect.">
+  <title>Saved Posts | NYSC Connect</title>
+  <link rel="stylesheet" href="community.css">
+  <link rel="stylesheet" href="saved-posts.css">
+<link rel="stylesheet" href="nysc-brand.css">
+<script defer src="member-chat-links.js"></script>
+<script defer src="member-notification-state.js"></script>
+</head>
+<body class="saved-page">
+<header class="header saved-header">
+<div class="container header-inner">
+<a class="logo" href="index.html">
+<img alt="NYSC Connect Logo" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png"/>
+<span class="logo-text"><strong>NYSC</strong> Connect</span>
+</a>
+<div class="saved-header-title"><svg aria-hidden="true" fill="none" height="29" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="29"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><span>Saved Posts</span></div>
+<div class="header-actions">
+<a aria-label="Messages" class="icon-btn" href="member-messages.html">
+<svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24">
+<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+<line x1="8" x2="8.01" y1="10" y2="10"></line>
+<line x1="12" x2="12.01" y1="10" y2="10"></line>
+<line x1="16" x2="16.01" y1="10" y2="10"></line>
+</svg>
+<span class="badge-dot" hidden></span>
+</a>
+<a aria-label="Notifications" data-notification-bell class="icon-btn" href="member-notifications.html">
+<svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24">
+<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+</svg>
+</a>
+<div class="user-chip">
+<span aria-hidden="true" class="user-avatar">
+<svg fill="none" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="26">
+<circle cx="12" cy="8" r="4"></circle>
+<path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+</svg>
+</span>
+<span class="user-text">
+<span class="user-name" id="userName">Sarah David</span><br/>
+<span class="user-role">Corps Member</span>
+</span>
+</div>
+<button aria-controls="savedSidebar" aria-expanded="false" aria-label="Toggle communities sidebar" class="nav-toggle" id="savedSidebarToggle">
+<span></span>
+<span></span>
+<span></span>
+</button>
+</div>
+</div>
+</header>
+<div class="community-layout saved-layout">
+<aside class="sidebar saved-sidebar" id="savedSidebar">
+<h2>My communities</h2>
+<ul class="my-list" id="myList"></ul>
+<nav aria-label="Community shortcuts" class="side-actions">
+<a class="side-item" href="create-post.html" id="createPostLink">
+<span aria-hidden="true" class="icon-box">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+<path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"></path>
+</svg>
+</span>
+<span class="side-text">Create Post</span>
+</a>
+<a class="side-item" href="community.html">
+<span aria-hidden="true" class="icon-box">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+</svg>
+</span>
+<span class="side-text">Explore Communities</span>
+</a>
+<a aria-current="page" class="side-item is-active saved-active" href="saved-posts.html" id="savedPostsLink">
+<span aria-hidden="true" class="icon-box">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+</svg>
+</span>
+<span class="side-text">Saved posts</span>
+</a>
+</nav>
+<div class="why-card">
+<h3>Why join your LGA Community?</h3>
+<ul>
+<li>
+<span aria-hidden="true" class="icon-box">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+<path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+<path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+<path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+<line x1="12" x2="12.01" y1="20" y2="20"></line>
+</svg>
+</span>
+            Connect with corps members
+          </li>
+<li>
+<span aria-hidden="true" class="icon-box">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+<circle cx="18" cy="5" r="3"></circle>
+<circle cx="6" cy="12" r="3"></circle>
+<circle cx="18" cy="19" r="3"></circle>
+<line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line>
+<line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
+</svg>
+</span>
+            Share updates instantly
+          </li>
+<li>
+<span aria-hidden="true" class="icon-box">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+</svg>
+</span>
+            Get help &amp; Support
+          </li>
+</ul>
+</div>
+</aside>
+  <main class="community-main saved-main">
+    <div class="saved-main-inner">
+      <p class="saved-intro">Access all the posts you've saved for later.</p>
+      <label class="saved-search" for="savedSearch">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <input id="savedSearch" type="search" placeholder="Search here" autocomplete="off" aria-label="Search saved posts">
+      </label>
+      <div class="saved-filters" id="savedFilters" role="group" aria-label="Filter saved posts by category">
+        <button class="saved-filter is-active" data-category="all" type="button" aria-pressed="true">All Post</button>
+        <button class="saved-filter" data-category="accommodation" type="button" aria-pressed="false">Accommodation</button>
+        <button class="saved-filter" data-category="jobs" type="button" aria-pressed="false">Jobs &amp; Opportunity</button>
+        <button class="saved-filter" data-category="events" type="button" aria-pressed="false">Events</button>
+        <button class="saved-filter" data-category="announcement" type="button" aria-pressed="false">Announcement</button>
+      </div>
+      <p class="sr-only" id="savedResultCount" aria-live="polite"></p>
+      <div class="saved-list" id="savedList"></div>
+
+      <div id="savedEmpty" class="saved-empty" hidden>
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <h2 id="savedEmptyTitle">No saved posts found</h2>
+        <p id="savedEmptyText">When you bookmark a community post, it will appear here.</p>
+        <a class="saved-browse" href="community-feed.html">Explore community posts</a>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="saved-toast" id="savedToast" role="status" aria-live="polite" aria-atomic="true"></div>
+<footer class="footer">
+<div class="container footer-inner">
+<div class="footer-brand">
+<a class="logo logo-footer" href="index.html">
+<img alt="NYSC Connect Logo" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png">
+<span class="logo-text"><strong>NYSC</strong> Connect</span>
+</img></a>
+<p>Helping corps members find home, community and confidence throughout their service year.</p>
+</div>
+<div class="footer-col">
+<h4>PRODUCT</h4>
+<a href="index.html">Find Accommodation</a>
+<a href="community.html">Community</a>
+<a href="community.html">Explore Your Area</a>
+<a href="landlord.html">For Landlords</a>
+</div>
+<div class="footer-col">
+<h4>COMPANY</h4>
+<a href="index.html">About Us</a>
+</div>
+<div class="footer-col">
+<h4>SUPPORT</h4>
+<a href="#">Help Center</a>
+<a href="#">Contact Us</a>
+<a href="#">Privacy Policy</a>
+<a href="#">Terms of Service</a>
+</div>
+<div class="footer-col footer-connect">
+<h4>CONNECT</h4>
+<a class="btn btn-footer" href="#">
+<svg aria-hidden="true" fill="none" height="16" stroke="#f5a623" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+<rect height="20" rx="2" width="12" x="6" y="2"></rect>
+<line x1="11" x2="13" y1="18" y2="18"></line>
+</svg>
+          Download App
+        </a>
+<a class="btn btn-footer" href="landlord.html">🤝 For Landlords</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 NYSC Connect. All rights reserved.</p>
+<p>Made with ♥ for Nigerian Corps Members</p>
+</div>
+</footer>
+<script src="community-data.js"></script>
+<script src="feed-data.js"></script>
+<script src="saved-posts.js"></script>
+</body>
+</html>

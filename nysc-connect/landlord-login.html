@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in to the NYSC Connect landlord portal.">
+  <title>Landlord Sign In | NYSC Connect</title>
+  <link rel="stylesheet" href="landlord.css">
+  <link rel="stylesheet" href="landlord-login.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body class="landlord-login-page">
+  <header class="ll-header">
+    <a href="landlord.html" class="ll-brand" aria-label="NYSC Connect landlord home">
+      <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" width="39" height="43" alt="NYSC Connect logo">
+    </a>
+    <nav class="ll-header-nav" aria-label="Landlord navigation">
+      <a class="is-active" href="landlord.html">Home</a>
+      <a href="index.html">About</a>
+      <a href="#site-footer">Contact</a>
+    </nav>
+    <div class="ll-header-actions">
+      <a class="ll-nav-login" href="landlord-login.html" aria-current="page">Login</a>
+      <a class="ll-nav-signup" href="landlord-signup.html">Create Account</a>
+    </div>
+  </header>
+
+  <main class="ll-main">
+    <div class="ll-grid">
+      <section class="ll-photo-side" aria-label="Welcome back to the NYSC Connect landlord portal">
+        <!-- Replace this URL directly with your own hosted photograph when available. -->
+        <img class="ll-photo" src="https://i.postimg.cc/x84b4SD7/Overlay-Image.png" alt="Accommodation representative welcoming a new resident outside a property" fetchpriority="high">
+        <div class="ll-photo-overlay"></div>
+        <div class="ll-photo-copy">
+          <h1>Welcome Back</h1>
+          <p>Log in to continue managing your verified landlord account.</p>
+          <div class="ll-photo-benefits" aria-label="Platform benefits">
+            <span>✓ Secure Login</span><span>✓ Verified Platform</span><span>✓ Protected Data</span>
+          </div>
+        </div>
+      </section>
+      <section class="ll-form-side" aria-labelledby="loginHeading">
+        <div class="ll-login-card">
+          <h2 id="loginHeading">Welcome Back</h2>
+          <p class="ll-intro">Sign in to continue managing your verified landlord account.</p>
+          <form id="landlordLoginForm" novalidate autocomplete="on">
+            <div class="ll-field">
+              <label for="landlordLoginEmail">Email Address</label>
+              <input id="landlordLoginEmail" name="email" type="email" inputmode="email" autocomplete="username" placeholder="e.g. landlord@example.com" maxlength="160" required aria-describedby="loginEmailError">
+              <p id="loginEmailError" class="ll-error" aria-live="polite"></p>
+            </div>
+            <div class="ll-field">
+              <div class="ll-field-heading">
+                <label for="landlordLoginPassword">Password</label>
+                <a class="ll-text-link" href="landlord-forgot.html">Forgot Password?</a>
+              </div>
+              <div class="ll-password-field">
+                <input id="landlordLoginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required aria-describedby="loginPasswordError">
+                <button type="button" class="ll-password-toggle" id="toggleLoginPassword" aria-label="Show password" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <p id="loginPasswordError" class="ll-error" aria-live="polite"></p>
+            </div>
+            <button class="ll-submit" type="submit">Login</button>
+            <div class="ll-or"><span></span><b>OR</b><span></span></div>
+            <button class="ll-google" type="button" id="googleLogin">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.8 3-4.4 3-7.4Z"/><path fill="#34A853" d="M12 22c2.7 0 5-1 6.6-2.5l-3.2-2.5a6 6 0 0 1-9-3H3.2v2.6A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 14a6.2 6.2 0 0 1 0-4V7.4H3.2a10 10 0 0 0 0 9.2L6.4 14Z"/><path fill="#EA4335" d="M12 6c1.5 0 2.9.5 4 1.6l2.9-2.9A9.8 9.8 0 0 0 12 2a10 10 0 0 0-8.8 5.4L6.4 10A6 6 0 0 1 12 6Z"/></svg>
+              Continue with Google
+            </button>
+            <p class="ll-register">Don't have an account? <a href="landlord-signup.html">Create Account</a></p>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="landlord-site-footer" id="site-footer" aria-label="NYSC Connect site footer">
+    <div class="landlord-site-footer-inner">
+      <div class="landlord-footer-brand">
+        <a href="index.html" class="landlord-footer-logo">
+          <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect logo" width="26" height="30">
+          <span><strong>NYSC</strong> Connect</span>
+        </a>
+        <p>Helping corps members find home,<br>community and confidence throughout<br>their service year.</p>
+      </div>
+      <div class="landlord-footer-column"><h2>PRODUCT</h2><a href="index.html">Find Accommodation</a><a href="community.html">Community</a><a href="community.html">Explore Your Area</a><a href="landlord.html">For Landlords</a></div>
+      <div class="landlord-footer-column"><h2>COMPANY</h2><a href="index.html">About Us</a></div>
+      <div class="landlord-footer-column"><h2>SUPPORT</h2><a href="#" data-login-info="help">Help Center</a><a href="#" data-login-info="contact">Contact Us</a><a href="#" data-login-info="privacy">Privacy Policy</a><a href="#" data-login-info="terms">Terms of Service</a></div>
+      <div class="landlord-footer-column landlord-footer-connect"><h2>CONNECT</h2><a href="#" class="landlord-footer-button" data-login-info="app"><svg width="13" height="15" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>Download App</a><a href="landlord.html" class="landlord-footer-button"><span aria-hidden="true">🤝</span> For Landlords</a></div>
+    </div>
+    <div class="landlord-site-footer-bottom"><span>© 2026 NYSC Connect. All rights reserved.</span><span>Made with ♥ for Nigerian Corps Members</span></div>
+  </footer>
+
+  <dialog class="ll-dialog" id="landlordLoginDialog" aria-labelledby="loginDialogTitle" aria-describedby="loginDialogText">
+    <h2 id="loginDialogTitle">NYSC Connect</h2>
+    <p id="loginDialogText"></p>
+    <button type="button" id="loginDialogClose">Got it</button>
+  </dialog>
+  <script src="landlord-login.js"></script>
+</body>
+</html>

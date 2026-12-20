@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NYSC Connect landlord portal. List and manage accommodation intended for corps members.">
+  <title>Landlord Portal | NYSC Connect</title>
+  <link rel="stylesheet" href="landlord.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+  <!-- Landlord landing page. It has its own header by design. -->
+  <header class="landlord-header">
+    <a class="brand" href="index.html" aria-label="NYSC Connect home">
+      <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect logo" width="43" height="43">
+      <span class="brand-name"><strong>NYSC</strong><small>CONNECT</small></span>
+    </a>
+    <nav class="header-actions" aria-label="Landlord account">
+      <a href="landlord-login.html" class="action-btn action-outline">Login</a>
+      <a class="action-btn action-primary" href="landlord-signup.html">Create Account</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="landlord-hero" aria-labelledby="landlord-heading">
+      <div class="hero-copy">
+        <span class="portal-badge">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="m12 2 2.2 2.2 3.1-.3.9 3 3 1-1 3 1.8 2.6-2.4 2-.5 3.1-3.1-.2L12 21l-2.1-2.2-3.1.2-.5-3.1-2.4-2 1.8-2.6-1-3 3-1 .9-3 3.1.3L12 2Zm-1.1 13.7 6-6-1.5-1.5-4.5 4.5-2-2-1.5 1.5 3.5 3.5Z"/></svg>
+          OFFICIAL PORTAL
+        </span>
+        <h1 id="landlord-heading">Provide Verified Accommodation for NYSC Corps Members</h1>
+        <p class="hero-description">List, verify, and manage your properties while providing safe accommodation for NYSC corps members nationwide.</p>
+        <div class="hero-actions">
+          <a class="hero-btn hero-btn-primary" href="landlord-signup.html">Create Account</a>
+          <a href="landlord-login.html" class="hero-btn hero-btn-outline">Login to Dashboard</a>
+        </div>
+        <ul class="trust-list" aria-label="Landlord portal benefits">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 4v6c0 5.2-3.4 8.8-8 10-4.6-1.2-8-4.8-8-10V6l8-4Z" fill="currentColor"/><path d="m8 12 2.5 2.5L16 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Verified by NYSC National Connect</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 4v6c0 5.2-3.4 8.8-8 10-4.6-1.2-8-4.8-8-10V6l8-4Z" fill="currentColor"/><path d="M12 5v14M7 9h10" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>Secure Property Verification</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3c-.44 0-.86.1-1.23.27A5 5 0 0 1 15 7c0 1.13-.37 2.16-1 3a3 3 0 0 0 2 1ZM8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 5v2h14v-2c0-3-3-5-7-5Zm8 0c-.52 0-1.02.05-1.49.14A6.96 6.96 0 0 1 17 18v2h6v-2c0-3-3-5-7-5Z"/></svg>Trusted Landlord Network</li>
+        </ul>
+      </div>
+
+      <div class="hero-media">
+        <!-- Temporary online photograph: replace the src URL with your real property photograph. -->
+        <img class="property-photo"
+          src="https://i.postimg.cc/zvpWNgmr/Landlord-and-NYSC-Corps-Member.png"
+          alt="Modern residential property exterior"
+          loading="eager" fetchpriority="high">
+
+        <!-- These verification badges are visual mock-up content, not live approval records. -->
+        <div class="verified-card">
+          <span class="verified-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4 5v7c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V5l-8-3Zm-1 14-4-4 1.4-1.4L11 13.2l5-5L17.4 9.6 11 16Z"/></svg></span>
+          <span><strong>✓ NYSC Verified Property</strong><small>Verified by NYSC Directorate</small></span>
+        </div>
+
+        <div class="quick-actions" aria-label="Landlord quick actions">
+          <h2><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="m13 2-8 11h6l-1 9 9-12h-6V2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="quick-dot" aria-hidden="true">●</span> QUICK ACTIONS</h2>
+          <button type="button" data-landlord-preview="browse"><span>Browse Listings</span><span aria-hidden="true">›</span></button>
+          <button type="button" data-landlord-preview="manage"><span>Manage Property</span><span aria-hidden="true">›</span></button>
+          <button type="button" data-landlord-preview="messages"><span>Send Messages</span><span aria-hidden="true">›</span></button>
+        </div>
+
+        <div class="status-card">
+          <span class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11H3V10Z"/><path d="M9 21v-7h6v7"/></svg></span>
+          <span><strong>🏠 Property Status: Approved</strong><small><span class="status-dot" aria-hidden="true">●</span> Ready for Occupancy</small></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landlord-footer">© NYSC Connect</footer>
+
+  <!-- Full NYSC Connect footer, as shown below the landlord portal's small footer. -->
+  <footer class="landlord-site-footer" aria-label="NYSC Connect site footer">
+    <div class="landlord-site-footer-inner">
+      <div class="landlord-footer-brand">
+        <a href="index.html" class="landlord-footer-logo">
+          <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect logo" width="26" height="30">
+          <span><strong>NYSC</strong> Connect</span>
+        </a>
+        <p>Helping corps members find home,<br>community and confidence throughout<br>their service year.</p>
+      </div>
+
+      <div class="landlord-footer-column">
+        <h2>PRODUCT</h2>
+        <a href="index.html">Find Accommodation</a>
+        <a href="community.html">Community</a>
+        <a href="community.html">Explore Your Area</a>
+        <a href="landlord.html">For Landlords</a>
+      </div>
+
+      <div class="landlord-footer-column">
+        <h2>COMPANY</h2>
+        <a href="index.html">About Us</a>
+      </div>
+
+      <div class="landlord-footer-column">
+        <h2>SUPPORT</h2>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="landlord-footer-column landlord-footer-connect">
+        <h2>CONNECT</h2>
+        <a href="#" class="landlord-footer-button">
+          <svg width="13" height="15" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+          Download App
+        </a>
+        <a href="landlord.html" class="landlord-footer-button"><span aria-hidden="true">🤝</span> For Landlords</a>
+      </div>
+    </div>
+    <div class="landlord-site-footer-bottom">
+      <span>© 2026 NYSC Connect. All rights reserved.</span>
+      <span>Made with ♥ for Nigerian Corps Members</span>
+    </div>
+  </footer>
+
+  <!-- Temporary action preview. Future landlord-specific pages will replace these buttons' destinations. -->
+  <dialog class="action-dialog" id="actionDialog" aria-labelledby="actionDialogTitle" aria-describedby="actionDialogText">
+    <div class="dialog-top">
+      <span class="dialog-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2 4 5v7c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V5l-8-3Zm-1 14-4-4 1.4-1.4L11 13.2l5-5L17.4 9.6 11 16Z"/></svg></span>
+      <button class="dialog-close" id="closeDialog" type="button" aria-label="Close dialog">×</button>
+    </div>
+    <h2 id="actionDialogTitle">Landlord page</h2>
+    <p id="actionDialogText">Please select an available action to continue.</p>
+    <button class="dialog-ok" id="dialogOk" type="button">Got it</button>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.getElementById('actionDialog');
+      const title = document.getElementById('actionDialogTitle');
+      const body = document.getElementById('actionDialogText');
+      const messages = {
+        register: ['Create Landlord Account', 'Use Create Account to register as a landlord.'],
+        login: ['Landlord Dashboard Login', 'Use Login to access your landlord account.'],
+        browse: ['Browse Listings', 'Please select an available action to continue.'],
+        manage: ['Manage Property', 'Please select an available action to continue.'],
+        messages: ['Send Messages', 'Please select an available action to continue.']
+      };
+      document.querySelectorAll('[data-landlord-preview]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const [heading, detail] = messages[button.dataset.landlordPreview] || ['Landlord Portal', 'Please select an available action to continue.'];
+          title.textContent = heading;
+          body.textContent = detail;
+          dialog.showModal();
+        });
+      });
+      document.getElementById('closeDialog').addEventListener('click', () => dialog.close());
+      document.getElementById('dialogOk').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+    })();
+  </script>
+</body>
+</html>

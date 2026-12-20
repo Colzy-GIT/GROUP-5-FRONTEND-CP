@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recover access to your NYSC Connect landlord account.">
+  <title>Forgot Password | NYSC Connect Landlord</title>
+  <link rel="stylesheet" href="landlord.css">
+  <link rel="stylesheet" href="landlord-forgot.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body class="lf-page">
+  <header class="lf-header">
+    <a class="lf-brand" href="landlord.html" aria-label="NYSC Connect Landlord Home"><img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect" width="52" height="56"></a>
+    <nav class="lf-account-links" aria-label="Landlord account navigation">
+      <a class="lf-top-login" href="landlord-login.html">Login</a>
+      <a class="lf-top-signup" href="landlord-signup.html">Create Account</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="lf-hero">
+      <section class="lf-image-panel" aria-label="Landlord account recovery">
+        <img class="lf-photo" src="https://i.postimg.cc/L4vxky57/A-warm-trustworthy-and-professional-photograph-of-a-mature-Nigerian-landlord-in-smart-casual-attir.png" alt="Landlord standing outside a residential property holding a set of keys" fetchpriority="high">
+        <div class="lf-image-shade" aria-hidden="true"></div>
+        <div class="lf-photo-top">
+          <span class="lf-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 2 4-.1.5 4 2.5 3-2.5 3 .5 4-4-.1-3 2-3-2-4 .1-.5-4L3 11l2.5-3 .5-4 4 .1z"/><path d="m8.7 11.5 2.3 2.1 4.2-4.5" class="stroke-light"/></svg>NYSC Verified Landlord • Directorate Approved</span>
+          <span class="lf-pill lf-pill-secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h9v16M13 10h7v11M2 21h20M7 9h3M7 13h3M7 17h3M16 14h2M16 18h2"/></svg>12,450+ Active Listings</span>
+        </div>
+        <div class="lf-photo-bottom">
+          <div class="lf-kicker"><span></span> DIRECT PORTAL SECURITY GATE</div>
+          <h1>Account Recovery &amp; Security</h1>
+          <p>Safely regain access to your NYSC Connect Landlord dashboard to continue managing your verified property listings and corps member accommodation inquiries.</p>
+          <div class="lf-benefits">
+            <div><span class="lf-benefit-icon" aria-hidden="true">ϟ</span><span>Instant OTP<small>Phone &amp; Email</small></span></div>
+            <div><span class="lf-benefit-icon" aria-hidden="true">↺</span><span>End-to-End<small>Encrypted Reset</small></span></div>
+            <div><span class="lf-benefit-icon" aria-hidden="true">◉</span><span>24/7 Support<small>Desk &amp; Liaison</small></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lf-form-area" aria-labelledby="forgot-heading">
+        <div class="lf-card">
+          <div class="lf-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 7"/><path d="M3 3v7h7"/><rect x="9" y="11" width="7" height="7" rx="1.2"/><path d="M10.5 11V9.7a2 2 0 0 1 4 0V11"/></svg></div>
+          <h2 id="forgot-heading">Forgot Password?</h2>
+          <p class="lf-card-intro">Enter your registered email address or phone number and we'll send you a secure 6-digit verification code to reset your account.</p>
+          <form id="landlordForgotForm" novalidate>
+            <div class="lf-label-row"><label for="recoveryContact">Email Address or Phone Number</label><span>Required</span></div>
+            <div class="lf-input-wrap">
+              <span aria-hidden="true" class="lf-input-mark">@</span>
+              <input type="email" id="recoveryContact" name="contact" autocomplete="email" inputmode="email" maxlength="160" placeholder="e.g. landlord@example.com" aria-describedby="contactError" required>
+            </div>
+            <p class="lf-field-error" id="contactError" role="alert"></p>
+            <p class="lf-hint"><span aria-hidden="true">ⓘ</span> We will dispatch a time-sensitive 6-digit OTP code to verify your identity.</p>
+            <div class="lf-channel" role="group" aria-label="Verification delivery method">
+              <button type="button" class="is-selected" id="methodEmail" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg> Via Email</button>
+              <button type="button" id="methodSms" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 3V5z"/><path d="M8 10h8"/></svg> Via SMS</button>
+            </div>
+            <button class="lf-submit" type="submit" id="recoverySubmit">Send Verification Code <span aria-hidden="true">→</span></button>
+            <p class="lf-form-status" id="recoveryStatus" role="status" aria-live="polite"></p>
+          </form>
+          <div class="lf-divider"><span></span>or<span></span></div>
+          <p class="lf-sub-action">Remember your password? <a href="landlord-login.html">Back to Login</a></p>
+          <p class="lf-sub-action">Having trouble with your credentials? <a href="#support-cards">Contact Landlord Support</a></p>
+          <div class="lf-security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v7c0 5 3 8.5 8 10 5-1.5 8-5 8-10V5z"/><path d="m8 12 3 3 5-6"/></svg> Secured with 256-Bit SSL Encryption • NYSC Directorate</div>
+        </div>
+      </section>
+    </div>
+
+    <section class="lf-help-section" id="support-cards" aria-label="Account recovery help">
+      <article class="lf-help-card">
+        <span class="lf-help-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.1 2l-1.6 1.4V15"/><circle cx="12" cy="18" r=".7"/></svg></span>
+        <div><h3>Did not get code?</h3><p>Check your spam folder or verify your phone number format matches international dialling codes (+234).</p></div>
+      </article>
+      <article class="lf-help-card">
+        <span class="lf-help-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 3 2 4-.1.5 4 2.5 3-2.5 3 .5 4-4-.1-3 2-3-2-4 .1-.5-4L3 11l2.5-3 .5-4 4 .1z"/><path d="m8 11 3 3 5-5"/></svg></span>
+        <div><h3>Accredited Verification</h3><p>Only NYSC-registered landlords can recover through this portal. New registrations require state liaison approval.</p></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="lf-footer" id="page-footer">
+    <div class="lf-footer-top"><div><strong><span class="lf-footer-square">N</span> NYSC Connect</strong><p>Official verification and accommodation gateway connecting corps members with accredited landlords nationwide.</p></div>
+      <nav aria-label="Footer links"><a href="index.html">Privacy Policy</a><a href="index.html">Terms of Service</a><a href="#support-cards">Help Center</a><a href="#support-cards">Liaison Offices</a></nav>
+    </div>
+    <div class="lf-footer-bottom">© 2026 NYSC Connect. All rights reserved.</div>
+  </footer>
+  <script src="landlord-forgot.js"></script>
+</body>
+</html>

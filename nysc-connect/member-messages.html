@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <title>Messages | NYSC Connect</title>
+  <link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <link rel="stylesheet" href="member-messages.css">
+  <script defer src="member-inbox.js"></script>
+  <script defer src="member-messages.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="home" viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12h-6v-8h-4v8Z"/></symbol>
+    <symbol id="explore" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-1.8 5.2-5.2 1.8 1.8-5.2Z"/></symbol>
+    <symbol id="community" viewBox="0 0 24 24">
+      <circle cx="12" cy="9" r="2.2"/><path d="M6.7 17v-1.3c0-2.9 10.6-2.9 10.6 0V17Z"/>
+      <path fill="currentColor" stroke="none" d="M4 9a2 2 0 1 0 .01 0M20 9a2 2 0 1 0 .01 0M0 18v-1.6c0-1.7 2.5-2.7 5.7-2.3C4.6 15 4.5 16 4.5 18Zm24 0v-1.6c0-1.7-2.5-2.7-5.7-2.3 1.1.9 1.2 1.9 1.2 3.9Z"/>
+    </symbol>
+    <symbol id="message" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" stroke="none" d="M2 22V4q0-2 2-2h16q2 0 2 2v12q0 2-2 2H6ZM6 6v2h12V6Zm0 3v2h12V9Zm0 3v2h8v-2Z"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.2"/><path d="M4.5 20v-2c0-4.8 15-4.8 15 0v2Z"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M10 2h4l.7 2.4 2 1.2 2.4-.5 2 3.5-1.6 1.9v2.4l1.6 1.9-2 3.5-2.4-.5-2 1.2L14 22h-4l-.7-2.4-2-1.2-2.4.5-2-3.5 1.6-1.9v-2.4L2.9 9.2l2-3.5 2.4.5 2-1.2Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="logout" viewBox="0 0 24 24"><path d="M12 3H4v18h8M9 12h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="compose" viewBox="0 0 24 24"><path d="M13 4H4v16h16v-9M10 14l.8-3.8 8.3-8.3 3 3-8.3 8.3Z"/><path d="m17 4 3 3"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 6 6"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><path d="M12 5v.1M12 12v.1M12 19v.1" stroke-width="4"/></symbol>
+    <symbol id="paperclip" viewBox="0 0 24 24"><path d="M17.5 7v10a5.5 5.5 0 0 1-11 0V5a3.5 3.5 0 0 1 7 0v11.5a1.5 1.5 0 0 1-3 0V6"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2.5 4 22 12 2.5 20v-6.4L14 12 2.5 10.4Z"/></symbol>
+    <symbol id="checks" viewBox="0 0 24 24"><path d="m2 12 5 5L18 6m-8 8 3 3L23 7"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="chat-avatar" viewBox="0 0 64 64">
+      <rect width="64" height="64" fill="#f5f8f9"/>
+      <path d="M19 6h15v4H19zm-16 25h24v7H3zm8 23h21v4H11z" fill="#e2e7e8"/>
+      <path d="M30 12h32v15H30zm0 29h34v11H30z" fill="#096449"/>
+      <path d="M33 16h20m-20 3h24m-24 3h10m-10 23h24m-24 3h16" stroke="#e2fff6" stroke-width=".7"/>
+      <path d="M20 8h12M5 34h16M5 36h11m-2 20h16" stroke="#9ea7a4" stroke-width=".75"/>
+    </symbol>
+  </svg>
+
+  <div class="shell" id="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Member navigation">
+      <a class="brand" href="member-home.html" aria-label="NYSC Connect Home">NYSC<br>Connect</a>
+      <nav>
+        <a href="member-home.html"><svg><use href="#home"/></svg>Home</a>
+        <a href="member-listings.html"><svg><use href="#explore"/></svg>Explore</a>
+        <a href="community.html"><svg><use href="#community"/></svg>Community</a>
+        <a href="member-messages.html" aria-current="page"><svg><use href="#message"/></svg>Messages</a>
+        <a href="profile-setup.html"><svg><use href="#user"/></svg>Profile</a>
+        <button type="button" id="settingsButton"><svg><use href="#settings"/></svg>Settings</button>
+      </nav>
+      <a class="logout" href="login.html"><svg><use href="#logout"/></svg>Logout</a>
+    </aside>
+    <button class="shade" id="shade" type="button" aria-label="Close navigation" hidden></button>
+
+    <section class="inbox" id="inbox" aria-labelledby="inboxTitle">
+      <header class="inbox-head">
+        <div class="title-row">
+          <button type="button" id="menuButton" class="icon" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+          <h1 id="inboxTitle">Messages</h1>
+          <button type="button" class="icon" id="composeButton" aria-label="New message" title="New message"><svg><use href="#compose"/></svg></button>
+        </div>
+        <label class="search">
+          <svg aria-hidden="true"><use href="#search"/></svg>
+          <input id="searchInput" type="search" aria-label="Search messages" placeholder="Search messages..." autocomplete="off">
+        </label>
+      </header>
+      <div class="thread-list" id="threads" aria-label="Conversations"></div>
+      <p class="hint" id="listHint" role="status" hidden></p>
+    </section>
+
+    <main class="conversation" id="conversation" aria-label="Chat conversation">
+      <div id="empty" class="empty">
+        <svg aria-hidden="true"><use href="#message"/></svg>
+        <p id="emptyText">Select a conversation</p>
+        <button id="showInbox" type="button">Messages</button>
+      </div>
+      <header class="chat-head" id="chatHead" hidden>
+        <button class="icon" id="backButton" type="button" aria-label="Back to messages"><svg><use href="#back"/></svg></button>
+        <div id="contactPhoto"></div>
+        <div class="identity">
+          <h2 id="contactName" tabindex="-1"></h2>
+          <div class="subline">
+            <span id="subject"></span>
+            <span id="presence" hidden>Online</span>
+          </div>
+        </div>
+        <button class="icon" type="button" id="optionsButton" aria-label="Conversation options" aria-expanded="false" aria-controls="options"><svg><use href="#more"/></svg></button>
+        <div id="options" class="options" hidden>
+          <a id="profileLink" hidden>View Profile</a>
+          <a id="listingLink" hidden>View Listing</a>
+          <button id="findButton" type="button">Search in conversation</button>
+          <a href="member-notifications.html">Notifications</a>
+        </div>
+      </header>
+      <div class="find" id="findBar" hidden>
+        <input type="search" id="findInput" placeholder="Search messages..." aria-label="Find in conversation">
+        <span id="matchCount" role="status"></span>
+        <button type="button" class="icon" id="previous" aria-label="Previous result"><svg><use href="#back"/></svg></button>
+        <button type="button" class="icon" id="next" aria-label="Next result"><svg><use href="#back"/></svg></button>
+        <button type="button" class="icon" id="closeFind" aria-label="Close search"><svg><use href="#close"/></svg></button>
+      </div>
+      <div class="history" id="history" tabindex="0" hidden>
+        <div class="lane" id="lane" role="log" aria-label="Messages" aria-live="polite"></div>
+      </div>
+      <form class="composer" id="composer" hidden>
+        <p class="notice" id="notice" role="status" hidden></p>
+        <div class="attachment" id="attachment" hidden>
+          <svg><use href="#paperclip"/></svg><span id="fileName"></span>
+          <button class="icon" type="button" id="removeFile" aria-label="Remove attachment"><svg><use href="#close"/></svg></button>
+        </div>
+        <div class="composer-line">
+          <div class="input-pill">
+            <textarea id="text" rows="1" maxlength="4000" placeholder="Type a message..." aria-label="Type a message"></textarea>
+            <input type="file" id="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
+            <button type="button" class="icon" id="attachButton" aria-label="Attach file" title="Attach file"><svg><use href="#paperclip"/></svg></button>
+          </div>
+          <button type="submit" id="sendButton" aria-label="Send message" title="Send message"><svg><use href="#send"/></svg></button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <dialog id="accommodationSafety" aria-labelledby="safetyTitle" aria-describedby="safetyIntro">
+    <div class="safety-symbol safety-shield" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.8C9.3 5 6 6 3 6.4c-.7 7.7 2 12 9 15 7-3 9.7-7.3 9-15-3-.4-6.3-1.4-9-3.6Z"/><path d="m8.4 12.1 2.4 2.4 5.4-5.3"/></svg></div>
+    <h2 id="safetyTitle" tabindex="-1" autofocus>Safety &amp; Transaction Disclaimer</h2>
+    <p id="safetyIntro">Please review the NYSC Connect accommodation guidelines before continuing.</p>
+    <ul>
+      <li>
+        <span class="safety-symbol" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12.5 5 5 11-11"/></svg></span>
+        <span>Keep all communication inside the <strong>NYSC Connect app</strong> for your security and dispute protection.</span>
+      </li>
+      <li>
+        <span class="safety-symbol safety-alert" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10.4 4.5a1.85 1.85 0 0 1 3.2 0l8.2 14a1.7 1.7 0 0 1-1.5 2.5H3.7a1.7 1.7 0 0 1-1.5-2.5Z"/><path d="M12 10v4m0 3v.1"/></svg></span>
+        <span><strong>Never make advance payments</strong> or send cash deposits prior to physical property inspection and verification.</span>
+      </li>
+      <li>
+        <span class="safety-symbol safety-lock" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span>
+        <span>NYSC Connect is not liable for transactions conducted outside official verified channels.</span>
+      </li>
+    </ul>
+    <label>
+      <input id="safetyAgree" type="checkbox" autocomplete="off" required>
+      <span>I understand and agree to follow these safety guidelines</span>
+    </label>
+    <button id="safetyContinue" type="button" disabled>Continue to Chat <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <button id="safetyCancel" type="button">Cancel &amp; Go Back</button>
+  </dialog>
+
+  <dialog id="newChat" aria-labelledby="newTitle">
+    <header><h2 id="newTitle">New message</h2><button class="icon" type="button" aria-label="Close" data-close><svg><use href="#close"/></svg></button></header>
+    <label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="contactSearch" placeholder="Search contacts..." aria-label="Search contacts" autocomplete="off"></label>
+    <div id="contacts"></div>
+    <p id="noContacts" class="hint" hidden>No contacts found</p>
+    <a href="member-listings.html" class="explore">Explore</a>
+  </dialog>
+  <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+    <header><h2 id="settingsTitle">Settings</h2><button class="icon" type="button" aria-label="Close" data-close><svg><use href="#close"/></svg></button></header>
+    <label class="preference"><input type="checkbox" id="enterToSend" checked>Press Enter to send</label>
+    <a href="member-notifications.html" class="explore">Notifications</a>
+  </dialog>
+</body>
+</html>

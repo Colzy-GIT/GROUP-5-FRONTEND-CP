@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manage Listing | NYSC Connect</title>
+<link rel="stylesheet" href="landlord-manage-listing.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+<svg class="ml-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="ml-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+ <symbol id="ml-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10H3zM9 21v-7h6v7"/></symbol>
+ <symbol id="ml-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6 8 7 8-7"/></symbol>
+ <symbol id="ml-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.2 8.5-8 11-4.8-2.5-8-11V5z"/><path d="m8 12 3 3 5-6"/></symbol>
+ <symbol id="ml-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2c0-4 3.3-7 8-7s8 3 8 7v2"/></symbol>
+ <symbol id="ml-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9c.6-3.5 6-3.1 6 .5 0 2-3 2.6-3 4.5M12 18h.01"/></symbol>
+ <symbol id="ml-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M10 2h4l.5 2.3 2 .9 2-.9 2 3.6-1.7 1.5v3.1l1.7 1.5-2 3.6-2-.9-2 .9L14 21h-4l-.5-2.4-2-.9-2 .9-2-3.6 1.7-1.5v-3.1L3.5 8.9l2-3.6 2 .9 2-.9z"/></symbol>
+ <symbol id="ml-logout" viewBox="0 0 24 24"><path d="M12 3H4v18h8M16 7l5 5-5 5M21 12H9"/></symbol>
+ <symbol id="ml-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-2.5 8.5-2.5 8.5h17S18 14 18 8ZM10 21h4"/></symbol>
+ <symbol id="ml-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 6-6 4 4 3-3 5 6"/></symbol>
+ <symbol id="ml-camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="ml-building" viewBox="0 0 24 24"><path d="M3 21V8l8-5 8 5v13M8 21v-7h6v7M19 9l2 1v11"/></symbol>
+ <symbol id="ml-pin" viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></symbol>
+ <symbol id="ml-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 12h7M9 16h7"/></symbol>
+ <symbol id="ml-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+ <symbol id="ml-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></symbol>
+ <symbol id="ml-external" viewBox="0 0 24 24"><path d="M12 4H4v16h16v-8M13 3h8v8M21 3l-11 11"/></symbol>
+ <symbol id="ml-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8v8M15 8v8"/></symbol>
+ <symbol id="ml-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 10v7M14 10v7"/></symbol>
+ <symbol id="ml-bed" viewBox="0 0 24 24"><path d="M3 4v16M21 20V9a3 3 0 0 0-3-3H9a3 3 0 0 0-3 3v11M3 17h18M6 10h15M6 14h15"/></symbol>
+ <symbol id="ml-bath" viewBox="0 0 24 24"><path d="M3 12h18v3a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6v-3ZM7 12V5a3 3 0 0 1 6 0"/></symbol>
+ <symbol id="ml-tag" viewBox="0 0 24 24"><path d="M20 13 12 21 3 12V3h9l8 8z"/><circle cx="8" cy="8" r="1"/></symbol>
+ </defs></svg>
+<div class="ml-app">
+<aside class="ml-sidebar"><a href="landlord-dashboard.html" class="ml-brand nysc-brand-inline" aria-label="NYSC Connect dashboard"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC<br>Connect</span></a>
+<nav class="ml-nav" aria-label="Landlord navigation">
+<a href="landlord-dashboard.html"><svg><use href="#ml-grid"/></svg>Dashboard</a>
+<a class="active" aria-current="page" href="landlord-listings.html"><svg><use href="#ml-home"/></svg>My Listings</a>
+<a href="landlord-messages.html"><svg><use href="#ml-mail"/></svg>Messages</a>
+<a href="landlord-verification-dashboard.html"><svg><use href="#ml-shield"/></svg>Verification</a>
+<a href="landlord-profile-overview.html"><svg><use href="#ml-user"/></svg>Profile</a>
+<a href="landlord-support.html"><svg><use href="#ml-help"/></svg>Support</a>
+<button type="button" data-notice="settings"><svg><use href="#ml-settings"/></svg>Settings</button>
+</nav><a class="ml-logout" href="landlord-login.html"><svg><use href="#ml-logout"/></svg>Logout</a></aside>
+<div class="ml-page">
+<header class="ml-topbar"><div class="ml-crumb"><a href="landlord-dashboard.html">Dashboard</a><span>›</span><a href="landlord-listings.html">My Listings</a><span>›</span><b>Manage Listing</b></div><div class="ml-account"><button type="button" id="mlBell" aria-label="Notifications" class="ml-icon-btn"><svg><use href="#ml-bell"/></svg></button><div class="ml-account-name"><b id="mlUser">David</b><small data-landlord-verification><svg data-verification-icon aria-hidden="true" hidden><use href="#ml-shield"/></svg><span data-verification-label>Pending verification</span></small></div><span class="ml-avatar"><svg><use href="#ml-user"/></svg></span></div></header>
+<main class="ml-content">
+ <div class="ml-title-row"><div><h1>Edit Listing</h1><p>Update your property information and manage its availability.</p></div><div class="ml-head-buttons"><a class="ml-btn ml-outline" href="landlord-listings.html">Back to My Listings</a><button type="button" class="ml-btn ml-primary" id="mlSaveTop">Save Changes</button></div></div>
+ <div class="ml-columns"><div class="ml-main-column">
+ <section class="ml-status-card" aria-labelledby="mlAvailabilityHead"><div class="ml-status-heading"><h2 id="mlAvailabilityHead"><span class="ml-dot"></span>PROPERTY AVAILABILITY STATUS <span class="ml-req">*</span></h2><span class="ml-live-badge" id="mlLiveBadge">Listing status</span></div><div class="ml-status-controls"><label class="ml-sr" for="mlStatus">Property availability status</label><select id="mlStatus"><option value="draft">Draft</option><option value="available">Available (Accepting Corps Members)</option><option value="occupied">Occupied / Taken</option><option value="paused">Paused</option><option value="review">Under Review</option></select><label class="ml-switch-row" for="mlVisible"><span>Public Visibility</span><input id="mlVisible" type="checkbox" role="switch"><span class="ml-switch-track"></span></label></div><p id="mlAvailabilityExplanation">Manage whether corps members can see your property listing.</p></section>
+ <form id="mlForm" novalidate>
+ <section class="ml-panel"><div class="ml-panel-heading"><h2><svg><use href="#ml-home"/></svg>Property Details</h2><span>Step 1 of 5</span></div>
+ <div class="ml-fields"><label class="ml-field"><strong>Property Title <em>*</em></strong><input id="mlTitle" maxlength="120" placeholder="e.g. 2 Bedroom Flat in Kubwa Extension" required><small>Keep it descriptive and highlight proximity to orientation camps or primary places of assignment (PPA).</small></label>
+ <label class="ml-field"><strong>Property Type <em>*</em></strong><select id="mlType" required><option value="self-contained">Self-contained</option><option value="flat">1–2 Bed Flat</option><option value="executive">3+ Bedroom Flat</option><option value="shared">Shared Apartment</option></select></label>
+ <div class="ml-grid-two"><label class="ml-field"><strong>Listing Type</strong><select id="mlListingType"><option value="Entire Apartment">Entire Apartment</option><option value="Private Room">Private Room</option><option value="Shared Room">Shared Room</option><option value="Compound / Annex">Compound / Annex</option></select></label><label class="ml-field"><strong>Available Units</strong><input id="mlUnits" type="number" min="1" max="9999" step="1"></label></div>
+ <div class="ml-field"><strong>Suitable for Corps Members</strong><div class="ml-segment" role="radiogroup" aria-label="Suitable for corps members"><label><input type="radio" name="mlSuitable" value="male"><span>Male only</span></label><label><input type="radio" name="mlSuitable" value="female"><span>Female only</span></label><label><input type="radio" name="mlSuitable" value="anybody"><span>Anybody</span></label></div></div>
+ <label class="ml-field"><span class="ml-price-label"><strong>Rent (per year) <em>*</em></strong><small>NYSC Recommended Price Band</small></span><span class="ml-money-input"><b>₦</b><input id="mlPrice" type="number" min="0" max="100000000000" step="1000" placeholder="280000" required></span></label>
+ <div class="ml-grid-three"><label class="ml-field"><strong>Bedrooms</strong><select id="mlBedrooms"><option value="">Not set</option><option value="0">Studio</option></select></label><label class="ml-field"><strong>Bathrooms</strong><select id="mlBathrooms"><option value="">Not set</option></select></label><label class="ml-field"><strong>Security</strong><select id="mlSecurity"><option value="">Not set</option><option>Gated</option><option>Gated + Guard</option><option>Security Guard</option><option>CCTV</option><option>Access Controlled</option><option>Not Gated</option></select></label></div>
+ </div></section>
+ <section class="ml-panel"><div class="ml-panel-heading"><h2><svg><use href="#ml-pin"/></svg>Location Information</h2><span class="ml-soft-label" id="mlLocationTag">Property location</span></div><div class="ml-fields"><label class="ml-field"><strong>Exact Property Address <em>*</em></strong><input id="mlAddress" maxlength="200" required placeholder="Plot, street, district"></label><label class="ml-field"><strong>Closest Landmark (For Corps Members navigation)</strong><input id="mlLandmark" maxlength="120" placeholder="e.g. Opposite NYSC camp junction"></label><label class="ml-field"><strong>Area / Neighbourhood</strong><input id="mlNeighbourhood" maxlength="120" placeholder="e.g. Kubwa Extension"></label><div class="ml-grid-two"><label class="ml-field"><strong>State</strong><select id="mlState"><option value="">Select state / FCT</option></select></label><label class="ml-field"><strong>Local Government Area (LGA)</strong><select id="mlArea"><option value="">Select area</option></select></label></div></div></section>
+ <section class="ml-panel"><div class="ml-panel-heading"><div><h2><svg><use href="#ml-camera"/></svg>Photos &amp; Videos</h2><p>High quality interior and exterior views get more view requests.</p></div><span class="ml-soft-label" id="mlMediaCount">0 / 10 Uploaded</span></div><div class="ml-fields"><div class="ml-photo-grid" id="mlPhotos" aria-live="polite"></div><div class="ml-media-add"><input id="mlFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple><label for="mlFiles"><svg><use href="#ml-camera"/></svg><strong>Add More</strong><small>JPG, PNG up to 5MB each</small></label></div><label class="ml-field"><strong>Add photo by online URL (optional)</strong><span class="ml-url-row"><input id="mlPhotoUrl" type="url" placeholder="https://i.postimg.cc/..."><button id="mlAddUrl" type="button" class="ml-btn ml-outline">Add Photo</button></span></label><p class="ml-field-error" id="mlPhotoError"></p></div></section>
+ <section class="ml-panel"><div class="ml-panel-heading"><h2><svg><use href="#ml-shield"/></svg>PROOF OF OWNERSHIP</h2><span class="ml-soft-label" id="mlOwnershipBadge" aria-live="polite">Pending NYSC Liaison Office verification</span></div><div class="ml-fields"><div class="ml-document-row"><span class="ml-document-icon"><svg><use href="#ml-file"/></svg></span><div class="ml-document-copy"><b id="mlDocumentName">No document selected</b><small id="mlDocumentMeta">PDF, JPG or PNG up to 15MB</small></div><input type="file" id="mlProofFile" accept="application/pdf,image/jpeg,image/png"><button id="mlViewProof" type="button" class="ml-btn ml-small ml-outline">View</button><label for="mlProofFile" class="ml-btn ml-small ml-mint">Replace</label></div></div></section>
+ <section class="ml-panel"><div class="ml-panel-heading"><h2><svg><use href="#ml-file"/></svg>Description &amp; Features</h2><span id="mlDescriptionCount">0 / 500 characters</span></div><div class="ml-fields"><label class="ml-field"><strong>Description</strong><textarea id="mlDescription" maxlength="500" rows="5" placeholder="Describe the property and its amenities..."></textarea></label><strong class="ml-amenity-title">Included Amenities</strong><div class="ml-amenities" id="mlAmenities"></div><div class="ml-amenity-add"><select id="mlAmenityChoice"><option value="">Choose an amenity</option><option>24/7 Borehole</option><option>Prepaid Meter</option><option>Gated Security</option><option>Fully Tiled</option><option>Solar Backup</option><option>Wi-Fi</option><option>Parking</option><option>Furnished</option><option>24/7 Electricity</option><option>Air Conditioning</option><option>Water Heater</option><option>CCTV</option></select><input id="mlCustomAmenity" placeholder="Or enter a custom amenity" maxlength="40"><button id="mlAddAmenity" type="button" class="ml-btn ml-mint">+ Add More Amenities</button></div></div></section>
+ <p class="ml-error" id="mlError" role="alert"></p>
+ </form></div>
+ <aside class="ml-actions" aria-label="Management actions"><div class="ml-actions-card"><h2>MANAGEMENT ACTIONS</h2><button id="mlDuplicate" type="button"><svg><use href="#ml-copy"/></svg>Duplicate Listing<span>›</span></button><button id="mlPreview" type="button"><svg><use href="#ml-external"/></svg>View Public Listing<span>›</span></button><button id="mlPause" type="button"><svg><use href="#ml-pause"/></svg><span id="mlPauseText">Pause Listing</span><span>›</span></button><button id="mlDelete" type="button" class="ml-danger"><svg><use href="#ml-trash"/></svg>Delete Listing<span>›</span></button></div></aside>
+ </div>
+</main>
+<div class="ml-bottom-bar"><div><svg><use href="#ml-check"/></svg><span id="mlAutosaveStatus">All edits automatically saved to draft cache.</span></div><div class="ml-bottom-actions"><a href="landlord-listings.html" class="ml-btn ml-text">Cancel</a><button id="mlSaveDraft" type="button" class="ml-btn ml-outline">Save Draft</button><button id="mlUpdate" type="button" class="ml-btn ml-primary">Update Listing <span>→</span></button></div></div>
+</div></div>
+<dialog id="mlDialog" class="ml-dialog" aria-labelledby="mlDialogTitle"><h2 id="mlDialogTitle"></h2><div id="mlDialogContent"></div><div class="ml-dialog-actions"><button id="mlDialogCancel" type="button" class="ml-btn ml-outline">Cancel</button><button id="mlDialogConfirm" type="button" class="ml-btn ml-primary">Continue</button></div></dialog>
+<script src="landlord-verification-ui.js"></script>
+<script src="landlord-manage-listing.js"></script>
+</body></html>

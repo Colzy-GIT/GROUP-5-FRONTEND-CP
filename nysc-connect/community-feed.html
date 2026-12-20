@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community - NYSC Connect</title>
+<link rel="stylesheet" href="community.css">
+<link rel="stylesheet" href="feed.css">
+<link rel="stylesheet" href="nysc-brand.css">
+<script defer src="member-chat-links.js"></script>
+<script defer src="member-notification-state.js"></script>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+        <span class="logo-text"><strong>NYSC</strong> Connect</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="member-home.html" class="nav-link">Home</a>
+        <a href="member-search.html" class="nav-link">Find Accommodation</a>
+        <a href="community.html" class="nav-link is-active" aria-current="page">Community</a>
+        <a href="community.html" class="nav-link">Explore</a>
+        <a href="landlord.html" class="nav-link">Landlord</a>
+        <a href="index.html" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <a href="member-messages.html" class="icon-btn" aria-label="Messages">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <line x1="8" y1="10" x2="8.01" y2="10"/>
+            <line x1="12" y1="10" x2="12.01" y2="10"/>
+            <line x1="16" y1="10" x2="16.01" y2="10"/>
+          </svg>
+          <span class="badge-dot" hidden></span>
+        </a>
+        <a href="member-notifications.html" class="icon-btn" aria-label="Notifications" data-notification-bell>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </a>
+        <div class="user-chip">
+          <span class="user-avatar" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+            </svg>
+          </span>
+          <span class="user-text">
+            <span class="user-name" id="userName">Sarah David</span><br>
+            <span class="user-role">Corps Member</span>
+          </span>
+        </div>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== COMMUNITY LAYOUT ===== -->
+  <div class="community-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>My communities</h2>
+      <ul class="my-list" id="myList"></ul>
+
+      <nav class="side-actions" aria-label="Community shortcuts">
+        <a href="create-post.html" class="side-item" id="createPostLink">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>
+            </svg>
+          </span>
+          <span class="side-text">Create Post</span>
+        </a>
+        <a href="community.html" class="side-item">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+          <span class="side-text">Explore Communities</span>
+        </a>
+        <a href="saved-posts.html" class="side-item" id="savedPostsLink">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </span>
+          <span class="side-text">Saved posts</span>
+        </a>
+      </nav>
+
+      <div class="why-card">
+        <h3>Why join your LGA Community?</h3>
+        <ul>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <line x1="12" y1="20" x2="12.01" y2="20"/>
+              </svg>
+            </span>
+            Connect with corps members
+          </li>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+            </span>
+            Share updates instantly
+          </li>
+          <li>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            Get help &amp; Support
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="community-main feed-main">
+      <div class="feed-grid">
+
+        <!-- Feed -->
+        <section aria-label="Community feed">
+          <div class="feed-tabs" role="tablist" aria-label="Community topics">
+            <button type="button" class="feed-tab is-active" role="tab" data-tab="all" aria-selected="true">All Posts</button>
+            <button type="button" class="feed-tab" role="tab" data-tab="polls" aria-selected="false">☑ Polls &amp; Q&amp;A</button>
+            <button type="button" class="feed-tab" role="tab" data-tab="cds" aria-selected="false">CDS Groups</button>
+            <button type="button" class="feed-tab" role="tab" data-tab="ppa" aria-selected="false">PPA Experiences</button>
+            <button type="button" class="feed-tab" role="tab" data-tab="housing" aria-selected="false">Housing</button>
+          </div>
+          <div class="community-head">
+            <span id="headCrest"></span>
+            <div>
+              <h1 id="communityName">Lagos State Community</h1>
+              <p class="community-stats">
+                <span id="statMembers">35.2k members</span>
+                <span class="online-dot" id="onlineDot"></span>
+                <span id="onlineText">412 online</span>
+              </p>
+            </div>
+          </div>
+
+          <form class="composer" id="composer" autocomplete="off">
+            <img class="avatar" id="myAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=80" alt="">
+            <input type="text" id="composerInput" placeholder="What’s on your mind?" maxlength="500" aria-label="Write a post">
+            <button type="submit" class="composer-send" id="composerSend" aria-label="Post">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+              </svg>
+            </button>
+          </form>
+
+          <div id="postList"></div>
+
+          <div class="load-more is-spaced" id="loadMore" role="status" aria-live="polite" aria-label="More posts load automatically">
+            <span>Load more posts</span>
+            <span class="load-more-spinner" aria-hidden="true"></span>
+          </div>
+        </section>
+
+        <!-- Right column -->
+        <aside class="right-col" aria-label="Community information">
+          <button type="button" class="community-menu-trigger" id="communityMenuOpen" aria-haspopup="dialog" aria-controls="communityMenuLayer" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            Community Menu
+          </button>
+          <div class="online-block">
+            <div class="online-head">
+              <h2>Online members</h2>
+              <button type="button" id="viewAllMembers" class="text-button">View All</button>
+            </div>
+            <div class="online-avatars" id="onlineAvatars"></div>
+          </div>
+          <div class="rules-card">
+            <div class="rules-heading">
+              <h2>Community Rules</h2>
+              <span aria-hidden="true">♧</span>
+            </div>
+            <ul>
+              <li><strong>Be respectful</strong> and polite to everyone in the hub.</li>
+              <li><strong>No spam</strong> or irrelevant rental broker scams.</li>
+              <li><strong>No harassment</strong> or toxic conduct.</li>
+              <li><strong>Keep community clean</strong> and verify LGA credentials.</li>
+            </ul>
+            <button type="button" id="guidelinesLink" class="rules-link">View all community guidelines ›</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Community Menu is an overlay on the feed only, leaving the header and sidebar intact. -->
+      <div class="community-menu-layer" id="communityMenuLayer" hidden>
+        <button type="button" class="community-menu-shade" id="communityMenuShade" aria-label="Close community menu"></button>
+        <aside class="community-menu-drawer" id="communityMenuDrawer" role="dialog" aria-modal="true" aria-labelledby="communityMenuTitle" tabindex="-1">
+          <div class="community-menu-top">
+            <h2 id="communityMenuTitle">Community Menu</h2>
+            <button type="button" class="community-menu-close" id="communityMenuClose" aria-label="Close community menu">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <nav class="community-menu-items" aria-label="Community menu actions">
+            <button class="community-menu-item community-menu-community" type="button" id="communityMenuCurrent">
+              <span id="communityMenuCrest" class="community-menu-icon"></span>
+              <span class="community-menu-copy"><strong id="communityMenuName">Lagos State Community</strong></span>
+            </button>
+            <button class="community-menu-item" type="button" id="communityMenuMembers">
+              <span class="community-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2.5 20v-2a6.5 6.5 0 0 1 13 0v2M17 5.5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3.5 5v1"/></svg></span>
+              <span class="community-menu-copy"><strong>View Community Members</strong><small>See all members in this community</small></span>
+            </button>
+            <button class="community-menu-item is-featured" type="button" id="communityMenuGuidelines">
+              <span class="community-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2.5 20v-2a6.5 6.5 0 0 1 13 0v2M17 5.5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3.5 5v1"/></svg></span>
+              <span class="community-menu-copy"><strong>View Community Guidelines</strong><small>Please review our guidelines to keep this community respectful and safe.</small></span>
+            </button>
+            <button class="community-menu-item community-menu-exit" type="button" id="communityMenuExit">
+              <span class="community-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></span>
+              <span class="community-menu-copy"><strong>Exit Community</strong><small>Leave this community</small></span>
+            </button>
+          </nav>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="feed-modal" id="membersModal" aria-labelledby="membersModalTitle">
+    <div class="modal-head"><h2 id="membersModalTitle">Online members</h2><button type="button" data-close-modal="membersModal" aria-label="Close">×</button></div>
+    <p>Here are some members currently shown as online in this community.</p>
+    <div class="member-modal-list" id="memberModalList"></div>
+  </dialog>
+  <dialog class="ny-guidelines-dialog" id="guidelinesModal" aria-labelledby="guidelinesModalTitle" aria-describedby="guidelinesModalDescription">
+    <div class="ny-guidelines-content">
+      <div class="ny-guidelines-top">
+        <div class="ny-guidelines-heading-row">
+          <span class="ny-guidelines-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2 3.5 5.5V11c0 5.7 3.7 9.6 8.5 11 4.8-1.4 8.5-5.3 8.5-11V5.5L12 2Zm-1.3 13.6-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4-6 6Z"/></svg> OFFICIAL CODE &amp; POLICY • NYSC CONNECT</span>
+          <button type="button" class="ny-guidelines-close" data-close-modal="guidelinesModal" aria-label="Close community guidelines"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <h2 id="guidelinesModalTitle">Community Guidelines</h2>
+        <p id="guidelinesModalDescription" class="ny-guidelines-subtitle">Standards and principles governing all members across NYSC Connect platforms nationwide.</p>
+        <div class="ny-guidelines-intro"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg><p>Our community thrives on <strong>mutual respect</strong> and <strong>shared support</strong>. Please review the 4 fundamental standards below before participating:</p></div>
+      </div>
+      <div class="ny-guidelines-scroll" tabindex="0" aria-label="Community guidelines sections">
+        <section class="ny-guidelines-rule">
+          <span class="ny-guidelines-number">1</span>
+          <div><h3>Respect &amp; Courtesy <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></h3><ul><li>Treat every Corps Member with dignity regardless of background, state of origin, religion, or platoon.</li><li>Communicate constructively and resolve disagreements politely without hostility or derogatory slurs.</li></ul></div>
+        </section>
+        <section class="ny-guidelines-rule">
+          <span class="ny-guidelines-number">2</span>
+          <div><h3>Helpful &amp; Relevant Posts <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h13v11H7l-3 3V4Zm16 6v10l-3-3h-7"/></svg></h3><ul><li>Keep questions and discussions centred on NYSC life, PPA relocations, camp advice, allowances, and career growth.</li><li>Share accurate, verified info. Clarify personal opinions and cite trusted official NYSC directorate updates.</li></ul></div>
+        </section>
+        <section class="ny-guidelines-rule ny-guidelines-rule-danger">
+          <span class="ny-guidelines-number">3</span>
+          <div><h3>Zero Tolerance Violations <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M10 3l11 11M3 10l11 11M4 20h16"/></svg></h3><p class="ny-guidelines-warning"><strong>No harassment, bullying, or hate speech:</strong> Discrimination, ethnic intimidation, or targeted abuse is prohibited. Reports of misconduct will be reviewed and may lead to account restrictions.</p><ul><li>Do not threaten, intimidate, or target other members.</li></ul></div>
+        </section>
+        <section class="ny-guidelines-rule">
+          <span class="ny-guidelines-number">4</span>
+          <div><h3>Safety &amp; Privacy <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></h3><ul><li>Do not share other people's personal details or photographs without their permission.</li><li>Avoid scams, spam, and misleading accommodation adverts. Verify listings and PPA information before relying on them.</li></ul></div>
+        </section>
+      </div>
+    </div>
+    <div class="ny-guidelines-footer"><p><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9 18H4v-7h5Zm2-8h5l2-5a2 2 0 0 1 4 1l-1 6 1 1v5a3 3 0 0 1-3 3h-8v-3l-2-4Z"/></svg> By continuing, you pledge to protect the NYSC community.</p><div class="ny-guidelines-footer-buttons"><button type="button" class="ny-guidelines-later" data-guidelines-later>Review Later</button><button type="button" class="ny-guidelines-agree" data-guidelines-agree>I Understand &amp; Agree</button></div></div>
+  </dialog>
+  <!-- Action restricted notice: displayed only when the current member tries to react to their own post. -->
+  <dialog class="action-restricted-modal" id="actionRestrictedModal" aria-labelledby="actionRestrictedTitle" aria-describedby="actionRestrictedMessage">
+    <div class="action-restricted-icon" aria-hidden="true"><span>!</span></div>
+    <h2 id="actionRestrictedTitle">Action Restricted</h2>
+    <p id="actionRestrictedMessage">You cannot upvote your own post. Upvotes are for fellow corps members to acknowledge your contribution.</p>
+    <button type="button" class="action-restricted-button" id="actionRestrictedDismiss" autofocus>Understood</button>
+    <div class="action-restricted-footer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span>Community Integrity • NYSC Connect</span></div>
+  </dialog>
+  <!-- Post Options: one shared menu for the three-dot button on any feed post. -->
+  <div class="post-options-layer" id="postOptionsLayer" hidden>
+    <button type="button" class="post-options-shade" id="postOptionsShade" aria-label="Close post options"></button>
+    <div class="post-options-menu" id="postOptionsMenu" role="dialog" aria-modal="true" aria-label="Post options" tabindex="-1">
+      <button class="post-options-item" type="button" data-post-option="save">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></svg>
+        <span class="post-options-label" id="postOptionsSaveLabel">Save Post</span>
+      </button>
+      <button class="post-options-item" type="button" data-post-option="share">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16 20 8l-8-6v4c-7 0-10 4-10 12 2-4 5-6 10-6v4Z"/></svg>
+        <span class="post-options-label">Share Post</span>
+      </button>
+      <button class="post-options-item" type="button" data-post-option="copy">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1L11.6 5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.8-1.8"/></svg>
+        <span class="post-options-label">Copy link</span>
+      </button>
+      <button class="post-options-item post-options-with-detail" type="button" data-post-option="hide">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10 5.3A11 11 0 0 1 12 5c5 0 9.2 3.3 10 7a10.5 10.5 0 0 1-3.3 5.3M6.4 6.4C4.2 7.6 2.6 9.5 2 12c.8 3.7 5 7 10 7 1.4 0 2.7-.3 3.9-.7M10 10a3 3 0 0 0 4 4"/></svg>
+        <span class="post-options-label">Hide Post<small>See fewer posts like this</small></span>
+      </button>
+      <button class="post-options-item post-options-report post-options-with-detail" type="button" data-post-option="report">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z"/><path d="M12 7v6m0 3h.01"/></svg>
+        <span class="post-options-label">Report Post<small>Report this post or user</small></span>
+      </button>
+      <button type="button" class="post-options-cancel" id="postOptionsCancel">Cancel</button>
+    </div>
+  </div>
+  <!-- Report Content: frontend-only form, opened from a post's Report Post option. -->
+  <dialog class="report-content-dialog" id="reportContentDialog" aria-labelledby="reportContentTitle" aria-describedby="reportContentPrompt">
+    <form id="reportContentForm" novalidate>
+      <h2 id="reportContentTitle">Report Content</h2>
+      <fieldset class="report-content-reasons" id="reportContentReasons">
+        <legend id="reportContentPrompt">Why are you reporting this?</legend>
+        <label class="report-content-reason"><span>Spam</span><input type="radio" name="reportReason" value="Spam"></label>
+        <label class="report-content-reason"><span>Harassment or bullying</span><input type="radio" name="reportReason" value="Harassment or bullying"></label>
+        <label class="report-content-reason"><span>False information</span><input type="radio" name="reportReason" value="False information"></label>
+        <label class="report-content-reason"><span>Scam or fraud</span><input type="radio" name="reportReason" value="Scam or fraud"></label>
+        <label class="report-content-reason"><span>Inappropriate content</span><input type="radio" name="reportReason" value="Inappropriate content"></label>
+        <label class="report-content-reason"><span>Other</span><input type="radio" name="reportReason" value="Other"></label>
+      </fieldset>
+      <p class="report-content-error" id="reportContentError" role="alert" aria-live="polite"></p>
+      <label class="report-content-details-label" for="reportContentDetails">Additional details (optional)</label>
+      <textarea id="reportContentDetails" name="details" rows="4" maxlength="1000" placeholder="Tell us more about the issue....."></textarea>
+      <div class="report-content-actions">
+        <button type="button" class="report-content-cancel" id="reportContentCancel">Cancel</button>
+        <button type="submit" class="report-content-submit">Report Content</button>
+      </div>
+    </form>
+  </dialog>
+  <!-- Report success receipt. IDs and reports are stored in this browser until a backend exists. -->
+  <dialog class="report-success-dialog" id="reportSuccessDialog" tabindex="-1" aria-labelledby="reportSuccessTitle" aria-describedby="reportSuccessMessage">
+    <div class="report-success-emblem" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="50" height="50" fill="none">
+        <path d="M24 3 40 9v13c0 11-7.2 18.5-16 23-8.8-4.5-16-12-16-23V9L24 3Z" fill="#006643"/>
+        <path d="m16.5 24 5 5 10-11" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2 id="reportSuccessTitle">Report Saved</h2>
+    <p class="report-success-intro" id="reportSuccessMessage">Your report details have been saved on this device. Keep the reference below for your records.</p>
+    <section class="report-success-next" aria-labelledby="reportSuccessNextTitle">
+      <h3 id="reportSuccessNextTitle">What happens next?</h3>
+      <div class="report-success-info-row">
+        <span class="report-success-minicon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+        </span>
+        <p>Keep your report reference for future enquiries about this content.</p>
+      </div>
+      <div class="report-success-info-row report-success-reference-row">
+        <span class="report-success-minicon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <div class="report-success-reference">
+          <span>Report ID</span>
+          <strong id="reportSuccessId"></strong>
+        </div>
+        <button type="button" class="report-success-copy" id="reportSuccessCopy" aria-label="Copy report ID" title="Copy report ID">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+        </button>
+      </div>
+    </section>
+    <p class="report-success-copy-status" id="reportSuccessCopyStatus" role="status" aria-live="polite"></p>
+    <div class="report-success-actions">
+      <button type="button" class="report-success-done" id="reportSuccessDone">Done</button>
+      <button type="button" class="report-success-back" id="reportSuccessBack">Go back to community</button>
+    </div>
+  </dialog>
+  <div class="feed-toast" id="feedToast" role="status" aria-live="polite"></div>
+
+  <!-- Exit Community confirmation. Cancelling does not change membership. -->
+  <dialog class="exit-community-dialog" id="exitCommunityDialog" aria-labelledby="exitCommunityTitle" aria-describedby="exitCommunityDescription">
+    <div class="exit-community-icon" aria-hidden="true">
+      <svg width="39" height="39" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/>
+        <path d="M12 12h9m-4-4 4 4-4 4"/>
+      </svg>
+    </div>
+    <h2 id="exitCommunityTitle">Exit Community?</h2>
+    <p id="exitCommunityDescription">You are about to leave this community. You will no longer receive messages from this community.</p>
+    <div class="exit-community-actions">
+      <button type="button" class="exit-community-stay" id="exitCommunityStay">Stay</button>
+      <button type="button" class="exit-community-confirm" id="exitCommunityConfirm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M12 12h9m-4-4 4 4-4 4"/></svg>
+        Exit Community
+      </button>
+    </div>
+    <p class="exit-community-error" id="exitCommunityError" role="alert" hidden></p>
+  </dialog>
+
+  <!-- Exit success is shown only after membership changes are saved. -->
+  <dialog class="exit-success-dialog" id="exitSuccessDialog" aria-labelledby="exitSuccessTitle" aria-describedby="exitSuccessDescription">
+    <button type="button" class="exit-success-close" id="exitSuccessClose" aria-label="Close and stay in community" title="Close and stay in community">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="exit-success-icon" aria-hidden="true">
+      <svg viewBox="0 0 28 28" width="43" height="43" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m5.5 14.5 6.3 6.1L23 7.3"/>
+      </svg>
+    </div>
+    <h2 id="exitSuccessTitle">Exited Community successfully</h2>
+    <p id="exitSuccessDescription">You have Exited the community</p>
+    <button type="button" class="exit-success-home" id="exitSuccessHome">Go to Home</button>
+  </dialog>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-footer">
+          <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+          <span class="logo-text"><strong>NYSC</strong> Connect</span>
+        </a>
+        <p>Helping corps members find home, community and confidence throughout their service year.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>PRODUCT</h4>
+        <a href="index.html">Find Accommodation</a>
+        <a href="community.html">Community</a>
+        <a href="community.html">Explore Your Area</a>
+        <a href="landlord.html">For Landlords</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <a href="index.html">About Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>SUPPORT</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer-col footer-connect">
+        <h4>CONNECT</h4>
+        <a href="#" class="btn btn-footer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2"/>
+            <line x1="11" y1="18" x2="13" y2="18"/>
+          </svg>
+          Download App
+        </a>
+        <a href="landlord.html" class="btn btn-footer">🤝 For Landlords</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 NYSC Connect. All rights reserved.</p>
+      <p>Made with ♥ for Nigerian Corps Members</p>
+    </div>
+  </footer>
+
+  <script src="community-data.js"></script>
+  <script src="feed-data.js"></script>
+  <script>
+    /* ===== Mobile nav ===== */
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      navToggle.classList.toggle("is-open", isOpen);
+      navToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    mainNav.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("is-open");
+        navToggle.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* ===== Which community, and who is signed in =====
+       The address decides the community: community-feed.html?c=osun. Without it, the first
+       community in "My communities" opens. */
+    const allCommunities = [...COMMUNITIES, ...LGA_COMMUNITIES];
+    const params = new URLSearchParams(window.location.search);
+    const current = allCommunities.find((c) => c.id === params.get("c")) || COMMUNITIES[0];
+
+    let userName = "Sarah David";
+    try {
+      userName = localStorage.getItem("nyscUserName") || userName;
+    } catch (err) {
+      /* storage blocked, keep the sample name */
+    }
+    document.getElementById("userName").textContent = userName;
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* Accept browser-saved PNG/JPEG images, trusted-format local image paths,
+       and normal web image URLs. Escape valid values before building HTML. */
+    function safeImageSrc(src) {
+      const value = String(src || "");
+      const localImage = /^images\/[a-z0-9_./-]+\.(?:jpg|jpeg|png|webp|gif)$/i.test(value) && !value.includes("..");
+      const webImage = /^https?:\/\/[^\s"'<>]+$/i.test(value);
+      const savedImage = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(value);
+      return localImage || webImage || savedImage ? value : "";
+    }
+
+    function crestHtml(community) {
+      const src = safeImageSrc(community.image) || PLACEHOLDER_IMAGE;
+      return `<span class="crest" aria-hidden="true"><img src="${escapeHtml(src)}" alt="" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMAGE}'"></span>`;
+    }
+
+    function avatarHtml(src, className = "avatar") {
+      const safe = safeImageSrc(src) || PLACEHOLDER_AVATAR;
+      return `<img class="${className}" src="${escapeHtml(safe)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${PLACEHOLDER_AVATAR}'">`;
+    }
+
+    /* ===== My communities (left side) ===== */
+    const STORAGE_KEY = "nyscJoinedCommunities";
+    const EXITED_KEY = "nyscExitedCommunities";
+
+    function readJoined() {
+      try {
+        const joined = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        return Array.isArray(joined) ? joined : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function readExited() {
+      try {
+        const exited = JSON.parse(localStorage.getItem(EXITED_KEY) || "[]");
+        return Array.isArray(exited) ? exited : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function joinedCommunityIds() {
+      const exited = new Set(readExited());
+      return [...new Set([...DEFAULT_MINE, ...readJoined()])].filter(id => !exited.has(id));
+    }
+
+    function renderMine() {
+      const ids = joinedCommunityIds();
+
+      document.getElementById("myList").innerHTML = ids
+        .map((id) => allCommunities.find((c) => c.id === id))
+        .filter(Boolean)
+        .map((c) => `
+          <li>
+            <a href="community-feed.html?c=${c.id}" class="${c.id === current.id ? "is-active" : ""}">
+              ${crestHtml(c)}
+              <span>${escapeHtml(c.name)}</span>
+              <span class="my-dot"></span>
+            </a>
+          </li>`)
+        .join("");
+    }
+
+    /* ===== Community heading ===== */
+    function renderHead() {
+      document.title = `${current.name} - NYSC Connect`;
+      document.getElementById("communityName").textContent = current.name;
+      document.getElementById("createPostLink").href = `create-post.html?c=${current.id}`;
+      document.getElementById("headCrest").innerHTML = crestHtml(current);
+
+      const stats = COMMUNITY_STATS[current.id];
+      document.getElementById("statMembers").textContent = `${stats ? stats.members : current.members} members`;
+
+      const hasOnline = Boolean(stats && stats.online);
+      document.getElementById("onlineDot").hidden = !hasOnline;
+      document.getElementById("onlineText").hidden = !hasOnline;
+      if (hasOnline) document.getElementById("onlineText").textContent = `${stats.online} online`;
+
+      const firstName = userName.split(" ")[0];
+      document.getElementById("composerInput").placeholder = `What’s on your mind, ${firstName}?`;
+    }
+
+    /* ===== Right column: online members ===== */
+    function renderOnline() {
+      const people = ONLINE_MEMBERS.map((m) => avatarHtml(m.avatar)).join("");
+      const more = ONLINE_MORE ? `<span class="more-bubble">+${ONLINE_MORE}</span>` : "";
+      document.getElementById("onlineAvatars").innerHTML = people + more;
+    }
+
+    /* ===== Posts ===== */
+    const POST_PAGE = 2;
+    const POST_STATE_KEY = "nyscPostState";
+    const postList = document.getElementById("postList");
+    const loadMore = document.getElementById("loadMore");
+    // One data source for all sample posts, including the two featured Lagos posts.
+    const POSTS = postsFor(current);
+    let activeTab = params.get("tab") === "saved" ? "saved" : "all";
+    let visiblePosts = POST_PAGE;
+
+    function readPostState() {
+      try {
+        return JSON.parse(localStorage.getItem(POST_STATE_KEY)) || {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function writePostState(state) {
+      try {
+        localStorage.setItem(POST_STATE_KEY, JSON.stringify(state));
+      } catch (err) {
+        /* storage blocked, carry on */
+      }
+    }
+
+    const ICONS = {
+      like: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 0 5-8a3 3 0 0 1 2.5 4.2L13 10h6.6a2 2 0 0 1 1.9 2.6l-2 7A2 2 0 0 1 17.6 21H7"/></svg>',
+      comment: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+      share: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>',
+      save: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+      more: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>'
+    };
+
+    /* Keeps only a few safe tags (bold, italic, underline, links and line breaks) */
+    function sanitizeHtml(dirty) {
+      const doc = new DOMParser().parseFromString(`<body>${dirty}</body>`, "text/html");
+      const simple = { B: "b", STRONG: "b", I: "i", EM: "i", U: "u" };
+
+      function clean(node) {
+        let out = "";
+        node.childNodes.forEach((child) => {
+          if (child.nodeType === 3) {
+            out += escapeHtml(child.textContent);
+            return;
+          }
+          if (child.nodeType !== 1) return;
+
+          const tag = child.tagName;
+          if (tag === "SCRIPT" || tag === "STYLE") return;
+
+          const inner = clean(child);
+          if (simple[tag]) {
+            out += `<${simple[tag]}>${inner}</${simple[tag]}>`;
+          } else if (tag === "BR") {
+            out += "<br>";
+          } else if (tag === "A") {
+            const href = child.getAttribute("href") || "";
+            out += /^(https?:\/\/|mailto:)\S+$/i.test(href)
+              ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+              : inner;
+          } else if (tag === "DIV" || tag === "P") {
+            out += inner + "<br>";
+          } else {
+            out += inner;
+          }
+        });
+        return out;
+      }
+
+      return clean(doc.body).replace(/(<br>)+$/, "");
+    }
+
+    /* ===== Polls ===== */
+    const POLL_VOTES_KEY = "nyscPollVotes";
+
+    function readPollVotes() {
+      try {
+        return JSON.parse(localStorage.getItem(POLL_VOTES_KEY)) || {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function writePollVotes(votes) {
+      try {
+        localStorage.setItem(POLL_VOTES_KEY, JSON.stringify(votes));
+      } catch (err) {
+        /* storage blocked, carry on */
+      }
+    }
+
+    function pollTimeLeft(endsAt) {
+      const ms = Number(endsAt) - Date.now();
+      if (!endsAt) return "";
+      if (ms <= 0) return "Poll ended";
+      const hours = Math.ceil(ms / 3600000);
+      if (hours < 24) return `Ends in ${hours} ${hours === 1 ? "hour" : "hours"}`;
+      const days = Math.ceil(hours / 24);
+      return `Ends in ${days} ${days === 1 ? "day" : "days"}`;
+    }
+
+    function postPollHtml(p) {
+      if (!p.poll || !Array.isArray(p.poll.options) || p.poll.options.length < 2) return "";
+      const storedVote = readPollVotes()[p.id];
+      const initialVote = p.poll.defaultVote ?? p.poll.youVoted;
+      const chosen = storedVote === undefined ? initialVote : storedVote;
+      const mine = Number.isInteger(chosen) && chosen >= 0 && chosen < p.poll.options.length ? chosen : undefined;
+      const ended = Boolean(p.poll.endsAt) && Date.now() > p.poll.endsAt;
+      const counts = p.poll.options.map((o, i) => Math.max(0, Number(o.votes) || 0) + (mine === i ? 1 : 0));
+      const total = counts.reduce((a,b) => a+b,0);
+      const showResults = mine !== undefined || ended;
+      const rows = p.poll.options.map((o,i) => {
+        const pct = total ? Math.round(counts[i] / total * 100) : 0;
+        const selected = mine === i;
+        if (!showResults) return `<button class="poll-choice" type="button" data-action="poll" data-option="${i}"><span class="poll-dot"></span>${escapeHtml(o.text)}</button>`;
+        return `<button type="button" class="poll-choice ${selected ? "is-selected" : ""}" data-action="poll" data-option="${i}" ${ended ? "disabled" : ""} aria-label="${escapeHtml(o.text)}, ${pct}%">
+          <span class="poll-choice-bar" style="width:${pct}%"></span>
+          <span class="poll-choice-main"><span class="poll-dot">${selected ? "✓" : ""}</span><span><b>${escapeHtml(o.text)}</b><small>${counts[i]} votes</small></span></span>
+          <span class="poll-choice-result">${selected ? '<span class="vote-chip">Your vote</span>' : ''}<b>${pct}%</b>${selected && counts[i] === Math.max(...counts) ? '<small>Most votes</small>' : ''}</span>
+        </button>`;
+      }).join("");
+      // endsInDays is illustrative sample content; only endsAt is a real deadline.
+      const remain = p.poll.endsAt
+        ? pollTimeLeft(p.poll.endsAt).replace(/^Ends in /, "")
+        : p.poll.endsInDays ? `${p.poll.endsInDays} days left` : "";
+      const change = mine !== undefined && !ended ? `<button type="button" class="change-vote" data-action="poll-change">Change vote</button>` : "";
+      return `<div class="feature-poll"><h3>${escapeHtml(p.poll.question)}</h3><p class="poll-description">${escapeHtml(p.text || "")}</p>
+        <div class="poll-choices">${rows}</div>
+        <div class="poll-meta"><span>▥ &nbsp;${total} total votes &nbsp; • &nbsp; ${escapeHtml(remain)}</span>${change}</div>
+      </div>`;
+    }
+
+    function postBodyHtml(p) {
+      return p.html ? sanitizeHtml(p.html) : escapeHtml(p.text).replace(/\n/g, "<br>");
+    }
+
+    function postImagesHtml(p) {
+      const safe = (Array.isArray(p.images) ? p.images : []).map(safeImageSrc).filter(Boolean);
+      return safe.length
+        ? `<div class="post-images count-${Math.min(safe.length, 4)}">${safe.map((src) => `<img src="${escapeHtml(src)}" alt="Post attachment" loading="lazy">`).join("")}</div>`
+        : "";
+    }
+
+    function postTagsHtml(p) {
+      const list = p.hashtags && p.hashtags.length ? p.hashtags.map(t => `#${t}`) : (p.tags && p.tags.length ? p.tags : (p.tag ? [p.tag] : []));
+      return list.length
+        ? `<div class="tag-row">${list.map((t) => `<span class="tag-pill ${tagClass(t)}">${escapeHtml(t)}</span>`).join("")}</div>`
+        : "";
+    }
+
+    function tagClass(tag) {
+      const known = { information: "tag-information", accommodation: "tag-accommodation", ppa: "tag-ppa" };
+      return known[String(tag).toLowerCase()] || "";
+    }
+
+    /* Posts the user wrote in the box above, kept for each community */
+    const MY_POSTS_KEY = "nyscMyPosts";
+
+    function readMyPosts() {
+      try {
+        const all = JSON.parse(localStorage.getItem(MY_POSTS_KEY)) || {};
+        return all[current.id] || [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function writeMyPosts(list) {
+      try {
+        const all = JSON.parse(localStorage.getItem(MY_POSTS_KEY)) || {};
+        all[current.id] = list;
+        localStorage.setItem(MY_POSTS_KEY, JSON.stringify(all));
+      } catch (err) {
+        /* storage blocked, the post still shows until the page reloads */
+      }
+    }
+
+    let unsavedPosts = [];
+    // Hide Post applies to this page visit only, so refreshing can restore a hidden post.
+    const hiddenPostIds = new Set();
+
+    function myPosts() {
+      const saved = readMyPosts();
+      return saved.length ? saved : unsavedPosts;
+    }
+
+    function filteredPosts() {
+      const all = [...myPosts(), ...POSTS].filter(p => !hiddenPostIds.has(p.id));
+      if (activeTab === "saved") {
+        const state = readPostState();
+        return all.filter(p => state[p.id] && state[p.id].saved);
+      }
+      if (activeTab === "all") return all;
+      return all.filter(p => {
+        const text = [p.tag || "", ...(p.tags || []), ...(p.hashtags || []), p.text || "", p.title || ""].join(" ").toLowerCase();
+        if (activeTab === "polls") {
+          // Include actual polls and posts tagged #poll, #QA, #Q&A or #question.
+          // Also include posts phrased as questions, even without a tag.
+          const labels = [p.tag, ...(p.tags || []), ...(p.hashtags || [])]
+            .filter(Boolean)
+            .map(label => String(label).trim().replace(/^#/, "").toLowerCase());
+          const question = [p.title, p.text].filter(Boolean).join(" ");
+          return Boolean(p.poll) || labels.some(label =>
+            ["poll", "polls", "qa", "q&a", "qna", "question", "questions"].includes(label)
+          ) || question.includes("?");
+        }
+        if (activeTab === "cds") return text.includes("cds") || text.includes("clearance");
+        if (activeTab === "ppa") return text.includes("ppa") || text.includes("posting");
+        if (activeTab === "housing") return text.includes("accommodation") || text.includes("room") || text.includes("rent") || text.includes("housing");
+        return true;
+      });
+    }
+
+    function featureTagsHtml(p) {
+      const labels = Array.isArray(p.hashtags) && p.hashtags.length ? p.hashtags : (p.tags || []);
+      return labels.length ? `<div class="hashtag-row">${labels.map(t => `<span>#${escapeHtml(String(t).replace(/^#/, ""))}</span>`).join("")}</div>` : "";
+    }
+
+    function featureFacilitiesHtml(p) {
+      const icons = { cash: "▣", zap: "⚡", power: "⚡", drop: "♧", water: "♧" };
+      const facilities = Array.isArray(p.features) && p.features.length
+        ? p.features.map(f => ({ icon: f.icon, label: f.text }))
+        : (p.chips || []);
+      return facilities.length ? `<div class="facility-row">${facilities.map(f=>`<span>${icons[f.icon]||"•"} ${escapeHtml(f.label || "")}</span>`).join("")}</div>` : "";
+    }
+
+    function readComments() {
+      try { return JSON.parse(localStorage.getItem("nyscPreviewComments")) || {}; }
+      catch (e) { return {}; }
+    }
+    function renderPosts() {
+      const state = readPostState();
+      const all = filteredPosts();
+      const shown = all.slice(0, visiblePosts);
+      postList.innerHTML = shown.map(p => {
+        const s = state[p.id] || { vote: 0, saved: false };
+        const count = (p.votes || 0) + (s.vote || 0);
+        const isFeature = Boolean(p.featured);
+        const avatar = p.avatar;
+        const localComments = readComments()[p.id] || [];
+        const tags = p.poll ? featureTagsHtml(p) : "";
+        const body = p.poll ? postPollHtml(p) : `<div class="post-text">${postBodyHtml(p)}</div>${postImagesHtml(p)}${featureFacilitiesHtml(p)}${postTagsHtml(p)}`;
+        return `<article class="post ${isFeature ? 'post-featured' : 'post-standard'}" id="${escapeHtml(p.id)}" data-id="${escapeHtml(p.id)}">
+          <div class="post-head">${avatarHtml(avatar)}
+            <div class="author-meta"><a class="post-author" href="post-details.html?c=${encodeURIComponent(current.id)}&post=${encodeURIComponent(p.id)}" title="View post details">${escapeHtml(p.author || "Member")}</a><span class="post-subtitle">${escapeHtml(p.community || (p.poll ? current.name : ""))}</span></div>
+            ${p.time ? `<span class="post-time">${escapeHtml(p.time)}</span>` : ""}
+            ${p.tag && isFeature ? `<span class="post-tag">${escapeHtml(p.tag)}</span>` : ""}
+            <button type="button" class="post-options-trigger" data-post-options aria-label="More options for ${escapeHtml(p.author || 'member')}’s post" aria-haspopup="dialog" aria-expanded="false" aria-controls="postOptionsMenu">${ICONS.more}</button>
+          </div>
+          ${tags}
+          ${body}
+          <div class="post-actions">
+            <button type="button" class="feed-action ${s.vote === 1 ? "is-liked" : ""}" data-action="like" aria-pressed="${s.vote === 1}" aria-label="${s.vote === 1 ? 'Unlike post' : 'Like post'}">${ICONS.like}<span>${count}</span></button>
+            <button type="button" class="feed-action" data-action="comment" aria-label="View or add comments">${ICONS.comment}<span>${(p.comments || 0) + localComments.length}</span></button>
+            <button type="button" class="feed-action" data-action="share">${ICONS.share}<span>Share</span></button>
+            <button type="button" class="feed-action ${s.saved ? "is-saved" : ""}" data-action="save" aria-pressed="${s.saved}" aria-label="${s.saved ? 'Unsave post' : 'Save post'}">${ICONS.save}</button>
+          </div>
+          <div class="comment-panel" hidden>
+            <h4>Comments</h4><p class="comment-hint">${p.comments || 0} comments. Join the conversation below.</p>
+            ${localComments.map(c=>`<div class="local-comment"><b>You:</b> ${escapeHtml(c)}</div>`).join("")}
+            <form class="comment-form"><input required maxlength="400" aria-label="Write a comment" placeholder="Write a comment…"><button type="submit">Post</button></form>
+          </div>
+        </article>`;
+      }).join("") || '<div class="feed-empty">No posts to display in this section yet. Explore another tab or create a post.</div>';
+      loadMore.hidden = visiblePosts >= all.length;
+      document.querySelectorAll(".feed-tab").forEach(tab => {
+        const isActive = tab.dataset.tab === activeTab;
+        tab.classList.toggle("is-active", isActive);
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+      document.getElementById("savedPostsLink").classList.toggle("is-saved-view", activeTab === "saved");
+      window.requestAnimationFrame(checkLoadMorePosition);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+      }
+      return Promise.reject(new Error("Clipboard not available"));
+    }
+
+    function toast(message) {
+      const el = document.getElementById("feedToast");
+      el.textContent = message;
+      el.classList.add("is-visible");
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => el.classList.remove("is-visible"), 2300);
+    }
+
+    /* ===== Per-post options menu ===== */
+    const postOptionsLayer = document.getElementById("postOptionsLayer");
+    const postOptionsMenu = document.getElementById("postOptionsMenu");
+    let optionsPostId = null;
+    let optionsTrigger = null;
+    let optionsPreviousOverflow = "";
+
+    function postDetailsUrl(id) {
+      return new URL(`post-details.html?c=${encodeURIComponent(current.id)}&post=${encodeURIComponent(id)}`, window.location.href).href;
+    }
+
+    function positionPostOptions(trigger) {
+      const bounds = trigger.getBoundingClientRect();
+      const footer = document.querySelector(".footer");
+      const footerTop = footer ? footer.getBoundingClientRect().top : window.innerHeight;
+      const overlayHeight = Math.max(0, Math.min(window.innerHeight, footerTop));
+      postOptionsLayer.style.height = `${overlayHeight}px`;
+      const menuWidth = postOptionsMenu.offsetWidth;
+      const menuHeight = postOptionsMenu.offsetHeight;
+      const left = Math.max(12, Math.min(window.innerWidth - menuWidth - 12, bounds.right - menuWidth + 10));
+      const preferredTop = bounds.bottom + 9;
+      const top = Math.max(10, Math.min(preferredTop, Math.max(10, overlayHeight - menuHeight - 10)));
+      postOptionsMenu.style.left = `${left}px`;
+      postOptionsMenu.style.top = `${top}px`;
+    }
+
+    function openPostOptions(trigger) {
+      optionsTrigger = trigger;
+      optionsPostId = trigger.closest(".post").dataset.id;
+      const saved = Boolean(readPostState()[optionsPostId]?.saved);
+      document.getElementById("postOptionsSaveLabel").textContent = saved ? "Remove Saved Post" : "Save Post";
+      optionsPreviousOverflow = document.body.style.overflow;
+      postOptionsLayer.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+      positionPostOptions(trigger);
+      postOptionsMenu.querySelector("[data-post-option]").focus();
+    }
+
+    function closePostOptions() {
+      if (postOptionsLayer.hidden) return;
+      postOptionsLayer.hidden = true;
+      document.body.style.overflow = optionsPreviousOverflow;
+      if (optionsTrigger?.isConnected) {
+        optionsTrigger.setAttribute("aria-expanded", "false");
+        optionsTrigger.focus();
+      }
+      optionsPostId = null;
+      optionsTrigger = null;
+    }
+
+    document.getElementById("postOptionsShade").addEventListener("click", closePostOptions);
+    document.getElementById("postOptionsCancel").addEventListener("click", closePostOptions);
+    document.addEventListener("keydown", e => {
+      if (postOptionsLayer.hidden) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closePostOptions();
+      } else if (e.key === "Tab") {
+        const controls = [...postOptionsMenu.querySelectorAll("button:not([disabled])")];
+        const first = controls[0], last = controls[controls.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (!postOptionsLayer.hidden && optionsTrigger?.isConnected) positionPostOptions(optionsTrigger);
+    });
+
+    postOptionsMenu.addEventListener("click", async e => {
+      const option = e.target.closest("[data-post-option]");
+      if (!option || !optionsPostId) return;
+      const action = option.dataset.postOption;
+      const id = optionsPostId;
+      const postOptionsTrigger = optionsTrigger;
+      closePostOptions();
+      if (action === "save") {
+        const state = readPostState();
+        const item = state[id] || { vote: 0, saved: false };
+        item.saved = !item.saved;
+        state[id] = item;
+        writePostState(state);
+        renderPosts();
+        toast(item.saved ? "Post saved" : "Post removed from saved posts");
+      } else if (action === "share") {
+        const url = postDetailsUrl(id);
+        if (navigator.share) {
+          try { await navigator.share({ title: "NYSC Connect post", url }); }
+          catch (err) { if (err?.name !== "AbortError") toast("Unable to share this post"); }
+        } else {
+          try { await copyText(url); toast("Post link copied"); }
+          catch (err) { toast("Unable to copy link."); }
+        }
+      } else if (action === "copy") {
+        try { await copyText(postDetailsUrl(id)); toast("Post link copied"); }
+        catch (err) { toast("Unable to copy link."); }
+      } else if (action === "hide") {
+        hiddenPostIds.add(id);
+        renderPosts();
+        toast("Post hidden for this visit. Refresh to restore it.");
+      } else if (action === "report") {
+        openReportContent(id, postOptionsTrigger);
+      }
+    });
+
+    /* ===== Report Content form =====
+       Reports are stored locally for frontend testing only. A backend must perform
+       authenticated report submission and moderation before production use. */
+    const reportContentDialog = document.getElementById("reportContentDialog");
+    const reportContentForm = document.getElementById("reportContentForm");
+    const reportContentError = document.getElementById("reportContentError");
+    const reportContentReasons = document.getElementById("reportContentReasons");
+    const REPORTS_KEY = "nyscLocalReports";
+    const reportSuccessDialog = document.getElementById("reportSuccessDialog");
+    const reportSuccessId = document.getElementById("reportSuccessId");
+    const reportSuccessCopyStatus = document.getElementById("reportSuccessCopyStatus");
+    let reportingPostId = null;
+    let reportReturnFocus = null;
+    let reportSuccessReturnFocus = null;
+
+    function generateLocalReportId() {
+      const date = new Date();
+      const stamp = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
+      // A browser-only reference for testing, not a moderator or server receipt.
+      const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const bytes = new Uint8Array(4);
+      if (window.crypto?.getRandomValues) {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      const suffix = Array.from(bytes, number => alphabet[number % alphabet.length]).join("");
+      return `RPT-${stamp}-${suffix}`;
+    }
+
+    function showReportSuccess(reportId, returnFocus) {
+      reportSuccessReturnFocus = returnFocus;
+      reportSuccessId.textContent = reportId;
+      reportSuccessCopyStatus.textContent = "";
+      reportSuccessDialog.showModal();
+      reportSuccessDialog.focus();
+    }
+
+    document.getElementById("reportSuccessDone").addEventListener("click", () => reportSuccessDialog.close());
+    document.getElementById("reportSuccessBack").addEventListener("click", () => {
+      reportSuccessDialog.close();
+      window.location.href = `community-feed.html?c=${encodeURIComponent(current.id)}`;
+    });
+    reportSuccessDialog.addEventListener("close", () => {
+      if (reportSuccessReturnFocus?.isConnected) reportSuccessReturnFocus.focus({ preventScroll: true });
+      reportSuccessReturnFocus = null;
+      reportSuccessCopyStatus.textContent = "";
+    });
+    document.getElementById("reportSuccessCopy").addEventListener("click", async () => {
+      const value = reportSuccessId.textContent;
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+        await navigator.clipboard.writeText(value);
+        reportSuccessCopyStatus.textContent = "Report ID copied";
+      } catch (_) {
+        // Supports browsers where the Clipboard API requires a secure context.
+        const temp = document.createElement("textarea");
+        temp.value = value;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        let copied = false;
+        try { copied = document.execCommand("copy"); } catch (_) { /* unsupported */ }
+        temp.remove();
+        reportSuccessCopyStatus.textContent = copied ? "Report ID copied" : "Select the Report ID above to copy it";
+      }
+    });
+
+    function openReportContent(postId, trigger) {
+      reportingPostId = postId;
+      reportReturnFocus = trigger;
+      reportContentForm.reset();
+      reportContentError.textContent = "";
+      reportContentReasons.classList.remove("has-error");
+      reportContentDialog.showModal();
+      reportContentForm.querySelector('input[name="reportReason"]').focus();
+    }
+
+    function closeReportContent() {
+      reportContentDialog.close();
+    }
+
+    document.getElementById("reportContentCancel").addEventListener("click", closeReportContent);
+    reportContentDialog.addEventListener("click", e => {
+      if (e.target === reportContentDialog) closeReportContent();
+    });
+    reportContentDialog.addEventListener("close", () => {
+      reportingPostId = null;
+      if (!reportSuccessDialog.open && reportReturnFocus?.isConnected) reportReturnFocus.focus({ preventScroll: true });
+      reportReturnFocus = null;
+    });
+    reportContentForm.querySelectorAll('input[name="reportReason"]').forEach(radio => {
+      radio.addEventListener("change", () => {
+        reportContentError.textContent = "";
+        reportContentReasons.classList.remove("has-error");
+      });
+    });
+    reportContentForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const checked = reportContentForm.querySelector('input[name="reportReason"]:checked');
+      if (!checked) {
+        reportContentError.textContent = "Please select a reason for reporting.";
+        reportContentReasons.classList.add("has-error");
+        reportContentForm.querySelector('input[name="reportReason"]').focus();
+        return;
+      }
+      if (!reportingPostId) return;
+      const report = {
+        postId: reportingPostId,
+        communityId: current.id,
+        reason: checked.value,
+        details: document.getElementById("reportContentDetails").value.trim(),
+        createdAt: new Date().toISOString(),
+        id: generateLocalReportId()
+      };
+      try {
+        const existing = JSON.parse(localStorage.getItem(REPORTS_KEY) || "[]");
+        const reports = Array.isArray(existing) ? existing : [];
+        reports.push(report);
+        localStorage.setItem(REPORTS_KEY, JSON.stringify(reports));
+      } catch (err) {
+        reportContentError.textContent = "Unable to save the report. Please try again.";
+        return;
+      }
+      const returnFocus = reportReturnFocus;
+      closeReportContent();
+      showReportSuccess(report.id, returnFocus);
+    });
+
+    /* The browser prototype identifies ownership through locally created post IDs,
+       not just matching display names. A backend will enforce this on real accounts. */
+    const actionRestrictedModal = document.getElementById("actionRestrictedModal");
+    document.getElementById("actionRestrictedDismiss").addEventListener("click", () => actionRestrictedModal.close());
+    function showOwnPostRestriction() {
+      document.getElementById("actionRestrictedMessage").textContent =
+        "You cannot like your own post. Likes are for fellow corps members to acknowledge your contribution.";
+      actionRestrictedModal.showModal();
+    }
+
+    postList.addEventListener("click", (e) => {
+      const optionsButton = e.target.closest("[data-post-options]");
+      if (optionsButton) { openPostOptions(optionsButton); return; }
+      const button = e.target.closest("[data-action]");
+      if (!button) return;
+      const post = button.closest(".post");
+      const id = post.dataset.id;
+      const action = button.dataset.action;
+      const state = readPostState();
+      const s = state[id] || { vote: 0, saved: false };
+      if (action === "like") {
+        if (myPosts().some(ownPost => ownPost.id === id)) {
+          showOwnPostRestriction();
+          return;
+        }
+        s.vote = s.vote === 1 ? 0 : 1;
+      }
+      else if (action === "save") { s.saved = !s.saved; toast(s.saved ? "Post saved" : "Post removed from saved posts"); }
+      else if (action === "comment") { window.location.href = `post-details.html?c=${encodeURIComponent(current.id)}&post=${encodeURIComponent(id)}`; return; }
+      else if (action === "poll-change") {
+        const votes = readPollVotes();
+        delete votes[id];
+        // Temporarily display the unvoted choices so another option can be selected.
+        votes[id] = null;
+        writePollVotes(votes);
+        renderPosts();
+        return;
+      }
+      else if (action === "poll") {
+        const votes = readPollVotes();
+        votes[id] = Number(button.dataset.option);
+        writePollVotes(votes);
+        renderPosts();
+        return;
+      }
+      else if (action === "share") {
+        const link = `${window.location.href.split('#')[0]}#${encodeURIComponent(id)}`;
+        copyText(link).then(()=>toast("Link copied to clipboard")).catch(()=>toast("Copy this page URL to share the post"));
+        return;
+      }
+      state[id] = s;
+      writePostState(state);
+      renderPosts();
+    });
+    postList.addEventListener("submit", e => {
+      if (!e.target.matches(".comment-form")) return;
+      e.preventDefault();
+      const input = e.target.querySelector("input");
+      const value = input.value.trim();
+      if (!value) return;
+      const id = e.target.closest(".post").dataset.id;
+      const comments = readComments();
+      (comments[id] ||= []).push(value);
+      try { localStorage.setItem("nyscPreviewComments", JSON.stringify(comments)); } catch(e) {}
+      renderPosts();
+      const refreshed = [...postList.querySelectorAll(".post")].find(el=>el.dataset.id===id);
+      if (refreshed) refreshed.querySelector(".comment-panel").hidden = false;
+    });
+    document.querySelectorAll(".feed-tab").forEach(tab => tab.addEventListener("click", () => {
+      if (loadMoreTimer !== null) window.clearTimeout(loadMoreTimer);
+      loadMoreTimer = null;
+      isLoadingMore = false;
+      loadMore.removeAttribute("aria-busy");
+      activeTab = tab.dataset.tab;
+      visiblePosts = POST_PAGE;
+      renderPosts();
+    }));
+    // Saved posts now has its own page. The existing ?tab=saved view remains available for old links.
+    document.getElementById("viewAllMembers").addEventListener("click", () => {
+      window.location.href = `community-members.html?c=${encodeURIComponent(current.id)}`;
+    });
+    document.getElementById("guidelinesLink").addEventListener("click", () => document.getElementById("guidelinesModal").showModal());
+    const guidelinesDialog = document.getElementById("guidelinesModal");
+    guidelinesDialog.querySelector("[data-guidelines-later]").addEventListener("click", () => guidelinesDialog.close());
+    guidelinesDialog.querySelector("[data-guidelines-agree]").addEventListener("click", () => {
+      try { localStorage.setItem("nyscCommunityGuidelinesAgreement", "true"); } catch (_) {}
+      guidelinesDialog.close();
+      toast("Community guidelines acknowledged");
+    });
+    guidelinesDialog.addEventListener("click", event => { if (event.target === guidelinesDialog) guidelinesDialog.close(); });
+    document.querySelectorAll("[data-close-modal]").forEach(button => button.addEventListener("click", () => document.getElementById(button.dataset.closeModal).close()));
+    document.querySelectorAll(".feed-modal").forEach(dialog => dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); }));
+
+    /* ===== Community Menu drawer ===== */
+    const communityMenuLayer = document.getElementById("communityMenuLayer");
+    const communityMenuOpen = document.getElementById("communityMenuOpen");
+    const communityMenuClose = document.getElementById("communityMenuClose");
+    const communityFeedGrid = document.querySelector(".feed-grid");
+    let menuReturnFocus = null;
+    let menuPreviousOverflow = "";
+
+    function positionCommunityMenu() {
+      if (communityMenuLayer.hidden) return;
+      const main = document.querySelector(".feed-main").getBoundingClientRect();
+      const header = document.querySelector(".header").getBoundingClientRect();
+      const top = Math.max(header.bottom, main.top);
+      const bottom = Math.min(window.innerHeight, main.bottom);
+      communityMenuLayer.style.left = `${Math.max(0, main.left)}px`;
+      communityMenuLayer.style.top = `${Math.round(top)}px`;
+      communityMenuLayer.style.width = `${Math.min(main.width, window.innerWidth - Math.max(0, main.left))}px`;
+      communityMenuLayer.style.height = `${Math.max(240, bottom - top)}px`;
+    }
+
+    function openCommunityMenu() {
+      menuReturnFocus = document.activeElement;
+      document.getElementById("communityMenuName").textContent = current.name;
+      document.getElementById("communityMenuCrest").innerHTML = crestHtml(current);
+      communityMenuLayer.hidden = false;
+      communityMenuOpen.setAttribute("aria-expanded", "true");
+      communityFeedGrid.inert = true;
+      menuPreviousOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      positionCommunityMenu();
+      communityMenuClose.focus();
+    }
+
+    function closeCommunityMenu() {
+      if (communityMenuLayer.hidden) return;
+      communityMenuLayer.hidden = true;
+      communityMenuOpen.setAttribute("aria-expanded", "false");
+      communityFeedGrid.inert = false;
+      document.body.style.overflow = menuPreviousOverflow;
+      if (menuReturnFocus && document.contains(menuReturnFocus)) menuReturnFocus.focus();
+    }
+
+    communityMenuOpen.addEventListener("click", openCommunityMenu);
+    communityMenuClose.addEventListener("click", closeCommunityMenu);
+    document.getElementById("communityMenuShade").addEventListener("click", closeCommunityMenu);
+    document.getElementById("communityMenuCurrent").addEventListener("click", closeCommunityMenu);
+    document.getElementById("communityMenuMembers").addEventListener("click", () => {
+      closeCommunityMenu();
+      document.getElementById("viewAllMembers").click();
+    });
+    document.getElementById("communityMenuGuidelines").addEventListener("click", () => {
+      closeCommunityMenu();
+      document.getElementById("guidelinesLink").click();
+    });
+    const exitCommunityDialog = document.getElementById("exitCommunityDialog");
+    const exitCommunityError = document.getElementById("exitCommunityError");
+    const exitSuccessDialog = document.getElementById("exitSuccessDialog");
+    const exitSuccessHome = document.getElementById("exitSuccessHome");
+    const exitSuccessClose = document.getElementById("exitSuccessClose");
+
+    // Dismissing the success dialog stays on the feed while preserving the confirmed exit.
+    function dismissExitSuccess() {
+      exitSuccessDialog.close();
+      communityMenuOpen.focus();
+    }
+    exitSuccessClose.addEventListener("click", dismissExitSuccess);
+    exitSuccessHome.addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+    exitSuccessDialog.addEventListener("cancel", event => {
+      event.preventDefault();
+      dismissExitSuccess();
+    });
+
+    document.getElementById("communityMenuExit").addEventListener("click", () => {
+      const isMember = joinedCommunityIds().includes(current.id);
+      closeCommunityMenu();
+      if (!isMember) {
+        toast("You have not joined this community yet");
+        return;
+      }
+      exitCommunityError.hidden = true;
+      exitCommunityError.textContent = "";
+      document.getElementById("exitCommunityDescription").textContent =
+        `You are about to leave ${current.name}, You will no longer receive messages from this community`;
+      exitCommunityDialog.showModal();
+      document.getElementById("exitCommunityStay").focus();
+    });
+
+    document.getElementById("exitCommunityStay").addEventListener("click", () => exitCommunityDialog.close());
+    exitCommunityDialog.addEventListener("click", event => {
+      if (event.target === exitCommunityDialog) exitCommunityDialog.close();
+    });
+    document.getElementById("exitCommunityConfirm").addEventListener("click", () => {
+      const joined = readJoined();
+      try {
+        // The original four default memberships must also be removable in this prototype.
+        // The shared community-data.js reads this key on each new page load.
+        const exited = readExited();
+        if (!exited.includes(current.id)) exited.push(current.id);
+        localStorage.setItem(EXITED_KEY, JSON.stringify(exited));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(joined.filter(id => id !== current.id)));
+        renderMine();
+        exitCommunityDialog.close();
+        exitSuccessDialog.showModal();
+        exitSuccessClose.focus();
+      } catch (err) {
+        exitCommunityError.textContent = "Unable to leave this community. Please try again.";
+        exitCommunityError.hidden = false;
+      }
+    });
+    document.addEventListener("keydown", event => {
+      if (communityMenuLayer.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeCommunityMenu();
+      } else if (event.key === "Tab") {
+        const focusables = [...communityMenuLayer.querySelectorAll(".community-menu-drawer button:not([disabled])")];
+        if (event.shiftKey && document.activeElement === focusables[0]) {
+          event.preventDefault();
+          focusables[focusables.length - 1].focus();
+        } else if (!event.shiftKey && document.activeElement === focusables[focusables.length - 1]) {
+          event.preventDefault();
+          focusables[0].focus();
+        }
+      }
+    });
+    window.addEventListener("resize", positionCommunityMenu);
+
+    /* ===== Writing a post =====
+       Click anywhere in the box to type. Enter, or the pencil, adds the post at the top. */
+    const composer = document.getElementById("composer");
+    const composerInput = document.getElementById("composerInput");
+
+    composer.addEventListener("click", (e) => {
+      if (!e.target.closest("button")) composerInput.focus();
+    });
+
+    composer.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = composerInput.value.trim();
+
+      if (!text) {
+        composerInput.focus();
+        return;
+      }
+
+      /* Placeholder: a real backend must save the post here */
+      const newPost = {
+        id: `${current.id}-mine-${Date.now()}`,
+        author: userName,
+        time: "Just now",
+        tag: "",
+        text,
+        votes: 0,
+        comments: 0,
+        avatar: MY_AVATAR
+      };
+
+      const list = [newPost, ...myPosts()];
+      unsavedPosts = list;
+      writeMyPosts(list);
+
+      composerInput.value = "";
+      renderPosts();
+      composerInput.focus();
+    });
+
+    /* ===== Automatically load the next batch when the indicator approaches the viewport ===== */
+    let isLoadingMore = false;
+    let loadMoreTimer = null;
+
+    function loadNextBatch() {
+      if (isLoadingMore || loadMore.hidden || visiblePosts >= filteredPosts().length) return;
+      isLoadingMore = true;
+      loadMore.setAttribute("aria-busy", "true");
+      // Keep the spinner visible briefly so the loading state is clear in this local prototype.
+      loadMoreTimer = window.setTimeout(() => {
+        loadMoreTimer = null;
+        visiblePosts = Math.min(visiblePosts + POST_PAGE, filteredPosts().length);
+        isLoadingMore = false;
+        loadMore.removeAttribute("aria-busy");
+        renderPosts();
+      }, 300);
+    }
+
+    function checkLoadMorePosition() {
+      if (loadMore.hidden || isLoadingMore) return;
+      const rect = loadMore.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 160 && rect.bottom >= -160) loadNextBatch();
+    }
+
+    if ("IntersectionObserver" in window) {
+      const loadMoreObserver = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) loadNextBatch();
+      }, { rootMargin: "0px 0px 160px 0px" });
+      loadMoreObserver.observe(loadMore);
+    } else {
+      // Older browsers still load posts automatically when scrolling.
+      window.addEventListener("scroll", checkLoadMorePosition, { passive: true });
+      window.addEventListener("resize", checkLoadMorePosition);
+    }
+
+
+    renderMine();
+    renderHead();
+    renderOnline();
+    renderPosts();
+    // Deep links to posts should work even when "Load more" normally hides them.
+    const linkedId = decodeURIComponent(location.hash.slice(1));
+    if (linkedId && [...myPosts(), ...POSTS].some(p => p.id === linkedId)) {
+      activeTab = "all";
+      visiblePosts = [...myPosts(), ...POSTS].length;
+      renderPosts();
+      const linked = document.getElementById(linkedId);
+      if (linked) linked.scrollIntoView({ block: "center" });
+    }
+  </script>
+</body>
+</html>

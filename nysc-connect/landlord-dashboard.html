@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NYSC Connect landlord dashboard">
+  <title>Landlord Dashboard | NYSC Connect</title>
+  <link rel="stylesheet" href="landlord-dashboard.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+<!-- Shared icon outlines; all dashboard graphics are local vector markup. -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="d-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+<symbol id="d-buildings" viewBox="0 0 24 24"><path d="M3 20V9l8-5 8 5v11M8 20v-6h6v6M19 9l2 1v10H3"/><path d="M9 10h.01M15 10h.01M19 14h.01"/></symbol>
+<symbol id="d-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6 8 7 8-7"/></symbol>
+<symbol id="d-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.2 8.5-8 11-4.8-2.5-8-11V5z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="d-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-4.2 3.3-7 8-7s8 2.8 8 7v2"/></symbol>
+<symbol id="d-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2.6-2.5 4.4M12 18h.01"/></symbol>
+<symbol id="d-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M10 2h4l.5 2.3 2 .9 2-.9 2 3.6-1.7 1.5v3.1l1.7 1.5-2 3.6-2-.9-2 .9L14 21h-4l-.5-2.4-2-.9-2 .9-2-3.6 1.7-1.5v-3.1L3.5 8.9l2-3.6 2 .9 2-.9z"/></symbol>
+<symbol id="d-logout" viewBox="0 0 24 24"><path d="M12 3H4v18h8M16 7l5 5-5 5M21 12H9"/></symbol>
+<symbol id="d-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-2.5 8.5-2.5 8.5h17S18 14 18 8ZM10 21h4"/></symbol>
+<symbol id="d-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="d-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></symbol>
+<symbol id="d-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="8" y="11" width="3" height="6"/><rect x="13" y="8" width="3" height="9"/><rect x="18" y="5" width="2" height="12"/></symbol>
+<symbol id="d-plus-box" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="d-edit" viewBox="0 0 24 24"><path d="M4 20h16M6 17V4h9l4 4v9M14 4v5h5M9 15l7-7 2 2-7 7-3 .6z"/></symbol>
+<symbol id="d-chat" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4zM8 9h8M8 12h6"/></symbol>
+<symbol id="d-analytics" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 17v-4M12 17V7M16 17v-7"/></symbol>
+<symbol id="d-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="d-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+<symbol id="d-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="d-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></symbol>
+</defs></svg>
+<div class="ld-app">
+  <aside class="ld-sidebar" aria-label="Landlord navigation">
+    <a href="landlord.html" class="ld-brand nysc-brand-inline" aria-label="NYSC Connect home"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC<br> Connect</span></a>
+    <nav class="ld-side-nav" aria-label="Portal sections">
+      <a href="landlord-dashboard.html" class="ld-nav-link is-active" aria-current="page"><svg><use href="#d-grid"/></svg>Dashboard</a>
+      <a href="landlord-analytics.html" class="ld-nav-link"><svg><use href="#d-analytics"/></svg>Analytics</a>
+      <button type="button" class="ld-nav-link" data-action="listings"><svg><use href="#d-buildings"/></svg>My Listings</button>
+      <a href="landlord-messages.html" class="ld-nav-link"><svg><use href="#d-mail"/></svg>Messages</a>
+      <a href="landlord-verification-dashboard.html" class="ld-nav-link"><svg><use href="#d-shield"/></svg>Verification</a>
+      <a href="landlord-profile-overview.html" class="ld-nav-link"><svg><use href="#d-user"/></svg>Profile</a>
+      <a class="ld-nav-link" href="landlord-support.html"><svg><use href="#d-help"/></svg>Support</a>
+      <button type="button" class="ld-nav-link" data-action="settings"><svg><use href="#d-settings"/></svg>Settings</button>
+    </nav>
+    <a class="ld-nav-link ld-logout" href="landlord-login.html"><svg><use href="#d-logout"/></svg>Logout</a>
+  </aside>
+  <div class="ld-main">
+    <header class="ld-topbar">
+      <div class="ld-welcome"><h1>Welcome Back, <span id="ldFirstName">David</span> <span class="ld-wave" aria-hidden="true">👋</span></h1><p>Dashboard Overview</p></div>
+      <div class="ld-top-actions"><button id="ldBell" type="button" aria-label="Notifications" class="ld-bell"><svg><use href="#d-bell"/></svg><i aria-hidden="true"></i></button><a href="landlord-profile-overview.html" class="ld-avatar" aria-label="Your profile"><svg><use href="#d-user"/></svg></a><span class="ld-top-name" id="ldTopName">David</span></div>
+    </header>
+    <main class="ld-content">
+      <div class="ld-columns">
+        <div class="ld-primary">
+          <section class="ld-stat-grid" aria-label="Property and account statistics">
+            <article class="ld-stat-card"><div class="ld-stat-head"><svg class="ld-green"><use href="#d-home"/></svg><span class="ld-pill ld-mint" id="ldListingsDelta" hidden>+2</span></div><strong id="ldActiveListings">0</strong><p>Active<br>Listings</p></article>
+            <article class="ld-stat-card"><div class="ld-stat-head"><svg class="ld-amber"><use href="#d-eye"/></svg><span class="ld-pill ld-gold" id="ldViewsDelta" hidden>14%</span></div><strong id="ldPropertyViews">0</strong><p>Property<br>Views</p></article>
+            <article class="ld-stat-card"><div class="ld-stat-head"><svg class="ld-blue"><use href="#d-chat"/></svg><span class="ld-pill ld-purple" id="ldMessagesBadge" hidden>New</span></div><strong id="ldMessagesCount">0</strong><p>New<br>Messages</p></article>
+            <article class="ld-stat-card"><div class="ld-stat-head"><svg class="ld-green"><use href="#d-analytics"/></svg></div><strong id="ldOccupancy">—</strong><p>Occupancy<br>Rate</p></article>
+          </section>
+          <section class="ld-block ld-quick" aria-labelledby="ldQuickTitle">
+            <h2 id="ldQuickTitle">Quick Actions</h2>
+            <div class="ld-action-grid">
+              <button class="ld-action" type="button" data-action="add"><svg><use href="#d-plus-box"/></svg><span>Add New<br>Property</span></button>
+              <button class="ld-action" type="button" data-action="listings"><svg><use href="#d-edit"/></svg><span>Manage<br>Listings</span></button>
+              <button class="ld-action" type="button" data-action="messages"><svg><use href="#d-chat"/></svg><span>Respond to<br>Messages</span></button>
+              <button class="ld-action" type="button" data-action="analytics"><svg><use href="#d-analytics"/></svg><span>View<br>Analytics</span></button>
+            </div>
+          </section>
+          <section class="ld-empty" id="ldPropertySection" aria-live="polite">
+            <div class="ld-empty-icon"><svg><use href="#d-buildings"/></svg></div>
+            <h2>No Properties Yet</h2>
+            <p>Start by adding your first property to connect with thousands of NYSC corps members looking for accommodation.</p>
+            <button class="ld-button ld-primary-button" type="button" data-action="add"><svg><use href="#d-plus"/></svg>Add Property</button>
+          </section>
+          <section class="ld-block ld-drafts" id="ldDrafts" hidden aria-label="Your property drafts"><div class="ld-drafts-heading"><h2>Your Property Drafts</h2><button class="ld-button ld-primary-button" type="button" data-action="add"><svg><use href="#d-plus"/></svg>Add Property</button></div><div id="ldDraftList" class="ld-draft-list"></div></section>
+        </div>
+        <aside class="ld-secondary">
+          <section class="ld-block ld-performance" id="ldPerformance" aria-labelledby="ldPerformanceTitle">
+            <h2 id="ldPerformanceTitle">Performance</h2>
+            <div class="ld-occupancy-row"><span>Occupancy Rate</span><strong id="ldOccupancyLabel">—</strong></div>
+            <div class="ld-progress" role="progressbar" aria-label="Occupancy rate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ldOccupancyMeter"><span id="ldOccupancyBar"></span></div>
+            <hr>
+            <h3>Property Views Trend</h3>
+            <div class="ld-chart" id="ldChart" aria-label="Property views by day"></div>
+            <div class="ld-chart-labels"><span>MON</span><span>SUN</span></div>
+          </section>
+          <section class="ld-block ld-activity" aria-labelledby="ldActivityTitle">
+            <div class="ld-activity-head"><h2 id="ldActivityTitle">Recent Activity</h2><button type="button" id="ldActivityMore" aria-label="Recent activity options"><svg><use href="#d-more"/></svg></button></div>
+            <div id="ldActivityItems" class="ld-activity-items" aria-live="polite"><p class="ld-activity-empty">No recent activity yet.</p></div>
+            <button id="ldAllActivity" type="button" class="ld-secondary-button">View all activity</button>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+<dialog id="ldDialog" class="ld-dialog" aria-labelledby="ldDialogTitle">
+  <div class="ld-dialog-head"><h2 id="ldDialogTitle">Add Property</h2><button type="button" id="ldDialogX" class="ld-close" aria-label="Close dialog">×</button></div>
+  <div id="ldDialogBody"></div>
+  <div class="ld-dialog-foot"><button id="ldDialogClose" class="ld-secondary-button" type="button">Close</button></div>
+</dialog>
+<script src="landlord-verification-ui.js"></script>
+<script src="landlord-dashboard.js"></script>
+</body>
+</html>
