@@ -1,0 +1,86 @@
+/* Landlord sign in. All styles are scoped to this page. The shared site footer uses landlord.css. */
+.landlord-login-page { background: #f7f9fb; color: #151d2d; }
+.ll-header { height: 68px; width: 100%; display: flex; align-items: center; gap: 32px; padding: 0 clamp(18px, 2.4vw, 40px); border-bottom: 1px solid #e0e4e5; background: #fafafd; }
+.ll-brand { display: flex; align-items: center; flex-shrink: 0; }
+.ll-brand img { width: 39px; height: 43px; object-fit: contain; }
+.ll-header-nav { display: flex; align-items: center; gap: 26px; }
+.ll-header-nav a { display: inline-block; padding: 7px 0; text-decoration: none; color: #25332c; font-size: 12px; }
+.ll-header-nav a:hover, .ll-header-nav .is-active { color: #0c7951; }
+.ll-header-nav .is-active { border-bottom: 2px solid #0c7951; font-weight: 650; }
+.ll-header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.ll-header-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 8px 19px; border-radius: 6px; text-decoration: none; white-space: nowrap; font-size: 12px; font-weight: 700; }
+.ll-nav-login { border: 1px solid #277957; color: #136646; background: transparent; }
+.ll-nav-signup { border: 1px solid #1d7350; background: #207957; color: #fff; }
+.ll-header-actions a:hover { box-shadow: 0 3px 9px rgba(19, 75, 50, .12); }
+.ll-main { padding: 0 24px; }
+.ll-grid { display: grid; grid-template-columns: minmax(0, 45%) minmax(0, 55%); width: min(100%, 960px); min-height: 698px; margin: 0 auto; }
+.ll-photo-side { position: relative; overflow: hidden; min-height: 698px; isolation: isolate; background: #2d483f; color: #fff; }
+.ll-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 51% center; z-index: -2; }
+.ll-photo-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,24,20,.32) 0%, rgba(12,32,25,.12) 40%, rgba(3,20,14,.78) 100%); z-index: -1; }
+.ll-photo-copy { position: absolute; left: 24px; right: 24px; bottom: 82px; }
+.ll-photo-copy h1 { margin: 0 0 18px; font-size: clamp(31px, 3vw, 40px); line-height: 1.08; font-weight: 750; letter-spacing: -.04em; color: #fff; }
+.ll-photo-copy p { max-width: 350px; margin: 0 0 19px; font-size: 14px; line-height: 1.48; color: #f1f6f2; }
+.ll-photo-benefits { display: flex; flex-wrap: wrap; gap: 7px 14px; font-size: 12px; color: #f6f8f4; }
+.ll-form-side { display: flex; align-items: center; justify-content: center; min-width: 0; padding: 38px 38px; background: #f0f2fe; }
+.ll-login-card { width: min(100%, 413px); padding: 48px 46px 42px; background: #fff; border: 1px solid #cbd4cf; border-radius: 16px; box-shadow: 0 3px 12px rgba(16,45,40,.05); }
+.ll-login-card h2 { margin: 0 0 7px; text-align: center; color: #218060; font-size: clamp(25px, 2vw, 29px); font-weight: 750; line-height: 1.2; }
+.ll-intro { max-width: 300px; margin: 0 auto 31px; color: #4e5a55; text-align: center; font-size: 13px; line-height: 1.5; }
+.ll-field { margin-bottom: 16px; }
+.ll-field > label, .ll-field-heading label { display: block; margin-bottom: 8px; color: #26323b; font-size: 12px; font-weight: 550; }
+.ll-field input { width: 100%; min-height: 42px; padding: 10px 13px; color: #1c2731; background: #fff; border: 1px solid #ccd6d0; border-radius: 7px; font: inherit; font-size: 13px; outline: none; }
+.ll-field input:focus { border-color: #218060; box-shadow: 0 0 0 3px rgba(33,128,96,.1); }
+.ll-field input::placeholder { color: #818b98; }
+.ll-field input[aria-invalid="true"] { border-color: #d95454; }
+.ll-field-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ll-field-heading .ll-text-link { display: inline; padding: 0; margin: 0; border: none; background: transparent; color: #067348; font-size: 12px; white-space: nowrap; }
+.ll-field-heading .ll-text-link:hover, .ll-register a:hover { text-decoration: underline; }
+.ll-password-field { position: relative; }
+.ll-password-field input { padding-right: 46px; }
+.ll-password-toggle { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 28px; height: 30px; border: 0; border-radius: 5px; background: transparent; color: #596760; }
+.ll-password-toggle:hover { background: #edf6f0; color: #176f4d; }
+.ll-error { margin: 5px 0 0; color: #c53939; font-size: 11px; line-height: 1.35; }
+.ll-error:empty { display: none; }
+.ll-submit { display: block; width: 100%; min-height: 41px; margin-top: 6px; border: 0; border-radius: 6px; background: #218060; color: #fff; font-weight: 650; font-size: 13px; }
+.ll-submit:hover { background: #126a4b; }
+.ll-or { display: flex; align-items: center; gap: 13px; margin: 27px 0 24px; }
+.ll-or span { flex: 1; border-top: 1px solid #ced9d2; }
+.ll-or b { color: #48544f; font-size: 12px; font-weight: 450; }
+.ll-google { display: flex; align-items: center; justify-content: center; gap: 11px; width: 100%; min-height: 43px; border: 1px solid #cbd6cf; border-radius: 6px; background: #fff; color: #223041; font-size: 12px; font-weight: 500; }
+.ll-google:hover { background: #f5f9f7; border-color: #b3c7bc; }
+.ll-register { margin: 26px 0 0; color: #48554e; text-align: center; font-size: 12px; line-height: 1.45; }
+.ll-register a { color: #006e4b; text-decoration: none; }
+.landlord-login-page .landlord-site-footer { margin-top: 114px; }
+.ll-dialog { width: min(90vw, 420px); padding: 30px; border: 0; border-radius: 14px; box-shadow: 0 20px 75px rgba(21,38,34,.22); }
+.ll-dialog::backdrop { background: rgba(26,40,45,.36); backdrop-filter: blur(3px); }
+.ll-dialog h2 { margin: 0 0 12px; font-size: 22px; }
+.ll-dialog p { margin: 0 0 25px; color: #56635d; line-height: 1.55; font-size: 14px; }
+.ll-dialog button { width: 100%; min-height: 42px; border: 0; border-radius: 7px; background: #218060; color: white; font-size: 14px; }
+@media (max-width: 960px) {
+  .ll-grid { width: min(100%, 850px); grid-template-columns: 43% 57%; }
+  .ll-form-side { padding: 35px 20px; }
+  .ll-login-card { padding: 40px 29px; }
+}
+@media (max-width: 670px) {
+  .ll-header { height: auto; min-height: 62px; flex-wrap: wrap; gap: 12px; padding: 10px 16px; }
+  .ll-header-nav { gap: 18px; order: 3; width: 100%; justify-content: center; }
+  .ll-header-actions { gap: 8px; }
+  .ll-header-actions a { padding: 8px 11px; font-size: 11px; }
+  .ll-main { padding: 0; }
+  .ll-grid { grid-template-columns: 1fr; }
+  .ll-photo-side { min-height: 355px; }
+  .ll-photo-copy { left: 25px; right: 25px; bottom: 30px; }
+  .ll-photo-copy h1 { font-size: 32px; margin-bottom: 10px; }
+  .ll-photo-copy p { margin-bottom: 12px; }
+  .ll-form-side { padding: 36px 18px 45px; }
+  .ll-login-card { max-width: 460px; padding: 36px 28px; }
+  .landlord-login-page .landlord-site-footer { margin-top: 38px; }
+}
+@media (max-width: 390px) {
+  .ll-header-actions a { padding: 7px 9px; font-size: 10px; }
+  .ll-header-nav { gap: 15px; }
+  .ll-login-card { padding: 32px 22px; }
+  .ll-photo-benefits { gap: 5px 9px; font-size: 10px; }
+}
+
+/* Keep Forgot Password link identical to the original text button. */
+.ll-field-heading a.ll-text-link {text-decoration:none;cursor:pointer;}

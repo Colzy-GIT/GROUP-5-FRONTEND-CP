@@ -1,0 +1,99 @@
+/* Add New Property screen. Isolated classes preserve other landlord pages. */
+:root{--ap-green:#197956;--ap-deep:#036146;--ap-pale:#eaf9f1;--ap-line:#e4e9e7;--ap-text:#18212a;--ap-muted:#788279}
+.ap-symbols{position:absolute;width:0;height:0;overflow:hidden}
+.ap-app{grid-template-columns:184px minmax(0,1fr);background:#f6f8f5}
+.ap-sidebar{padding:18px 12px}.ap-sidebar .ld-brand{font-size:25px;margin:0 0 30px;padding:0 9px}.ap-sidebar .ld-nav-link{font-size:12px;min-height:40px;gap:10px;padding:7px 11px}.ap-sidebar .ld-nav-link svg{width:17px;height:17px;flex-basis:17px}
+.ap-main{min-width:0}.ap-topbar{min-height:50px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 26px;border-bottom:1px solid #e1e7e3;font-size:12px;gap:12px}.ap-breadcrumb{color:#63756d}.ap-breadcrumb:hover{color:var(--ap-green)}.ap-breadcrumb-sep{font-size:20px;padding:0 7px;color:#95a49d;vertical-align:middle}.ap-account{display:flex;align-items:center;gap:11px}.ap-account-name{display:flex;flex-direction:column;text-align:right}.ap-account-name small{font-size:10px;color:#0b7250}.ap-avatar{display:grid;place-items:center;border-radius:50%;border:1px solid #c3d2db;width:31px;height:31px;background:#e8ecf5;color:#526174}.ap-avatar svg{width:17px;height:17px}.ap-icon-btn{display:grid;place-items:center;width:32px;height:32px;border:0;background:transparent;color:#54645f}.ap-icon-btn svg{width:18px;height:18px}
+.ap-content{max-width:1330px;margin:0 auto;padding:20px 26px 75px}.ap-page-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 23px}.ap-page-head h1{font-size:25px;letter-spacing:-.7px;margin:0;color:var(--ap-text)}.ap-page-head p{margin:4px 0 0;color:#5c6864;font-size:12px}.ap-head-actions{display:flex;align-items:center;gap:9px}.ap-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;padding:11px 15px;min-height:39px;border:1px solid transparent;font-size:12px;font-weight:700;line-height:1.15;text-align:center}.ap-btn svg{width:15px;height:15px}.ap-btn-light{background:#edf2ef;color:#2a483e;border-color:#e3eae5}.ap-btn-light:hover{background:#e4efe8}.ap-btn-primary{background:var(--ap-deep);color:#fff;box-shadow:0 2px 5px #0c5f4526}.ap-btn-primary:hover{background:#117958}.ap-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(262px,.72fr);gap:18px;align-items:start}.ap-form-column{display:flex;flex-direction:column;gap:17px;min-width:0}.ap-section{background:#fff;border:1px solid #edf0eb;border-radius:12px;box-shadow:0 2px 7px #253b3107;padding:20px 20px 21px;min-width:0}.ap-section-title{display:flex;gap:10px;align-items:center;margin-bottom:20px}.ap-section-title h2{font-size:17px;margin:0;font-weight:750;line-height:1.1}.ap-section-title p{font-size:11px;color:#626f67;margin:5px 0 0;line-height:1.35}.ap-section-title em{font-style:normal;color:#bd3434}.ap-section-icon{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#007d57}.ap-section-icon svg{width:17px;height:17px}.ap-section-icon.mint{background:#aaf5d8}.ap-section-icon.purple{background:#e8eaff;color:#5769a3}.ap-section-icon.orange{background:#ffe7c6;color:#b67924}.ap-fields{display:grid;gap:14px}.ap-field{display:flex;flex-direction:column;gap:6px;min-width:0}.ap-field>span,.ap-suitable legend{font-size:12px;font-weight:700;color:#24302c}.ap-field em{color:#d1353c;font-style:normal}.ap-field>small{font-size:10px;color:#7d8883}.ap-field input,.ap-field select,.ap-field textarea{width:100%;min-width:0;border:1px solid #dce6df;border-radius:8px;background:#fff;min-height:40px;padding:10px 11px;font-size:12px;color:#26352c}.ap-field input::placeholder,.ap-field textarea::placeholder{color:#a0aaa4}.ap-field textarea{min-height:120px;resize:vertical;line-height:1.5}.ap-field select{appearance:auto;cursor:pointer}.ap-field select:disabled{opacity:.65;cursor:not-allowed}.ap-field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}.ap-suitable{margin:0;padding:0;border:0;min-width:0}.ap-suitable legend{padding:0 0 7px}.ap-choice{display:flex;align-items:stretch;min-height:40px;background:#f0f5f0;border-radius:8px;gap:2px;padding:3px}.ap-choice label{flex:1;min-width:0;cursor:pointer}.ap-choice input{position:absolute;opacity:0;width:1px;height:1px}.ap-choice span{display:grid;place-items:center;font-size:10px;text-align:center;padding:9px 3px;height:100%;border-radius:6px;color:#5c6f67}.ap-choice input:checked+span{background:#fff;box-shadow:0 1px 4px #31443b1f;font-weight:700;color:#0b714d}.ap-choice input:focus-visible+span{outline:2px solid #24855c;outline-offset:1px}.ap-rent-line{display:flex;gap:5px}.ap-photo-count{margin-left:auto;color:#156b4f;background:#eaf7ef;border-radius:20px;padding:6px 9px;white-space:nowrap;font-size:10px;font-weight:700}.ap-drop{min-height:170px;border:2px dashed #b9cdc2;border-radius:11px;background:#f5faf5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;position:relative;padding:18px 10px;color:#273c30}.ap-drop.is-over{border-color:#168761;background:#e9fbf1}.ap-drop>svg{width:42px;height:42px;color:#168663;stroke-width:2}.ap-drop strong{font-size:14px}.ap-drop span{font-size:11px;color:#64736a}.ap-drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.ap-btn-browse{background:#fff;color:#167152;border-color:#dbe9de;padding:8px 18px;min-height:29px}.ap-url{margin-top:0}.ap-thumb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ap-thumb{position:relative;aspect-ratio:1.15;border:1px solid #e4e9eb;border-radius:10px;overflow:hidden;background:#f1f3f4}.ap-thumb img,.ap-thumb video{width:100%;height:100%;object-fit:cover}.ap-thumb .ap-remove{position:absolute;right:4px;top:4px;border:0;color:#fff;background:#152329b8;border-radius:50%;height:23px;width:23px;display:grid;place-items:center;font-size:17px}.ap-cover-tag{position:absolute;bottom:5px;left:5px;background:#046947;color:#fff;border-radius:5px;font-size:10px;padding:3px 5px}.ap-inline-error,.ap-form-error{color:#ae2738;font-size:12px;line-height:1.5;margin:0}.ap-form-error{padding:0 5px}.ap-proof{border-radius:10px;background:#f3f8f4;padding:18px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px}.ap-proof-icon{width:40px;height:40px;border-radius:10px;background:#a3f4d5;color:#087152;display:grid;place-items:center}.ap-proof-icon svg{width:21px;height:21px}.ap-proof strong{font-size:12px;display:block}.ap-proof p{margin:7px 0;font-size:11px;color:#6b786d;line-height:1.45}.ap-proof small{color:#63756b;font-size:10px}.ap-proof-name{display:block;font-size:11px;color:#087c53;margin-top:6px;overflow-wrap:anywhere}.ap-proof-btn{white-space:nowrap}.ap-hidden-file{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.ap-desc-count{margin-left:auto;color:#63786a;font-size:11px}.ap-visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ap-right{display:flex;flex-direction:column;gap:15px;min-width:0}.ap-preview-card,.ap-progress-card,.ap-tips{border-radius:13px;border:1px solid #e5ebe5;overflow:hidden;background:#fff;box-shadow:0 2px 6px #0a3f260c}.ap-side-title{padding:12px 14px;background:#eef4f0;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#52695c;letter-spacing:.55px}.ap-side-title strong{font-size:11px}.ap-dot{width:7px;height:7px;display:inline-block;background:#168c61;border-radius:50%;margin-right:4px}.ap-signal{color:#c5cdc8}.ap-preview-body{padding:12px}.ap-cover{border-radius:9px;overflow:hidden;height:192px;position:relative;background:#e5eee9}.ap-cover img{width:100%;height:100%;object-fit:cover}.ap-cover::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#0b261d9d);pointer-events:none}.ap-cover-label{position:absolute;top:8px;left:9px;z-index:1;background:#eef9f1e8;color:#095d44;font-size:10px;font-weight:700;padding:4px 7px;border-radius:20px}.ap-cover-rent{position:absolute;bottom:13px;left:12px;color:#fff;z-index:1;font-size:9px;letter-spacing:.2px}.ap-cover-rent strong{display:block;font-size:22px;letter-spacing:-.4px}.ap-cover-rent small{font-size:11px;font-weight:400}.ap-preview-body h3{font-size:16px;line-height:1.25;margin:13px 0 8px;overflow-wrap:anywhere}.ap-preview-location{font-size:11px;color:#647667;margin:0 0 15px;display:flex;align-items:flex-start;gap:4px;overflow-wrap:anywhere}.ap-preview-location svg{width:13px;height:13px;flex:none}.ap-preview-details{display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid #e7eeea;padding:13px 0;color:#1b6250;font-size:10px}.ap-preview-details span{background:#eaf6ef;padding:6px 7px;border-radius:6px}.ap-preview-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e8ece7;padding:13px 0 4px;font-size:10px;color:#66756a}.ap-preview-foot span:last-child{color:#167854;font-weight:700}
+.ap-progress-card{padding:18px}.ap-progress-title{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.5px}.ap-progress-title b{font-size:20px;color:var(--ap-green)}.ap-progress-track{height:8px;border-radius:20px;background:#e1e9e2;overflow:hidden;margin:12px 0 18px}.ap-progress-track span{display:block;height:100%;width:0;background:#05694d;transition:width .25s}.ap-progress-card ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}.ap-progress-card li{display:flex;align-items:center;gap:7px;font-size:11px}.ap-checkmark{color:#b3bfb6;font-size:15px;font-weight:700}.ap-progress-card li.is-done .ap-checkmark{color:#08744f}.ap-progress-card li small{margin-left:auto;color:#bb8329;font-size:10px}.ap-progress-card li.is-done small{color:#0b7952}.ap-tips{padding:22px 18px 18px;background:linear-gradient(140deg,#278564,#1a7755);border:0;color:#fff}
+.ap-tips h2{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700;line-height:1.3;margin:0 0 16px}
+.ap-tips h2 svg{width:20px;height:20px;flex:none}
+.ap-tips-list{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-direction:column;gap:13px}
+.ap-tips-list li{display:flex;align-items:flex-start;gap:8px;color:#e9fff3;font-size:12px;line-height:1.58}
+.ap-tips-list li svg{width:17px;height:17px;flex:none;margin-top:1px;color:#b9ebd1}
+.ap-tips-time{display:flex;align-items:center;gap:11px;border-radius:8px;background:#ffffff16;padding:14px 12px;color:#eafff0}
+.ap-tips-time>svg{width:24px;height:24px;flex:none}
+.ap-tips-time div{display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.35}
+.ap-tips-time strong{font-size:12px;font-weight:600}
+.ap-tips-time span{font-size:12px}
+.ap-modal{border:0;box-shadow:0 30px 85px #0b231a45;border-radius:18px;padding:25px;width:min(92vw,455px);color:var(--ap-text)}.ap-modal::backdrop{background:#18241d83;backdrop-filter:blur(4px)}.ap-modal h2{margin:0 0 14px;font-size:22px}.ap-modal p{line-height:1.55;color:#586c60}.ap-notice-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:25px}.ap-modal .ap-btn{flex:1}
+@media(max-width:1100px){.ap-layout{grid-template-columns:minmax(0,1fr) 270px}.ap-content{padding:18px}.ap-proof{grid-template-columns:40px minmax(0,1fr)}.ap-proof-btn{grid-column:2;justify-self:start}}
+@media(max-width:850px){.ap-layout{grid-template-columns:1fr}.ap-right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ap-tips{grid-column:1/-1}.ap-page-head{flex-wrap:wrap}}
+@media(max-width:760px){.ap-app{grid-template-columns:1fr}.ap-sidebar{position:relative;height:auto;min-height:0;border-right:0;border-bottom:1px solid #e2e9e5;padding:10px 12px}.ap-sidebar .ld-brand{font-size:20px;margin:0 0 10px}.ap-sidebar .ld-brand br{display:block}.ap-sidebar .ld-side-nav{display:flex;overflow-x:auto;gap:3px}.ap-sidebar .ld-nav-link{width:auto;min-height:38px;flex:none;white-space:nowrap}.ap-sidebar .ld-logout{display:none}.ap-topbar{padding:10px 14px}.ap-content{padding:20px 14px 50px}.ap-page-head h1{font-size:23px}.ap-section{padding:18px 14px}.ap-right{grid-template-columns:1fr}.ap-tips{grid-column:auto}}
+@media(max-width:500px){.ap-page-head{align-items:flex-start}.ap-head-actions{width:100%}.ap-head-actions .ap-btn{flex:1;padding:10px 8px}.ap-field-grid{grid-template-columns:1fr}.ap-thumb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ap-proof{grid-template-columns:1fr}.ap-proof-btn{grid-column:1}.ap-proof-icon{margin-bottom:0}.ap-account-name{display:none}.ap-notice-actions{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.ap-progress-track span{transition:none}}
+
+
+/* Original Add New Property UI/UX details restored without changing other pages */
+.ap-field-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ap-field-heading small{font-size:10px;color:#6c756e;font-weight:400}
+.ap-rent-line{justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.ap-rent-guidance{font-size:10px;color:#08744f;font-weight:650;letter-spacing:0}
+.ap-rent-input{position:relative;display:flex;align-items:center}
+.ap-rent-input input{font-size:17px;font-weight:750;padding-right:93px;letter-spacing:.1px}
+.ap-rent-input>span{position:absolute;right:13px;color:#616f65;font-size:11px;pointer-events:none;font-weight:450}
+.ap-browse-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
+.ap-browse-row>span{font-size:11px;color:#5d7065}
+.ap-drop:focus-visible{outline:2px solid var(--ap-green);outline-offset:2px}
+.ap-legal-heading{align-items:flex-start}
+.ap-legal-heading>div{flex:1;min-width:0}
+.ap-landlord-badge{flex:none;max-width:165px;min-height:32px;display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 11px;border:1px solid #d0e0d6;background:#e5f3ed;border-radius:50px;color:#086348;font-size:11px;font-weight:750;line-height:1.3}
+.ap-landlord-badge svg{width:15px;height:15px;flex:none}
+.ap-legal-section .ap-section-title{margin-bottom:17px}
+.ap-legal-section .ap-proof{background:#f1f7f1;grid-template-columns:48px minmax(0,1fr) auto;gap:13px;padding:19px 17px;min-height:151px}
+.ap-legal-section .ap-proof-icon{width:46px;height:46px;border-radius:11px;background:#95efd1}
+.ap-legal-section .ap-proof-icon svg{width:25px;height:25px}
+.ap-proof-copy{min-width:0}
+.ap-proof-copy strong{font-size:12px;line-height:1.45}
+.ap-proof-copy p{margin:6px 0 8px;font-size:11px;line-height:1.5}
+.ap-proof-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#516e5d;font-size:10px;line-height:1.4}
+.ap-proof-meta span{display:inline-flex;align-items:center;gap:5px}
+.ap-proof-meta svg{height:13px;width:13px;color:#087b55}
+.ap-proof-meta .ap-proof-divider{color:#38544a}
+.ap-proof-btn svg{width:14px;height:14px;transform:rotate(-90deg)}
+.ap-description-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #eef1ee;margin-top:1px;padding-top:12px}
+.ap-description-flags{display:flex;gap:13px;flex-wrap:wrap}
+.ap-desc-flag{font-size:10px;color:#8a958e}
+.ap-desc-flag.is-done{color:#147957;font-weight:650}
+.ap-description-footer>small{font-size:10px;color:#68756d;font-style:italic}
+.ap-cover-label{display:flex;align-items:center;gap:5px;background:transparent;padding:0;border-radius:0}
+.ap-cover-label>span{display:inline-flex;align-items:center;gap:3px;background:#eef9f1eb;border-radius:20px;padding:4px 7px;color:#075b42;font-weight:750}
+.ap-cover-label .ap-cover-verified{background:#08764c;color:#fff}
+.ap-cover-label svg{width:12px;height:12px}
+.ap-preview-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#eff6f0;border-radius:8px;padding:10px 3px;border-top:0}
+.ap-preview-details span{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;background:transparent;padding:2px;font-size:10px}
+.ap-preview-details svg{width:16px;height:16px}
+.ap-preview-details b{font-size:10px;overflow-wrap:anywhere}
+.ap-preview-foot .ap-estate-manager{display:flex;align-items:center;gap:5px}
+.ap-estate-manager b{display:inline-grid;place-items:center;width:20px;height:20px;background:#087a60;color:white;border-radius:50%;font-size:9px}
+@media(max-width:1100px){.ap-legal-section .ap-proof{grid-template-columns:48px minmax(0,1fr)}.ap-legal-section .ap-proof-btn{grid-column:2}}
+@media(max-width:500px){.ap-legal-heading{flex-wrap:wrap}.ap-landlord-badge{margin-left:40px;max-width:none}.ap-legal-section .ap-proof{grid-template-columns:1fr}.ap-legal-section .ap-proof-btn{grid-column:1;justify-self:start}}
+
+/* Keep the badge from compressing the legal heading on small screens. */
+@media(max-width:580px){.ap-legal-heading{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}.ap-legal-heading .ap-landlord-badge{grid-column:1/-1;justify-self:start;margin:2px 0 0 40px}.ap-legal-heading>div{min-width:0}}
+
+/* Accommodation specs feed the live 2 Bed / 2 Bath / Gated preview. */
+.ap-spec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:0}
+.ap-spec-grid .ap-field{min-width:0}
+.ap-preview-details svg{stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ap-preview-details b{line-height:1.25}
+@media(max-width:600px){.ap-spec-grid{grid-template-columns:1fr}}
+
+/* Individual photo labels are set by the landlord, never inferred from upload order. */
+.ap-media-item{min-width:0;display:flex;flex-direction:column;gap:6px}
+.ap-media-item .ap-thumb{width:100%;flex:none}
+.ap-tag-editor{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ap-tag-caption{font-size:10px;font-weight:700;color:#526c5e;line-height:1.35}
+.ap-tag-select,.ap-tag-custom{width:100%;min-width:0;min-height:34px;padding:6px 7px;border:1px solid #cedfd4;border-radius:7px;background:#fff;color:#244a38;font:inherit;font-size:11px}
+.ap-tag-select:focus-visible,.ap-tag-custom:focus-visible{outline:2px solid #18845b;outline-offset:1px}
+.ap-tag-custom{margin-top:2px}
+.ap-tag-custom[hidden],.ap-url-tag[hidden]{display:none!important}
+.ap-url-tag{max-width:260px;margin-top:-6px}
+
+/* Verification badges are issued by the backend, not by filling in a form. */
+.ap-account-name small.is-pending,.ap-landlord-badge.is-pending{color:#67776d}
+.ap-account-name small.is-declined,.ap-landlord-badge.is-declined{color:#a0323b}
+.ap-landlord-badge [data-verification-icon][hidden]{display:none!important}
+
+.ap-cover-verified[hidden]{display:none!important}

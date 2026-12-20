@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Property listing submission summary in NYSC Connect">
+<title>Submission Confirmation | NYSC Connect</title>
+<link rel="stylesheet" href="landlord-dashboard.css">
+<link rel="stylesheet" href="landlord-submission.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+<svg class="sc-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="sc-building" viewBox="0 0 24 24"><path d="M3 21V6l9-4 9 4v15M7 10h3m4 0h3M7 14h3m4 0h3M7 18h3m4 0h3M10 21v-3h4v3"/></symbol>
+<symbol id="sc-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="sc-message" viewBox="0 0 24 24"><path d="M4 4h16v13H8l-4 3zM7 9h10M7 13h8"/></symbol>
+<symbol id="sc-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="sc-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2c0-4 3-7 8-7s8 3 8 7v2"/></symbol>
+<symbol id="sc-settings" viewBox="0 0 24 24"><path d="M10 2h4l1 2 2 1 2-1 2 4-2 2v4l2 2-2 4-2-1-2 1-1 2h-4l-1-2-2-1-2 1-2-4 2-2v-4L3 8l2-4 2 1 2-1z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="sc-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3M12 18h.01"/></symbol>
+<symbol id="sc-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M9 15c-1.5-1.5-3-3.4-3-6a6 6 0 0 1 12 0c0 2.6-1.5 4.5-3 6l-.6 2.5H9.6L9 15z"/></symbol>
+<symbol id="sc-logout" viewBox="0 0 24 24"><path d="M12 3H4v18h8M16 7l5 5-5 5m5-5H9"/></symbol>
+<symbol id="sc-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></symbol>
+<symbol id="sc-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="sc-pin" viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="9" r="2"/></symbol>
+<symbol id="sc-bed" viewBox="0 0 24 24"><path d="M3 5v15m18 0v-8H3m4 0V7h6a3 3 0 0 1 3 3v2M3 17h18"/></symbol>
+<symbol id="sc-bath" viewBox="0 0 24 24"><path d="M3 12h18v3a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6v-3ZM7 12V6a3 3 0 0 1 6 0M5 21l-1 2m15-2 1 2"/></symbol>
+<symbol id="sc-people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2"/><path d="M2 20v-2c0-4 3-6 7-6s7 2 7 6v2M16 14c3 0 6 2 6 5v1"/></symbol>
+<symbol id="sc-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></symbol>
+<symbol id="sc-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="sc-gallery" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 17 5-5 4 4 3-3 4 4M16 9h.01"/></symbol>
+<symbol id="sc-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-3 9-3 9h18s-3-3-3-9M10 21h4"/></symbol>
+</defs></svg>
+<div class="ld-app sc-app">
+  <aside class="ld-sidebar sc-sidebar" aria-label="Landlord navigation">
+    <a href="landlord.html" class="ld-brand nysc-brand-inline"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC<br>Connect</span></a>
+    <nav class="ld-side-nav" aria-label="Landlord sections">
+      <a class="ld-nav-link" href="landlord-dashboard.html"><svg><use href="#sc-dashboard"/></svg>Dashboard</a>
+      <a class="ld-nav-link is-active" aria-current="page" href="landlord-listings.html"><svg><use href="#sc-building"/></svg>My Listings</a>
+      <a class="ld-nav-link" href="landlord-messages.html"><svg><use href="#sc-message"/></svg>Messages</a>
+      <a class="ld-nav-link" href="landlord-verification-dashboard.html"><svg><use href="#sc-shield"/></svg>Verification</a>
+      <a class="ld-nav-link" href="landlord-profile-overview.html"><svg><use href="#sc-user"/></svg>Profile</a>
+    </nav>
+    <div class="sc-sidebar-foot"><a class="ld-nav-link" href="landlord-support.html"><svg><use href="#sc-help"/></svg>Support</a><button class="ld-nav-link" type="button" data-sc-notice="Settings"><svg><use href="#sc-settings"/></svg>Settings</button><a href="landlord-login.html" class="ld-nav-link sc-logout"><svg><use href="#sc-logout"/></svg>Logout</a></div>
+  </aside>
+  <div class="ld-main sc-main">
+    <header class="sc-topbar">
+      <div><a href="landlord-listings.html">My Listings</a><span>›</span><a href="landlord-add-property.html">Add New Property</a></div>
+      <div class="sc-userbar"><button type="button" class="sc-bell" id="scBell" aria-label="Notifications"><svg><use href="#sc-bell"/></svg></button><span><b id="scUserName">David</b><small data-landlord-verification><svg data-verification-icon hidden><use href="#sc-check"/></svg><span data-verification-label>Pending verification</span></small></span><span class="sc-avatar"><svg><use href="#sc-user"/></svg></span></div>
+    </header>
+    <main class="sc-content" id="scContent">
+      <div class="sc-above-head"><div class="sc-crumb"><a href="landlord-dashboard.html">Dashboard</a> › <a href="landlord-listings.html">My Listings</a> › Submission Confirmation</div><div class="sc-head-flex"><div class="sc-title"><h1>Submission Confirmation</h1><span class="sc-status" id="scStatusBadge"><svg><use href="#sc-clock"/></svg><span>Pending Review</span></span></div><div class="sc-head-actions"><button type="button" id="scDownload" class="sc-btn sc-btn-outline"><svg><use href="#sc-download"/></svg>Download Slip (PDF)</button><a id="scTrackStatus" href="landlord-listings.html" class="sc-btn sc-btn-outline"><svg><use href="#sc-clock"/></svg>Track Property Status</a><a href="landlord-listings.html" class="sc-btn sc-btn-green"><svg><use href="#sc-gallery"/></svg>Go to My Listings</a></div></div></div>
+      <section class="sc-hero" aria-label="Submission overview">
+        <div class="sc-hero-main"><div class="sc-hero-icon"><svg><use href="#sc-check"/></svg></div><div class="sc-hero-copy"><div class="sc-reference"><span>REFERENCE CODE</span><strong id="scReference">—</strong></div><p class="sc-submit-time"><svg><use href="#sc-clock"/></svg><span id="scSubmittedAt">Submitted date unavailable</span></p><h2 id="scHeroHeading">Listing Saved for Verification</h2><p id="scHeroMessage">Your property listing has been saved and marked for verification. You can follow its progress in My Listings.</p></div></div>
+        <div class="sc-guarantee"><span class="sc-guarantee-title"><svg><use href="#sc-shield"/></svg>Verified Host Guarantee</span><div><strong>24–48</strong><span>business hours</span></div></div>
+      </section>
+      <div class="sc-grid">
+        <section class="sc-snapshot sc-card" aria-labelledby="scSnapshotHeading">
+          <div class="sc-card-heading"><div><h2 id="scSnapshotHeading"><svg><use href="#sc-building"/></svg>Submitted Property Snapshot</h2><p>Core parameters submitted for public marketplace listing</p></div><span class="sc-step-label">Step <span id="scStepLabel">1</span> of 3 Active</span></div>
+          <div class="sc-property-summary"><div class="sc-featured-photo"><img id="scCover" alt="Property cover photo"><span>★ Cover Shot</span></div><div class="sc-property-data"><div class="sc-property-meta"><span id="scPlace"><svg><use href="#sc-pin"/></svg>Location</span><span id="scListingType">Property</span></div><h3 id="scPropertyTitle">Property</h3><p id="scAddress">Address</p><div class="sc-rent"><strong id="scRent">₦0</strong><span>/ per annum</span><span class="sc-rent-tag">↗ NYSC Recommended Tier</span></div></div></div>
+          <div class="sc-summary-specs"><div><span><svg><use href="#sc-bed"/></svg>Bedrooms</span><strong id="scBeds">—</strong></div><div><span><svg><use href="#sc-bath"/></svg>Bathrooms</span><strong id="scBaths">—</strong></div><div><span><svg><use href="#sc-people"/></svg>Corps Tenant</span><strong id="scSuitable">—</strong></div><div><span><svg><use href="#sc-pin"/></svg>Proximity</span><strong id="scProximity">—</strong></div></div>
+          <div class="sc-media-head"><strong><svg><use href="#sc-gallery"/></svg>Uploaded Media Assets <span id="scMediaCount">(0 of 10)</span></strong><span id="scMediaHint">Image resolution pending check</span></div><div class="sc-media-grid" id="scMediaGrid"></div>
+        </section>
+        <aside class="sc-right">
+          <section class="sc-card sc-progress" aria-labelledby="scProgressHeading"><div class="sc-progress-top"><h2 id="scProgressHeading">Verification Process</h2><strong id="scProgressText">33% <small>Complete</small></strong></div><div class="sc-progress-bar"><span id="scProgressFill"></span></div><ol class="sc-steps"><li class="is-completed"><span class="sc-step-dot">✓</span><div><b>Listing Details Saved</b><small id="scTimelineTime">Date recorded</small><em>✓ Complete</em></div></li><li id="scReviewStep"><span class="sc-step-dot">2</span><div><b>Document Review</b><small id="scReviewMessage">Waiting for review</small></div></li><li id="scDecisionStep"><span class="sc-step-dot">3</span><div><b>Verification Decision</b><small id="scDecisionMessage">Not yet available</small></div></li></ol></section>
+          <section class="sc-card sc-mobile-preview"><div class="sc-subhead">MOBILE CARD PREVIEW <svg><use href="#sc-gallery"/></svg></div><div class="sc-mobile-card"><div class="sc-mobile-image"><img id="scMobileCover" alt="Property preview"><span id="scMobileStatus">Pending Review</span></div><div class="sc-mobile-copy"><strong id="scMobilePrice">₦0 <small>/ yr</small></strong><h3 id="scMobileTitle">Property listing</h3><p id="scMobileLocation">Location</p><div class="sc-mobile-spec"><span><svg><use href="#sc-bed"/></svg><b id="scMobileBeds">—</b></span><span><svg><use href="#sc-bath"/></svg><b id="scMobileBaths">—</b></span><span><svg><use href="#sc-shield"/></svg><b id="scMobileSecurity">—</b></span></div></div></div></section>
+          <section class="sc-next"><h2><svg><use href="#sc-lightbulb"/></svg>What happens next?</h2><ol><li>Document Authenticity: Officer reviews AMAC tax receipt &amp; ownership affidavit.</li><li>Landmark Match: Physical geotag verified against NYSC orientation mapping.</li><li>SMS Notification: Once live, you will get instant alerts whenever prospective corps members request inspections.</li></ol></section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+<dialog id="scNotice" class="sc-dialog" aria-labelledby="scNoticeHeading"><h2 id="scNoticeHeading">Notification</h2><p id="scNoticeText"></p><button type="button" class="sc-btn sc-btn-green" id="scNoticeClose">OK</button></dialog>
+<script src="landlord-verification-ui.js"></script>
+<script src="landlord-submission.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Verify your NYSC Connect landlord account using a six-digit verification code.">
+  <title>Verify Your Landlord Account | NYSC Connect</title>
+  <link rel="stylesheet" href="landlord-verify.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body class="landlord-verify-page">
+  <header class="verify-header">
+    <a class="verify-logo" href="landlord.html" aria-label="NYSC Connect Landlord portal">
+      <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect" width="54" height="54">
+    </a>
+    <nav class="verify-header-links" aria-label="Verification support and navigation">
+      <button type="button" id="helpButton" class="verify-help">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.1a2.6 2.6 0 0 1 5 .9c0 2-2.5 2.2-2.5 4.2"/><path d="M12 17.8h.01"/></svg>
+        <span>Help &amp; Support</span>
+      </button>
+      <span class="verify-header-divider" aria-hidden="true"></span>
+      <a href="landlord-login.html">Back to Login</a>
+    </nav>
+  </header>
+
+  <main class="verify-main">
+    <div class="verify-container">
+      <a href="landlord-signup.html" class="verify-back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>Verify Your Account</span>
+      </a>
+
+      <section class="verify-card" aria-labelledby="verifyHeading">
+        <h1 id="verifyHeading">Enter Verification Code</h1>
+        <p class="verify-intro">Enter a 6-digit code to continue with your registered contacts:</p>
+
+        <div class="verify-contacts" aria-label="Registered contact details">
+          <div class="verify-contact-row">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+            <span class="verify-contact-label">Email:</span>
+            <strong id="maskedEmail">d***e@example.com</strong>
+            <button class="verify-edit" type="button" data-edit="email">Edit</button>
+          </div>
+          <div class="verify-contact-row">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h4l2 5-2 2c1.2 2.4 2.7 3.9 5 5l2-2 4 2v4c0 1-1 2-2 2-9.7 0-17-7.3-17-17 0-1.1 1-2 2-2h2"/></svg>
+            <span class="verify-contact-label">Phone:</span>
+            <strong id="maskedPhone">+234 801 *** 4567</strong>
+            <button class="verify-edit" type="button" data-edit="phone">Edit</button>
+          </div>
+        </div>
+
+        <form id="landlordVerifyForm" novalidate>
+          <fieldset class="otp-fieldset">
+            <legend>SECURITY OTP</legend>
+            <div class="otp-boxes" id="otpBoxes" aria-label="Six digit verification code">
+              <input aria-label="Digit 1" id="code1" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="one-time-code" required>
+              <input aria-label="Digit 2" id="code2" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" required>
+              <input aria-label="Digit 3" id="code3" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" required>
+              <input aria-label="Digit 4" id="code4" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" required>
+              <input aria-label="Digit 5" id="code5" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" required>
+              <input aria-label="Digit 6" id="code6" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" required>
+            </div>
+          </fieldset>
+          <p class="verify-status" id="verifyStatus" role="status" aria-live="polite"></p>
+          <p class="resend-row">Didn't receive the code? <button type="button" class="resend-button" id="resendButton" disabled>Resend in <span id="resendTime">00:45</span></button></p>
+          <button type="button" id="smsSwitch" class="sms-switch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H9l-5 3V5Z"/></svg>
+            <span>Send via SMS instead</span>
+          </button>
+          <button class="verify-primary" type="submit">Verify &amp; Continue <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="wrong-account">Wrong account? <a href="landlord-login.html">Back to Login</a></p>
+      </section>
+      <p class="verify-security-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/><path d="m10 16 1.5 1.5L15 14"/></svg>
+        Secured with end-to-end multi-factor authentication
+      </p>
+    </div>
+  </main>
+
+  <footer class="verify-footer">
+    <span>© 2026 NYSC Connect. All rights reserved.</span>
+    <nav aria-label="Footer navigation">
+      <a href="#" data-info="privacy">Privacy Policy</a>
+      <a href="#" data-info="terms">Terms of Service</a>
+      <button type="button" data-info="help">Help Center</button>
+      <button type="button" data-info="liaison">Liaison Offices</button>
+    </nav>
+  </footer>
+
+  <dialog class="verify-dialog" id="verifyDialog" aria-labelledby="verifyDialogTitle">
+    <form id="verifyDialogForm" method="dialog">
+      <h2 id="verifyDialogTitle">Notice</h2>
+      <p id="verifyDialogDescription"></p>
+      <div class="verify-dialog-field" id="verifyEditField" hidden>
+        <label for="verifyEditInput" id="verifyEditLabel">New contact</label>
+        <input type="text" id="verifyEditInput" autocomplete="off">
+        <span class="verify-dialog-error" id="verifyEditError" role="alert"></span>
+      </div>
+      <div class="verify-dialog-actions">
+        <button type="button" id="verifyDialogCancel" class="verify-dialog-secondary">Close</button>
+        <button type="submit" id="verifyDialogConfirm" class="verify-dialog-primary" hidden>Save</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="landlord-verify.js"></script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Set Up Your Profile - NYSC Connect</title>
+<link rel="stylesheet" href="profile-setup.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+        <span class="logo-text"><strong>NYSC</strong> Connect</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link">Find Accommodation</a>
+        <a href="community.html" class="nav-link">Community</a>
+        <a href="community.html" class="nav-link">Explore</a>
+        <a href="landlord.html" class="nav-link">Landlord</a>
+        <a href="index.html" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="link-login">Log In</a>
+        <a href="signup.html" class="btn btn-primary">Get Started</a>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== PROFILE SPLIT SECTION ===== -->
+  <section class="signup-split">
+
+    <!-- Left panel -->
+    <div class="signup-panel">
+      <div class="signup-panel-inner">
+        <h1>Almost There!</h1>
+        <p class="signup-intro">Tell us about your deployment so we can tailor housing and community recommendations to your exact area.</p>
+
+        <div class="tip-card">
+          <h3>💡 Pro Tip</h3>
+          <p>Adding your LGA ensures you match with roommates posted nearby for simple daily commutes.</p>
+        </div>
+
+        <p class="trusted">Step 2 of 2 &nbsp;Profile Setup</p>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="signup-form-panel">
+      <div class="signup-form-wrap" id="formWrap">
+
+        <div class="profile-head">
+          <div class="profile-avatar" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+            </svg>
+            <span class="avatar-plus">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </span>
+          </div>
+
+          <p class="step-label">STEP 2 OF 2</p>
+          <h2>Set Up Your Profile</h2>
+          <p class="form-sub">Enter your deployment details to personalize your experience.</p>
+        </div>
+
+        <form class="signup-form" id="profileForm" novalidate>
+          <div class="form-two">
+            <div class="form-group">
+              <label for="state">State of Deployment<span class="req">*</span></label>
+              <select id="state" name="state" required>
+                <option value="" disabled selected>Select state</option>
+              </select>
+              <span class="error-text">Please select your state.</span>
+            </div>
+            <div class="form-group">
+              <label for="lga">LGA<span class="req">*</span></label>
+              <input type="text" id="lga" name="lga" list="lgaList" placeholder="Select a state first" autocomplete="off" required>
+              <datalist id="lgaList"></datalist>
+              <span class="error-text">Please enter your LGA.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ppa">Primary Place of Assignment (PPA)<span class="req">*</span></label>
+            <input type="text" id="ppa" name="ppa" placeholder="Enter establishment name" required>
+            <span class="error-text">Please enter your place of assignment.</span>
+          </div>
+
+          <div class="form-two">
+            <div class="form-group">
+              <label for="batch">Batch<span class="req">*</span></label>
+              <select id="batch" name="batch" required>
+                <option value="" disabled selected>Select batch</option>
+                <option>Batch A</option>
+                <option>Batch B</option>
+                <option>Batch C</option>
+              </select>
+              <span class="error-text">Please select your batch.</span>
+            </div>
+            <div class="form-group">
+              <label for="stream">Stream<span class="req">*</span></label>
+              <select id="stream" name="stream" required>
+                <option value="" disabled selected>Select stream</option>
+                <option>Stream I</option>
+                <option>Stream II</option>
+              </select>
+              <span class="error-text">Please select your stream.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="interest">Area of Interest / Looking For</label>
+            <input type="text" id="interest" name="interest" placeholder="e.g. Apartment, Roommate, CDS groups">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Complete Profile</button>
+        </form>
+      </div>
+
+      <!-- Profile complete view -->
+      <div class="complete-view" id="completeView" hidden>
+        <div class="complete-icon" aria-hidden="true">
+          <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+
+        <h2>You’re All Set!</h2>
+        <p class="complete-text">Your profile is complete. Continue to Home to begin your NYSC Connect journey.</p>
+        <p class="complete-note">You can add your PPA later if you haven’t been assigned yet.</p>
+
+        <a href="member-home.html" class="btn btn-primary btn-block" id="continueHome">Continue to Home</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-footer">
+          <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+          <span class="logo-text"><strong>NYSC</strong> Connect</span>
+        </a>
+        <p>Helping corps members find home, community and confidence throughout their service year.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>PRODUCT</h4>
+        <a href="index.html">Find Accommodation</a>
+        <a href="community.html">Community</a>
+        <a href="community.html">Explore Your Area</a>
+        <a href="index.html">NYSC Guide</a>
+        <a href="landlord.html">For Landlords</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <a href="index.html">About Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>SUPPORT</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer-col footer-connect">
+        <h4>CONNECT</h4>
+        <a href="#" class="btn btn-footer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2"/>
+            <line x1="11" y1="18" x2="13" y2="18"/>
+          </svg>
+          Download App
+        </a>
+        <a href="landlord.html" class="btn btn-footer">🤝 For Landlords</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 NYSC Connect. All rights reserved.</p>
+      <p>Made with ♥ for Nigerian Corps Members</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== Mobile nav ===== */
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      navToggle.classList.toggle("is-open", isOpen);
+      navToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    mainNav.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("is-open");
+        navToggle.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* ===== States ===== */
+    const states = [
+      "Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue", "Borno",
+      "Cross River", "Delta", "Ebonyi", "Edo", "Ekiti", "Enugu", "Gombe", "Imo", "Jigawa",
+      "Kaduna", "Kano", "Katsina", "Kebbi", "Kogi", "Kwara", "Lagos", "Nasarawa", "Niger",
+      "Ogun", "Ondo", "Osun", "Oyo", "Plateau", "Rivers", "Sokoto", "Taraba", "Yobe", "Zamfara"
+    ];
+
+    const stateSelect = document.getElementById("state");
+
+    states.forEach((name) => {
+      const option = document.createElement("option");
+      option.value = `${name} State`;
+      option.textContent = `${name} State`;
+      stateSelect.appendChild(option);
+    });
+
+    const fct = document.createElement("option");
+    fct.value = "FCT Abuja";
+    fct.textContent = "FCT Abuja";
+    stateSelect.appendChild(fct);
+
+    /* ===== LGA suggestions =====
+       Only Lagos is filled in so far. For every other state the LGA field
+       works as a normal text box until its list is added here. */
+    const lgasByState = {
+      "Lagos State": [
+        "Agege", "Ajeromi-Ifelodun", "Alimosho", "Amuwo-Odofin", "Apapa", "Badagry",
+        "Epe", "Eti-Osa", "Ibeju-Lekki", "Ifako-Ijaiye", "Ikeja", "Ikorodu", "Kosofe",
+        "Lagos Island", "Lagos Mainland", "Mushin", "Ojo", "Oshodi-Isolo", "Shomolu", "Surulere"
+      ]
+    };
+
+    const lgaInput = document.getElementById("lga");
+    const lgaList = document.getElementById("lgaList");
+
+    stateSelect.addEventListener("change", () => {
+      const options = lgasByState[stateSelect.value] || [];
+      lgaList.innerHTML = "";
+      options.forEach((name) => {
+        const option = document.createElement("option");
+        option.value = name;
+        lgaList.appendChild(option);
+      });
+      lgaInput.value = "";
+      lgaInput.placeholder = options.length ? "Start typing or pick your LGA" : "Enter your LGA";
+    });
+
+    /* ===== Validation ===== */
+    const form = document.getElementById("profileForm");
+    const ppa = document.getElementById("ppa");
+    const batch = document.getElementById("batch");
+    const stream = document.getElementById("stream");
+    const interest = document.getElementById("interest");
+
+    function setError(field, hasError) {
+      field.closest(".form-group").classList.toggle("has-error", hasError);
+      return !hasError;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const checks = [
+        setError(stateSelect, !stateSelect.value),
+        setError(lgaInput, lgaInput.value.trim().length < 2),
+        setError(ppa, ppa.value.trim().length < 2),
+        setError(batch, !batch.value),
+        setError(stream, !stream.value)
+      ];
+
+      if (!checks.every(Boolean)) return;
+
+      try {
+        localStorage.setItem("nyscProfile", JSON.stringify({
+          state: stateSelect.value,
+          lga: lgaInput.value.trim(),
+          ppa: ppa.value.trim(),
+          batch: batch.value,
+          stream: stream.value,
+          interest: interest.value.trim()
+        }));
+      } catch (err) {
+        /* storage blocked, carry on */
+      }
+
+      showComplete();
+    });
+
+    /* Clear an error as soon as the user fixes the field */
+    [stateSelect, lgaInput, ppa, batch, stream].forEach((field) => {
+      const eventName = field.tagName === "SELECT" ? "change" : "input";
+      field.addEventListener(eventName, () => {
+        field.closest(".form-group").classList.remove("has-error");
+      });
+    });
+
+    /* Profile saved: the form swaps to the success message with a button to Home */
+    function showComplete() {
+      document.getElementById("formWrap").hidden = true;
+      document.getElementById("completeView").hidden = false;
+      document.getElementById("continueHome").focus();
+    }
+
+    /* Preview helper (REMOVE BEFORE LAUNCH): add #complete to the page address to see the success screen */
+    if (window.location.hash === "#complete") showComplete();
+  </script>
+</body>
+</html>

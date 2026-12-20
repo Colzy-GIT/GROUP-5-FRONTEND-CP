@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify Your Phone - NYSC Connect</title>
+<link rel="stylesheet" href="otp.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+        <span class="logo-text"><strong>NYSC</strong> Connect</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link">Find Accommodation</a>
+        <a href="community.html" class="nav-link">Community</a>
+        <a href="community.html" class="nav-link">Explore</a>
+        <a href="landlord.html" class="nav-link">Landlord</a>
+        <a href="index.html" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="link-login">Log In</a>
+        <a href="signup.html" class="btn btn-primary">Get Started</a>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== OTP SECTION ===== -->
+  <section class="otp-section">
+
+    <!-- Left: photo and message -->
+    <div class="otp-visual">
+      <div class="otp-photo">
+        <img src="https://i.postimg.cc/pVgyVfjC/d5082b9f9dd3f836061847ffa276a1e5c763ad04.jpg" alt="Smiling corps member holding a phone showing the NYSC Connect app">
+      </div>
+      <h1>Secure Verification</h1>
+      <p>We've sent a 6-digit verification code to your registered mobile number and email. Please enter it to continue.</p>
+    </div>
+
+    <!-- Right: verification card -->
+    <div class="otp-card" id="otpCard">
+      <div id="verifyView">
+      <div class="otp-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 6-10 7L2 6"/>
+        </svg>
+      </div>
+
+      <h2>Check Your SMS</h2>
+      <p class="otp-sub"><span id="subLead">We’ve sent a 6-digit verification code to</span> <strong id="phoneText">your phone number</strong>.</p>
+
+      <form id="otpForm" novalidate>
+        <div class="otp-inputs" id="otpInputs">
+          <input type="text" class="otp-box" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+          <input type="text" class="otp-box" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+          <input type="text" class="otp-box" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          <input type="text" class="otp-box" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+          <input type="text" class="otp-box" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+          <input type="text" class="otp-box" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+        </div>
+
+        <p class="otp-message" id="otpMessage" role="alert"></p>
+
+        <div class="delivery-alert" id="deliveryAlert" role="alert" hidden>
+          <p class="delivery-title">We couldn’t send the SMS</p>
+          <p class="delivery-text">Please try again or correct your phone number.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="tryAgainBtn" hidden>Try Again</button>
+        <a href="#" class="edit-contact" id="editContact" hidden>Edit phone number</a>
+
+        <p class="otp-timer">
+          <span id="timerActive">Code expires in <strong id="countdown">03:00</strong> · <button type="button" class="resend-btn" id="resendBtn">Resend Code</button></span>
+          <span id="timerExpired" hidden>Code expired at <strong>00:00</strong></span>
+          <span id="timerLocked" hidden>Try again in <strong id="lockCountdown">15:00</strong> · <button type="button" class="resend-btn" disabled>Resend Code</button></span>
+        </p>
+
+        <button type="button" class="btn btn-primary btn-block" id="resendBig" hidden>Resend Code</button>
+        <button type="submit" class="btn btn-primary btn-block" id="verifyBtn"><span class="btn-spinner" id="verifySpinner" hidden></span><span id="verifyText">Verify Account</span></button>
+      </form>
+      </div>
+
+      <!-- Edit view -->
+      <div id="editView" hidden>
+        <div class="otp-icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+
+        <h2>Edit phone number</h2>
+        <p class="otp-sub">Correct your phone number and we’ll send a new verification code by SMS.</p>
+
+        <form class="edit-form" id="editForm" novalidate>
+          <div class="phone-row">
+            <label class="edit-label phone-label" for="editInput">Phone Number</label>
+            <select class="edit-input country-select" id="countryCode" aria-label="Country code">
+              <option value="+234">+234</option>
+            </select>
+            <input type="tel" class="edit-input phone-input" id="editInput" placeholder="813 445 6489" inputmode="numeric" autocomplete="tel-national">
+          </div>
+          <p class="edit-error" id="editError" role="alert"></p>
+          <p class="edit-help">Use a phone number that can receive SMS.</p>
+
+          <button type="submit" class="btn btn-primary btn-block" id="editSubmit">Send new code</button>
+        </form>
+
+        <button type="button" class="back-to-verify" id="backToVerify">Back to verification</button>
+      </div>
+
+      <!-- Account verified view -->
+      <div class="verified-view" id="verifiedView" hidden>
+        <div class="otp-icon verified-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+
+        <h2>Account Verified</h2>
+        <p class="otp-sub">Your verification is complete. Set up your profile to personalise your NYSC Connect experience.</p>
+
+        <a href="profile-setup.html" class="btn btn-primary btn-block" id="continueSetup">Continue to Profile Setup</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-footer">
+          <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+          <span class="logo-text"><strong>NYSC</strong> Connect</span>
+        </a>
+        <p>Helping corps members find home, community and confidence throughout their service year.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>PRODUCT</h4>
+        <a href="index.html">Find Accommodation</a>
+        <a href="community.html">Community</a>
+        <a href="community.html">Explore Your Area</a>
+        <a href="index.html">NYSC Guide</a>
+        <a href="landlord.html">For Landlords</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <a href="index.html">About Us</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>SUPPORT</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer-col footer-connect">
+        <h4>CONNECT</h4>
+        <a href="#" class="btn btn-footer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2"/>
+            <line x1="11" y1="18" x2="13" y2="18"/>
+          </svg>
+          Download App
+        </a>
+        <a href="landlord.html" class="btn btn-footer">🤝 For Landlords</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 NYSC Connect. All rights reserved.</p>
+      <p>Made with ♥ for Nigerian Corps Members</p>
+    </div>
+  </footer>
+
+  <!-- ===== OTP REQUEST LIMIT MODAL ===== -->
+  <div class="modal-overlay" id="limitModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="limitTitle" aria-describedby="limitText">
+      <div class="modal-bar"></div>
+
+      <button type="button" class="modal-close" id="limitClose" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+
+      <h3 id="limitTitle">OTP request limit</h3>
+      <p id="limitText">Too many OTP request, try again in 60 minutes</p>
+      <button type="button" class="btn btn-primary btn-block" id="limitOk">OK, got it</button>
+    </div>
+  </div>
+
+  <!-- ===== VERIFICATION LOCKED MODAL ===== -->
+  <div class="modal-overlay" id="lockModal" aria-hidden="true">
+    <div class="modal-card modal-card-lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle" aria-describedby="lockText">
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="11" width="16" height="10" rx="2"/>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          <circle cx="12" cy="16" r="1"/>
+        </svg>
+      </div>
+
+      <h3 id="lockTitle">Verification temporarily locked</h3>
+      <p id="lockText">Too many attempts, please try again in 15 minutes</p>
+      <button type="button" class="btn btn-primary btn-block" id="lockOk">Got it</button>
+    </div>
+  </div>
+
+  <script>
+    /* ===== Mobile nav ===== */
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      navToggle.classList.toggle("is-open", isOpen);
+      navToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    mainNav.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("is-open");
+        navToggle.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* ===== Show the phone number entered on the signup page ===== */
+    function formatPhone(raw) {
+      let digits = raw.replace(/\D/g, "");
+      if (digits.startsWith("234")) digits = digits.slice(3);
+      else if (digits.startsWith("0")) digits = digits.slice(1);
+      if (digits.length !== 10) return null;
+      return `+234 ${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
+    }
+
+    try {
+      const savedPhone = sessionStorage.getItem("signupPhone");
+      const formatted = savedPhone ? formatPhone(savedPhone) : null;
+      if (formatted) {
+        document.getElementById("phoneText").textContent = formatted;
+      }
+    } catch (err) {
+      /* storage blocked, keep the default wording */
+    }
+
+    /* ===== OTP boxes ===== */
+    const boxes = Array.from(document.querySelectorAll(".otp-box"));
+    const message = document.getElementById("otpMessage");
+
+    function showMessage(text, isSuccess = false) {
+      message.textContent = text;
+      message.classList.toggle("is-success", isSuccess);
+      message.classList.remove("is-info");
+    }
+
+    function clearErrors() {
+      boxes.forEach((box) => box.classList.remove("has-error"));
+      showMessage("");
+    }
+
+    boxes.forEach((box, index) => {
+      box.addEventListener("input", () => {
+        box.value = box.value.replace(/\D/g, "").slice(0, 1);
+        clearErrors();
+        if (box.value && index < boxes.length - 1) {
+          boxes[index + 1].focus();
+        }
+      });
+
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !box.value && index > 0) {
+          boxes[index - 1].value = "";
+          boxes[index - 1].focus();
+        }
+        if (e.key === "ArrowLeft" && index > 0) {
+          boxes[index - 1].focus();
+        }
+        if (e.key === "ArrowRight" && index < boxes.length - 1) {
+          boxes[index + 1].focus();
+        }
+      });
+
+      box.addEventListener("focus", () => box.select());
+
+      box.addEventListener("paste", (e) => {
+        e.preventDefault();
+        const digits = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, boxes.length);
+        if (!digits) return;
+        digits.split("").forEach((digit, i) => {
+          boxes[i].value = digit;
+        });
+        clearErrors();
+        boxes[Math.min(digits.length, boxes.length - 1)].focus();
+      });
+    });
+
+    boxes[0].focus();
+
+    /* ===== Countdown ===== */
+    const COUNTDOWN_SECONDS = 180;
+    const countdownEl = document.getElementById("countdown");
+    const resendBtn = document.getElementById("resendBtn");
+    const resendBig = document.getElementById("resendBig");
+    const verifyBtn = document.getElementById("verifyBtn");
+    const timerActive = document.getElementById("timerActive");
+    const timerExpired = document.getElementById("timerExpired");
+    let remaining = COUNTDOWN_SECONDS;
+    let timerId = null;
+    let expired = false;
+    let verifying = false;
+
+    /* Expired: boxes lock, Verify greys out, and a big Resend Code button takes over */
+    function setExpired(isExpired) {
+      expired = isExpired;
+      boxes.forEach((box) => { box.disabled = isExpired; });
+      timerActive.hidden = isExpired;
+      timerExpired.hidden = !isExpired;
+      resendBig.hidden = !isExpired;
+      verifyBtn.disabled = isExpired;
+      if (isExpired) {
+        if (document.activeElement) document.activeElement.blur();
+        showMessage("This code has expired. Request a new one.");
+      }
+    }
+
+    function renderTime() {
+      const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
+      const secs = String(remaining % 60).padStart(2, "0");
+      countdownEl.textContent = `${mins}:${secs}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      remaining = COUNTDOWN_SECONDS;
+      setExpired(false);
+      renderTime();
+      timerId = setInterval(() => {
+        if (verifying || locked) return;
+        remaining -= 1;
+        renderTime();
+        if (remaining <= 0) {
+          clearInterval(timerId);
+          setExpired(true);
+        }
+      }, 1000);
+    }
+
+    startTimer();
+
+    function handleResend() {
+      if (locked) {
+        openLockModal(readAttempts().lockedUntil);
+        return;
+      }
+
+      let state = readLimit();
+
+      if (state.lockedUntil > Date.now()) {
+        showLimitModal(state.lockedUntil);
+        return;
+      }
+
+      if (state.lockedUntil) {
+        state = { count: 0, lockedUntil: 0 };
+      }
+
+      if (state.count >= MAX_RESENDS) {
+        state.lockedUntil = Date.now() + LOCK_MINUTES * 60 * 1000;
+        writeLimit(state);
+        showLimitModal(state.lockedUntil);
+        return;
+      }
+
+      state.count += 1;
+      writeLimit(state);
+
+      /* Placeholder: a real backend must send a new code here.
+         If sending fails again, call showDeliveryFailure() instead. */
+      setDeliveryFailed(false);
+      boxes.forEach((box) => { box.value = ""; });
+      clearErrors();
+      startTimer();
+      boxes[0].focus();
+      showMessage("A new code has been sent.", true);
+    }
+
+    resendBtn.addEventListener("click", handleResend);
+    resendBig.addEventListener("click", handleResend);
+    document.getElementById("tryAgainBtn").addEventListener("click", handleResend);
+
+    /* Delivery failure: the boxes empty and fade, a red notice appears, and Try Again replaces Verify.
+       Call showDeliveryFailure() when your backend says the code could not be sent. */
+    const otpCard = document.getElementById("otpCard");
+    const deliveryAlert = document.getElementById("deliveryAlert");
+    const tryAgainBtn = document.getElementById("tryAgainBtn");
+    const editContact = document.getElementById("editContact");
+    const subLead = document.getElementById("subLead");
+
+    function setDeliveryFailed(failed) {
+      deliveryAlert.hidden = !failed;
+      tryAgainBtn.hidden = !failed;
+      editContact.hidden = !failed;
+      otpCard.classList.toggle("is-failed", failed);
+      document.querySelector(".otp-timer").hidden = failed;
+      message.hidden = failed;
+      verifyBtn.hidden = failed;
+      subLead.textContent = failed
+        ? "We couldn’t send a 6-digit verification code to"
+        : "We’ve sent a 6-digit verification code to";
+
+      if (failed) {
+        clearInterval(timerId);
+        resendBig.hidden = true;
+        boxes.forEach((box) => {
+          box.value = "";
+          box.disabled = true;
+        });
+        if (document.activeElement) document.activeElement.blur();
+      }
+    }
+
+    function showDeliveryFailure() {
+      setDeliveryFailed(true);
+    }
+
+    /* Wrong code: every box turns red, the digits stay, and the message appears.
+       Call this when your backend says the code is incorrect. */
+    function showIncorrectCode() {
+      boxes.forEach((box) => box.classList.add("has-error"));
+      showMessage("Incorrect code. Please try again.");
+      if (document.activeElement) document.activeElement.blur();
+      recordWrongAttempt();
+    }
+
+    /* Verifying: the button greys out with a spinner and nothing else can be changed */
+    function setVerifying(isVerifying) {
+      verifying = isVerifying;
+      verifyBtn.disabled = isVerifying;
+      verifyBtn.classList.toggle("is-verifying", isVerifying);
+      document.getElementById("verifySpinner").hidden = !isVerifying;
+      document.getElementById("verifyText").textContent = isVerifying ? "Verifying..." : "Verify Account";
+      resendBtn.disabled = isVerifying;
+      boxes.forEach((box) => { box.readOnly = isVerifying; });
+
+      if (isVerifying) {
+        showMessage("Checking your code. Please wait...");
+        message.classList.add("is-info");
+      }
+    }
+
+    /* Placeholder: replace this with a real request to your backend.
+       It should resolve true when the code is right and false when it is wrong.
+       For now it waits a moment and accepts any 6 digits. */
+    function verifyCode(code) {
+      return new Promise((resolve) => setTimeout(() => resolve(true), 1200));
+    }
+
+    /* ===== Verify ===== */
+    document.getElementById("otpForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = boxes.map((box) => box.value).join("");
+
+      if (expired) {
+        showMessage("This code has expired. Request a new one.");
+        return;
+      }
+
+      if (code.length < 6) {
+        boxes.forEach((box) => box.classList.toggle("has-error", !box.value));
+        showMessage("Please enter all 6 digits.");
+        return;
+      }
+
+      if (verifying) return;
+      setVerifying(true);
+
+      verifyCode(code)
+        .then((isCorrect) => {
+          if (isCorrect) {
+            writeAttempts({ fails: 0, lockedUntil: 0 });
+            showVerified();
+          } else {
+            setVerifying(false);
+            showIncorrectCode();
+          }
+        })
+        .catch(() => {
+          setVerifying(false);
+          showMessage("Something went wrong. Please try again.");
+        });
+    });
+
+    /* ===== OTP request limit =====
+       This counter only improves the experience. Your backend must enforce the real limit. */
+    const MAX_RESENDS = 3;
+    const LOCK_MINUTES = 60;
+    const LIMIT_KEY = "otpLimit_sms";
+
+    const limitModal = document.getElementById("limitModal");
+    const limitText = document.getElementById("limitText");
+    const limitOk = document.getElementById("limitOk");
+    const limitClose = document.getElementById("limitClose");
+    let lastFocused = null;
+
+    function readLimit() {
+      try {
+        return JSON.parse(localStorage.getItem(LIMIT_KEY)) || { count: 0, lockedUntil: 0 };
+      } catch (err) {
+        return { count: 0, lockedUntil: 0 };
+      }
+    }
+
+    function writeLimit(state) {
+      try {
+        localStorage.setItem(LIMIT_KEY, JSON.stringify(state));
+      } catch (err) {
+        /* storage blocked, carry on */
+      }
+    }
+
+    function showLimitModal(lockedUntil) {
+      const minutes = Math.max(1, Math.ceil((lockedUntil - Date.now()) / 60000));
+      limitText.textContent = `Too many OTP request, try again in ${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
+      lastFocused = document.activeElement;
+      limitModal.classList.add("is-open");
+      limitModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      limitOk.focus();
+    }
+
+    function closeLimitModal() {
+      limitModal.classList.remove("is-open");
+      limitModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastFocused) lastFocused.focus();
+    }
+
+    limitOk.addEventListener("click", closeLimitModal);
+    limitClose.addEventListener("click", closeLimitModal);
+
+    limitModal.addEventListener("click", (e) => {
+      if (e.target === limitModal) closeLimitModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && limitModal.classList.contains("is-open")) {
+        closeLimitModal();
+      }
+    });
+
+    /* ===== Too many wrong attempts =====
+       This counter only improves the experience. Your backend must enforce the real lockout. */
+    const MAX_WRONG_ATTEMPTS = 5;
+    const WRONG_LOCK_MINUTES = 15;
+    const ATTEMPTS_KEY = "otpAttempts_sms";
+
+    const lockModal = document.getElementById("lockModal");
+    const lockText = document.getElementById("lockText");
+    const lockOk = document.getElementById("lockOk");
+    const timerLocked = document.getElementById("timerLocked");
+    const lockCountdown = document.getElementById("lockCountdown");
+    let locked = false;
+    let lockTimerId = null;
+    let lockLastFocused = null;
+
+    function readAttempts() {
+      try {
+        return JSON.parse(localStorage.getItem(ATTEMPTS_KEY)) || { fails: 0, lockedUntil: 0 };
+      } catch (err) {
+        return { fails: 0, lockedUntil: 0 };
+      }
+    }
+
+    function writeAttempts(state) {
+      try {
+        localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(state));
+      } catch (err) {
+        /* storage blocked, carry on */
+      }
+    }
+
+    function openLockModal(lockedUntil) {
+      const minutes = Math.max(1, Math.ceil((lockedUntil - Date.now()) / 60000));
+      lockText.textContent = `Too many attempts, please try again in ${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
+      lockLastFocused = document.activeElement;
+      lockModal.classList.add("is-open");
+      lockModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      lockOk.focus();
+    }
+
+    function closeLockModal() {
+      lockModal.classList.remove("is-open");
+      lockModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lockLastFocused) lockLastFocused.focus();
+    }
+
+    lockOk.addEventListener("click", closeLockModal);
+
+    lockModal.addEventListener("click", (e) => {
+      if (e.target === lockModal) closeLockModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lockModal.classList.contains("is-open")) {
+        closeLockModal();
+      }
+    });
+
+    /* Locked: boxes and Verify switch off and the timer line counts down to the unlock */
+    function applyLock(lockedUntil, showModal) {
+      locked = true;
+      clearErrors();
+      boxes.forEach((box) => { box.disabled = true; });
+      verifyBtn.disabled = true;
+      resendBtn.disabled = true;
+      timerActive.hidden = true;
+      timerExpired.hidden = true;
+      resendBig.hidden = true;
+      timerLocked.hidden = false;
+
+      function tickLock() {
+        const left = Math.max(0, Math.ceil((lockedUntil - Date.now()) / 1000));
+        const mins = String(Math.floor(left / 60)).padStart(2, "0");
+        const secs = String(left % 60).padStart(2, "0");
+        lockCountdown.textContent = `${mins}:${secs}`;
+        if (left <= 0) releaseLock();
+      }
+
+      clearInterval(lockTimerId);
+      lockTimerId = setInterval(tickLock, 1000);
+      tickLock();
+
+      if (showModal && locked) openLockModal(lockedUntil);
+    }
+
+    function releaseLock() {
+      clearInterval(lockTimerId);
+      locked = false;
+      writeAttempts({ fails: 0, lockedUntil: 0 });
+      timerLocked.hidden = true;
+      resendBtn.disabled = false;
+      boxes.forEach((box) => { box.value = ""; });
+      startTimer();
+      boxes[0].focus();
+    }
+
+    /* Called each time the code is wrong. Returns true when this attempt triggers the lockout. */
+    function recordWrongAttempt() {
+      const state = readAttempts();
+      if (state.lockedUntil > Date.now()) return true;
+
+      state.fails = (state.fails || 0) + 1;
+
+      if (state.fails >= MAX_WRONG_ATTEMPTS) {
+        state.lockedUntil = Date.now() + WRONG_LOCK_MINUTES * 60 * 1000;
+        writeAttempts(state);
+        applyLock(state.lockedUntil, true);
+        return true;
+      }
+
+      writeAttempts(state);
+      return false;
+    }
+
+    /* Still locked from an earlier visit */
+    const savedAttempts = readAttempts();
+    if (savedAttempts.lockedUntil > Date.now()) {
+      applyLock(savedAttempts.lockedUntil, false);
+    } else if (savedAttempts.lockedUntil) {
+      writeAttempts({ fails: 0, lockedUntil: 0 });
+    }
+
+    /* ===== Edit phone number ===== */
+    const verifyView = document.getElementById("verifyView");
+    const editView = document.getElementById("editView");
+    const editForm = document.getElementById("editForm");
+    const editInput = document.getElementById("editInput");
+    const editError = document.getElementById("editError");
+    const editSubmit = document.getElementById("editSubmit");
+    const countryCode = document.getElementById("countryCode");
+    const EDIT_KEY = "signupPhone";
+
+    /* The number box holds the national number only: 10 digits, no leading 0 */
+    function nationalDigits(raw) {
+      let digits = raw.replace(/\D/g, "");
+      if (digits.startsWith("234") && digits.length > 10) digits = digits.slice(3);
+      if (digits.startsWith("0")) digits = digits.slice(1);
+      return digits.slice(0, 10);
+    }
+
+    function formatNational(digits) {
+      return [digits.slice(0, 3), digits.slice(3, 6), digits.slice(6)].filter(Boolean).join(" ");
+    }
+
+    function isValidValue() {
+      return nationalDigits(editInput.value).length === 10;
+    }
+
+    function syncEditButton() {
+      editSubmit.disabled = !isValidValue();
+    }
+
+    function showEditError() {
+      editInput.classList.add("has-error");
+      editError.textContent = `Enter a complete phone number for ${countryCode.value}.`;
+    }
+
+    function clearEditError() {
+      editInput.classList.remove("has-error");
+      editError.textContent = "";
+    }
+
+    function openEdit() {
+      let saved = "";
+      try {
+        saved = sessionStorage.getItem(EDIT_KEY) || "";
+      } catch (err) {
+        /* storage blocked, start empty */
+      }
+      editInput.value = formatNational(nationalDigits(saved));
+      clearEditError();
+      syncEditButton();
+      verifyView.hidden = true;
+      editView.hidden = false;
+      editInput.focus();
+      editInput.select();
+    }
+
+    function closeEdit() {
+      editView.hidden = true;
+      verifyView.hidden = false;
+    }
+
+    editContact.addEventListener("click", (e) => {
+      e.preventDefault();
+      openEdit();
+    });
+
+    document.getElementById("backToVerify").addEventListener("click", closeEdit);
+
+    /* While the number is incomplete, Send new code stays grey. The red message appears when the
+       user leaves the box or presses Enter, and it clears as soon as the number is complete. */
+    editInput.addEventListener("input", () => {
+      editInput.value = formatNational(nationalDigits(editInput.value));
+      syncEditButton();
+      if (isValidValue()) clearEditError();
+    });
+
+    editInput.addEventListener("blur", () => {
+      if (!isValidValue()) showEditError();
+    });
+
+    editInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !isValidValue()) {
+        e.preventDefault();
+        showEditError();
+      }
+    });
+
+    countryCode.addEventListener("change", () => {
+      if (editError.textContent) showEditError();
+    });
+
+    editForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      if (!isValidValue()) {
+        showEditError();
+        return;
+      }
+
+      const fullNumber = countryCode.value + nationalDigits(editInput.value);
+
+      try {
+        sessionStorage.setItem(EDIT_KEY, fullNumber);
+      } catch (err) {
+        /* storage blocked, carry on */
+      }
+
+      document.getElementById("phoneText").textContent = formatPhone(fullNumber) || fullNumber;
+
+      /* Placeholder: a real backend must update the account and send the new code.
+         If sending fails again, call showDeliveryFailure(). */
+      closeEdit();
+      handleResend();
+    });
+
+    /* Both codes are confirmed: the card swaps to the success message with a button to profile setup */
+    function showVerified() {
+      clearInterval(timerId);
+      verifyView.hidden = true;
+      editView.hidden = true;
+      document.getElementById("verifiedView").hidden = false;
+      document.getElementById("otpCard").classList.add("is-verified");
+      document.getElementById("continueSetup").focus();
+    }
+
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Your Account - NYSC Connect</title>
+<link rel="stylesheet" href="signup.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+        <span class="logo-text"><strong>NYSC</strong> Connect</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link">Find Accommodation</a>
+        <a href="community.html" class="nav-link">Community</a>
+        <a href="community.html" class="nav-link">Explore</a>
+        <a href="landlord.html" class="nav-link">Landlord</a>
+        <a href="index.html" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="link-login">Log In</a>
+        <a href="signup.html" class="btn btn-primary">Get Started</a>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SIGNUP SPLIT SECTION ===== -->
+  <section class="signup-split">
+
+    <!-- Left panel -->
+    <div class="signup-panel">
+      <div class="signup-panel-inner">
+        <h1>Join NYSC Connect Today</h1>
+        <p class="signup-intro">Create your profile to unlock verified housing, local community chats, and custom deployment guides.</p>
+
+        <ul class="benefits">
+          <li class="benefit">
+            <span class="benefit-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Zero Agent Fees</h3>
+              <p>Connect directly with verified landlords.</p>
+            </div>
+          </li>
+          <li class="benefit">
+            <span class="benefit-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <div>
+              <h3>LGA Peer Support</h3>
+              <p>Instant access to your CDS &amp; deployment peers.</p>
+            </div>
+          </li>
+        </ul>
+
+        <p class="trusted">Trusted by over 12,000 corps members.</p>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="signup-form-panel">
+      <div class="signup-form-wrap">
+        <p class="step-label">STEP 1 OF 2</p>
+        <h2>Create Your Account</h2>
+        <p class="login-line">Already have an account? <a href="login.html" class="link-accent">Log in</a></p>
+
+        <form class="signup-form" id="signupForm" novalidate>
+          <div class="form-two">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" placeholder="Sarah David" autocomplete="name" required>
+              <span class="error-text">Please enter your full name.</span>
+            </div>
+            <div class="form-group">
+              <label for="callup">Call-Up Number</label>
+              <input type="text" id="callup" name="callup" placeholder="NYSC/2025/123456" required>
+              <span class="error-text">Please enter your call-up number.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="sarah@email.com" autocomplete="email" required>
+            <span class="error-text">Please enter a valid email address.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="08134456489" autocomplete="tel" required>
+            <span class="error-text">Please enter a valid phone number.</span>
+          </div>
+
+          <div class="form-two">
+            <div class="form-group">
+              <label for="password">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="new-password" required>
+                <button type="button" class="password-toggle" data-target="password" aria-label="Show password"></button>
+              </div>
+              <span class="error-text">Use at least 8 characters.</span>
+            </div>
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <div class="password-wrap">
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" autocomplete="new-password" required>
+                <button type="button" class="password-toggle" data-target="confirmPassword" aria-label="Show password"></button>
+              </div>
+              <span class="error-text">Passwords do not match.</span>
+            </div>
+          </div>
+
+          <div class="form-group" id="termsGroup">
+            <label class="terms-label">
+              <input type="checkbox" id="terms" name="terms">
+              <span>I agree to the <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a></span>
+            </label>
+            <span class="error-text">Please accept the Terms and Privacy Policy to continue.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Continue</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-footer">
+          <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+          <span class="logo-text"><strong>NYSC</strong> Connect</span>
+        </a>
+        <p>Helping corps members find home, community and confidence throughout their service year.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>PRODUCT</h4>
+        <a href="index.html">Find Accommodation</a>
+        <a href="community.html">Community</a>
+        <a href="community.html">Explore Your Area</a>
+        <a href="index.html">NYSC Guide</a>
+        <a href="landlord.html">For Landlords</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <a href="index.html">About Us</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>SUPPORT</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer-col footer-connect">
+        <h4>CONNECT</h4>
+        <a href="#" class="btn btn-footer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2"/>
+            <line x1="11" y1="18" x2="13" y2="18"/>
+          </svg>
+          Download App
+        </a>
+        <a href="landlord.html" class="btn btn-footer">🤝 For Landlords</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 NYSC Connect. All rights reserved.</p>
+      <p>Made with ♥ for Nigerian Corps Members</p>
+    </div>
+  </footer>
+
+  <!-- ===== ACCOUNT EXISTS MODAL ===== -->
+  <div class="modal-overlay" id="existsModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="existsTitle" aria-describedby="existsText">
+      <button type="button" class="modal-close" id="existsClose" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+          <polyline points="16 11 18 13 22 9"/>
+        </svg>
+      </div>
+
+      <h3 id="existsTitle">Account already exists</h3>
+      <p id="existsText">this phone number is already registered, please log in</p>
+      <a href="login.html" class="btn btn-primary btn-block" id="existsLogin">Log in</a>
+    </div>
+  </div>
+
+  <script>
+    /* ===== Mobile nav ===== */
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      navToggle.classList.toggle("is-open", isOpen);
+      navToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    mainNav.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("is-open");
+        navToggle.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* ===== Show / hide password (both fields) ===== */
+    const eyeIcon = `
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>`;
+
+    const eyeOffIcon = `
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+        <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+        <line x1="1" y1="1" x2="23" y2="23"/>
+      </svg>`;
+
+    document.querySelectorAll(".password-toggle").forEach((btn) => {
+      btn.innerHTML = eyeIcon;
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        btn.innerHTML = isHidden ? eyeOffIcon : eyeIcon;
+        btn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+      });
+    });
+
+    /* ===== Form validation ===== */
+    const form = document.getElementById("signupForm");
+
+    const fullName = document.getElementById("fullName");
+    const callup = document.getElementById("callup");
+    const email = document.getElementById("email");
+    const phone = document.getElementById("phone");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const terms = document.getElementById("terms");
+
+    function setError(field, hasError) {
+      const group = field.closest(".form-group");
+      group.classList.toggle("has-error", hasError);
+      return !hasError;
+    }
+
+    function validate() {
+      const checks = [
+        setError(fullName, fullName.value.trim().length < 2),
+        setError(callup, callup.value.trim().length < 5),
+        setError(email, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())),
+        setError(phone, !/^(\+?234|0)\d{10}$/.test(phone.value.replace(/[\s-]/g, ""))),
+        setError(password, password.value.length < 8),
+        setError(confirmPassword, confirmPassword.value !== password.value || confirmPassword.value === ""),
+        setError(terms, !terms.checked)
+      ];
+      return checks.every(Boolean);
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (validate()) {
+        /* Placeholder: ask the backend here whether this phone number or email is already
+           registered. If it is, call showAccountExists("phone") or showAccountExists("email")
+           and return, so the user does not move on to the OTP page. */
+        sessionStorage.setItem("signupEmail", email.value.trim());
+        try {
+          localStorage.setItem("nyscUserName", fullName.value.trim());
+        } catch (err) {
+          /* storage blocked, carry on */
+        }
+        sessionStorage.setItem("signupPhone", phone.value.trim());
+        window.location.href = "otp.html";
+      }
+    });
+
+    /* Clear an error as soon as the user fixes the field */
+    [fullName, callup, email, phone, password, confirmPassword].forEach((field) => {
+      field.addEventListener("input", () => {
+        field.closest(".form-group").classList.remove("has-error");
+      });
+    });
+    terms.addEventListener("change", () => {
+      terms.closest(".form-group").classList.remove("has-error");
+    });
+
+    /* ===== Account already exists modal ===== */
+    const existsModal = document.getElementById("existsModal");
+    const existsText = document.getElementById("existsText");
+    const existsClose = document.getElementById("existsClose");
+    const existsLogin = document.getElementById("existsLogin");
+    let lastFocused = null;
+
+    function showAccountExists(field) {
+      existsText.textContent = field === "email"
+        ? "this email address is already registered, please log in"
+        : "this phone number is already registered, please log in";
+      lastFocused = document.activeElement;
+      existsModal.classList.add("is-open");
+      existsModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      existsLogin.focus();
+    }
+
+    function closeAccountExists() {
+      existsModal.classList.remove("is-open");
+      existsModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastFocused) lastFocused.focus();
+    }
+
+    existsClose.addEventListener("click", closeAccountExists);
+
+    existsModal.addEventListener("click", (e) => {
+      if (e.target === existsModal) closeAccountExists();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && existsModal.classList.contains("is-open")) {
+        closeAccountExists();
+      }
+    });
+  </script>
+</body>
+</html>

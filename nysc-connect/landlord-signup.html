@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a landlord account on NYSC Connect to list accommodation for corps members.">
+  <title>Create Landlord Account | NYSC Connect</title>
+  <link rel="stylesheet" href="landlord.css">
+  <link rel="stylesheet" href="landlord-signup.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body class="landlord-signup-page">
+  <header class="signup-header">
+    <a class="signup-brand nysc-brand-inline" href="landlord.html"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC Connect</span></a>
+    <nav class="signup-nav" aria-label="Main navigation">
+      <a href="landlord.html">Home</a>
+      <a href="index.html">About</a>
+      <a href="#page-footer">Contact</a>
+    </nav>
+    <nav class="signup-header-actions" aria-label="Account navigation">
+      <a class="signup-login" href="landlord-login.html">Login</a>
+      <a href="landlord-signup.html" class="signup-create" aria-current="page">Create Account</a>
+    </nav>
+  </header>
+
+  <main class="registration-layout" id="main-content">
+    <section class="registration-image-side" aria-label="Welcome to NYSC Connect landlords">
+      <!-- Temporary online photograph. Replace this src directly with your own hosted photograph. -->
+      <img class="registration-photo" src="https://i.postimg.cc/BbtZ8LLP/Image.png" alt="Property representative handing the keys to a new resident" fetchpriority="high">
+      <div class="photo-scrim"></div>
+      <div class="image-badges">
+        <div class="image-badge"><span class="icon-shield" aria-hidden="true">✿</span> NYSC Verified Landlord - Approved by NYSC Connect</div>
+        <div class="image-badge"><span aria-hidden="true">▦</span> 12,450+ Verified Listings</div>
+      </div>
+      <div class="image-bottom">
+        <h1>Join the Trusted Housing Network</h1>
+        <p>Register your verified property and connect with thousands of NYSC corps members searching for safe accommodation across Nigeria.</p>
+        <ul>
+          <li><span aria-hidden="true">✓</span> Verified Platform</li>
+          <li><span aria-hidden="true">✓</span> Secure Property Verification</li>
+          <li><span aria-hidden="true">✓</span> Trusted Community</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="signup-content-area">
+      <section class="signup-form-card" aria-labelledby="signup-heading">
+        <a class="back-home" href="landlord.html"><span aria-hidden="true">←</span> Back to Home</a>
+        <h2 id="signup-heading">Create Your Landlord Account</h2>
+        <h3>Join NYSC Connect</h3>
+        <p class="signup-intro">Fill in your details to start listing your properties for verified corps members.</p>
+
+        <form id="landlordSignupForm" novalidate autocomplete="on">
+          <div class="signup-field">
+            <label for="landlordFullName">Full Name</label>
+            <div class="signup-input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.4 3.2-7 7.5-7s7.5 2.6 7.5 7"/></svg>
+              <input id="landlordFullName" name="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required maxlength="100">
+            </div>
+            <span class="signup-field-error" id="nameError" aria-live="polite"></span>
+          </div>
+          <div class="signup-field">
+            <label for="landlordEmail">Email Address</label>
+            <div class="signup-input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+              <input id="landlordEmail" name="email" type="email" placeholder="Enter email address" autocomplete="email" required maxlength="160">
+            </div>
+            <span class="signup-field-error" id="emailError" aria-live="polite"></span>
+          </div>
+          <div class="signup-field">
+            <label for="landlordPhone">Phone Number</label>
+            <div class="signup-input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h4l2 5-2 2c1.2 2.4 2.7 3.9 5 5l2-2 4 2v4c0 1-1 2-2 2-9.7 0-17-7.3-17-17 0-1.1 1-2 2-2h2"/></svg>
+              <input id="landlordPhone" name="phone" type="tel" inputmode="tel" placeholder="Enter phone number" autocomplete="tel" required maxlength="20">
+            </div>
+            <span class="signup-field-error" id="phoneError" aria-live="polite"></span>
+          </div>
+          <div class="signup-field">
+            <label for="landlordPassword">Password</label>
+            <div class="signup-input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <input id="landlordPassword" name="new-password" type="password" placeholder="Create Password" autocomplete="new-password" required>
+              <button type="button" class="password-toggle" data-password-target="landlordPassword" aria-label="Show password" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="signup-field-error" id="passwordError" aria-live="polite"></span>
+          </div>
+          <div class="password-requirements" aria-label="Password requirements">
+            <p>PASSWORD REQUIREMENTS</p>
+            <ul>
+              <li id="passLength"><span class="requirement-icon" aria-hidden="true">✓</span> At least 8 characters</li>
+              <li id="passCase"><span class="requirement-icon" aria-hidden="true">✓</span> Upper &amp; lowercase letters</li>
+              <li id="passNumber"><span class="requirement-icon" aria-hidden="true">✓</span> At least one number (0-9)</li>
+              <li id="passSpecial"><span class="requirement-icon" aria-hidden="true">✓</span> One special (!@#$%^&amp;*)</li>
+            </ul>
+          </div>
+          <div class="signup-field">
+            <label for="landlordConfirm">Confirm Password</label>
+            <div class="signup-input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v4h-4M4 17v-4h4"/><path d="M5 10a7 7 0 0 1 12-4l3 5M4 13l3 5a7 7 0 0 0 12-4"/></svg>
+              <input id="landlordConfirm" name="confirmPassword" type="password" placeholder="Confirm Password" autocomplete="new-password" required>
+              <button type="button" class="password-toggle" data-password-target="landlordConfirm" aria-label="Show confirmed password" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="signup-field-error" id="confirmError" aria-live="polite"></span>
+          </div>
+          <label class="terms-check" for="agreeTerms">
+            <input id="agreeTerms" type="checkbox" required>
+            <span>I agree to the <a href="#" data-policy="terms">Terms &amp; Conditions</a> and <a href="#" data-policy="privacy">Privacy policy</a></span>
+          </label>
+          <span class="signup-field-error terms-error" id="termsError" aria-live="polite"></span>
+          <p class="signup-submit-result" id="signupResult" role="status" aria-live="polite" hidden></p>
+          <button type="submit" class="submit-landlord-signup">Create Account</button>
+        </form>
+      </section>
+
+      <aside class="why-join-card" id="why-join" aria-label="Why join NYSC Connect">
+        <h2>Why Join<br><span>ⓘ NYSC Connect?</span></h2>
+        <ul>
+          <li><span aria-hidden="true">✓</span> Verified tenants</li>
+          <li><span aria-hidden="true">✓</span> Easy property management</li>
+          <li><span aria-hidden="true">✓</span> Secure communication</li>
+          <li><span aria-hidden="true">✓</span> National visibility</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <section class="signup-info-footer" id="page-footer" aria-label="Landlord portal footer">
+    <div>
+      <a class="signup-info-brand nysc-brand-inline" href="landlord.html"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC Connect</span></a>
+      <span>© 2026 NYSC Connect. All rights reserved.</span>
+    </div>
+    <nav aria-label="Legal and help links">
+      <a href="#" data-policy="privacy">Privacy Policy</a>
+      <a href="#" data-policy="terms">Terms of Service</a>
+      <a href="index.html">Help Center</a>
+      <a href="index.html">Accessibility</a>
+    </nav>
+  </section>
+
+  <!-- Full NYSC Connect footer, as shown below the landlord portal's small footer. -->
+  <footer class="landlord-site-footer" aria-label="NYSC Connect site footer">
+    <div class="landlord-site-footer-inner">
+      <div class="landlord-footer-brand">
+        <a href="index.html" class="landlord-footer-logo">
+          <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect logo" width="26" height="30">
+          <span><strong>NYSC</strong> Connect</span>
+        </a>
+        <p>Helping corps members find home,<br>community and confidence throughout<br>their service year.</p>
+      </div>
+
+      <div class="landlord-footer-column">
+        <h2>PRODUCT</h2>
+        <a href="index.html">Find Accommodation</a>
+        <a href="community.html">Community</a>
+        <a href="community.html">Explore Your Area</a>
+        <a href="landlord.html">For Landlords</a>
+      </div>
+
+      <div class="landlord-footer-column">
+        <h2>COMPANY</h2>
+        <a href="index.html">About Us</a>
+      </div>
+
+      <div class="landlord-footer-column">
+        <h2>SUPPORT</h2>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="landlord-footer-column landlord-footer-connect">
+        <h2>CONNECT</h2>
+        <a href="#" class="landlord-footer-button">
+          <svg width="13" height="15" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+          Download App
+        </a>
+        <a href="landlord.html" class="landlord-footer-button"><span aria-hidden="true">🤝</span> For Landlords</a>
+      </div>
+    </div>
+    <div class="landlord-site-footer-bottom">
+      <span>© 2026 NYSC Connect. All rights reserved.</span>
+      <span>Made with ♥ for Nigerian Corps Members</span>
+    </div>
+  </footer>
+
+  <dialog class="signup-info-dialog" id="signupInfoDialog" aria-labelledby="signupDialogHeading">
+    <h2 id="signupDialogHeading">Landlord portal</h2>
+    <p id="signupDialogMessage"></p>
+    <button type="button" id="signupDialogClose">Got it</button>
+  </dialog>
+  <script src="landlord-signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* Landlord analytics page, built on the existing landlord dashboard visual language. */
+:root { --ana-forest: #006342; --ana-main-bg: #f6f7fc; --ana-ink: #212c3d; --ana-soft-line: #e1e7ef; }
+.ana-sprites {position:absolute;width:0;height:0;overflow:hidden}
+.ana-app {grid-template-columns:260px minmax(0,1fr);background:var(--ana-main-bg);color:var(--ana-ink)}
+.ana-sidebar {padding:27px 18px 20px;background:#f9fafc;border-right:1px solid #e6eaf0}
+.ana-sidebar .ld-brand {font-size:36px;line-height:1.14;margin-bottom:45px;padding-left:14px}
+.ana-sidebar .ld-side-nav {gap:9px}
+.ana-sidebar .ld-nav-link {font-size:17px;min-height:52px;font-weight:500;padding:12px 16px;border-radius:13px;gap:16px}
+.ana-sidebar .ld-nav-link svg {height:23px;width:23px;flex-basis:23px}
+.ana-sidebar .ana-dashboard-link {background:#217c5d;color:white}
+.ana-sidebar .ana-dashboard-link:hover {background:#167250}
+.ana-sidebar .ana-current {background:#f3f5fa;box-shadow:inset 0 -1px 0 #e4e8ed;font-weight:600}
+.ana-sidebar .ana-current:hover {background:#e9f0ed}
+.ana-sidebar .ld-logout {border-radius:0;margin-top:auto;min-height:65px}
+.ana-main {background:var(--ana-main-bg)}
+.ana-header {display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:30px 38px 24px;border-bottom:1px solid #e2e7ec;min-height:174px}
+.ana-heading {min-width:0;max-width:625px}
+.ana-back {display:inline-flex;align-items:center;gap:5px;font-size:16px;font-weight:600;margin-bottom:11px;color:#283646}
+.ana-back svg {width:17px;height:17px}
+.ana-back:hover {color:var(--ana-forest)}
+.ana-heading h1 {font-size:23px;line-height:1.25;margin:0 0 5px;letter-spacing:-.6px}
+.ana-heading p {font-size:18px;line-height:1.5;margin:0;color:#374252}
+.ana-header-tools {display:flex;flex-direction:column;gap:12px;min-width:0;align-items:flex-end}
+.ana-controls {display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.ana-range-wrap {position:relative;display:flex;align-items:center;gap:8px;min-height:45px;background:#f7f8fc;border:1px solid var(--ana-soft-line);border-radius:12px;padding:0 10px 0 13px;box-shadow:0 2px 3px #1b2c4704}
+.ana-range-wrap>svg {width:18px;height:18px;flex:none}
+.ana-range-wrap select {border:0;min-width:125px;background:transparent;padding:10px 8px 10px 1px;appearance:none;color:#243348;font-size:15px;cursor:pointer;outline:none}
+.ana-range-wrap .ana-chevron {height:15px;width:15px;pointer-events:none}
+.ana-export {display:flex;align-items:center;justify-content:center;gap:10px;min-height:45px;background:#f7f8fc;border:1px solid var(--ana-soft-line);border-radius:12px;padding:0 16px;font-size:16px;font-weight:600;color:#2c3749}
+.ana-export:hover,.ana-range-wrap:hover {border-color:#a6b5c6}
+.ana-export svg {height:17px;width:17px}
+.ana-icon-button {background:transparent;border:0;display:grid;place-items:center;width:40px;height:45px;color:#283648}
+.ana-icon-button svg {height:23px;width:23px}
+.ana-account {align-self:flex-start;display:flex;align-items:center;gap:10px;margin-left:5px}
+.ana-account-avatar {display:grid;place-items:center;border:2px solid #9cbeff;color:#263649;height:45px;width:45px;background:#f4f7fe;border-radius:50%;font-size:20px;font-weight:700}
+.ana-account strong {display:block;font-size:18px;line-height:1.25}
+.ana-account span:not(.ana-account-avatar) {font-size:13px;color:#4b5667}
+.ana-content {max-width:1450px;margin:0 auto;padding:38px 38px 72px}
+.ana-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:35px}
+.ana-metric {min-width:0;min-height:174px;background:transparent;border:1px solid #edf0f5;border-radius:20px;padding:24px 20px 20px;display:flex;flex-direction:column}
+.ana-metric-head {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:17px;color:#2e3948}
+.ana-metric-head svg {height:23px;width:23px;flex:none}
+.ana-metric-number {font-size:32px;line-height:1.13;margin:15px 0 0;letter-spacing:-1px;color:#222d3c}
+.ana-metric-note {margin:auto 0 0;padding-top:17px;font-size:13px;line-height:1.4;color:#586574}
+.ana-detail-grid {display:grid;grid-template-columns:minmax(0,1.9fr) minmax(295px,.9fr);gap:24px;align-items:start}
+.ana-panel {border:1px solid #e9ecf2;border-radius:21px;background:#f7f8fd;min-width:0;padding:27px 27px 30px}
+.ana-panel h2 {font-size:21px;line-height:1.25;margin:0;color:#263144}
+.ana-panel p {color:#344154;font-size:18px;line-height:1.5;margin:8px 0 0}
+.ana-views-heading {display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:108px}
+.ana-views-heading>div:first-child{max-width:300px}
+.ana-peak {font-size:14px;line-height:1.4;font-weight:600;color:#314456;text-align:right;max-width:190px}
+.ana-chart-grid {position:relative;height:215px;margin-top:8px;border-bottom:1px solid #62707d}
+.ana-dashline {position:absolute;left:0;right:0;border-top:1px dashed #8b99aa;pointer-events:none;opacity:.7}
+.ana-dash-1 {top:18%}.ana-dash-2 {top:49%}.ana-dash-3 {top:78%}
+.ana-bars {position:relative;z-index:1;height:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:20px;padding:0 18px}
+.ana-bar {background:var(--ana-forest);border-radius:4px 4px 0 0;min-height:4px;width:min(42px,100%);margin:0 auto;transition:height .2s}
+.ana-bar:nth-child(6){background:#218360}
+.ana-bar.is-empty {height:4px!important;background:#c6d5d0}
+.ana-day-labels {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:20px;padding:12px 18px 0}
+.ana-day {text-align:center;color:#263448}
+.ana-day b {font-size:16px;font-weight:600;display:block}
+.ana-day span {display:block;font-size:13px;margin-top:12px;color:#4e5b6b}
+.ana-occupancy-panel {min-height:461px}
+.ana-occupancy-panel>p {font-size:17px;color:#4c5a6b}
+.ana-donut {width:193px;height:193px;display:grid;place-items:center;border-radius:50%;margin:31px auto 29px;background:conic-gradient(var(--ana-forest) var(--ana-occupied, 0%),#263142 0);transition:background .2s}
+.ana-donut-inner {background:var(--ana-main-bg);border-radius:50%;width:146px;height:146px;display:flex;justify-content:center;align-items:center;flex-direction:column}
+.ana-donut-inner strong {font-size:27px;line-height:1.1}.ana-donut-inner span{font-size:15px;color:#334154}
+.ana-occupancy-details {display:grid;gap:19px}
+.ana-occupancy-details>div {display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid #e4e9f0;padding-bottom:14px;font-size:16px}
+.ana-occupancy-details strong {white-space:nowrap}
+.ana-export-status {min-height:22px;margin:12px 0 0;color:#257653;font-size:13px}
+.ana-dialog {width:min(90vw,420px);padding:24px;border:0;border-radius:16px;box-shadow:0 22px 55px #1f2b4233;color:#263144}
+.ana-dialog::backdrop {background:#192c3c63;backdrop-filter:blur(3px)}
+.ana-dialog-title {display:flex;justify-content:space-between;gap:12px;align-items:center}
+.ana-dialog h2 {font-size:19px;margin:0}.ana-dialog p {line-height:1.6;color:#495766;font-size:14px}
+.ana-dialog-title button {border:0;background:#f0f2f6;border-radius:50%;height:30px;width:30px;font-size:22px;color:#36414e}
+.ana-dialog #anaDialogOkay {min-width:105px;border:0;border-radius:8px;background:#217c5d;padding:9px 16px;color:white;margin-top:15px}
+@media(max-width:1280px){.ana-app{grid-template-columns:225px minmax(0,1fr)}.ana-sidebar .ld-brand{font-size:31px}.ana-sidebar .ld-nav-link{font-size:15px}.ana-header{padding:25px}.ana-content{padding:26px}.ana-metrics{gap:12px}.ana-metric{padding:18px 14px}.ana-detail-grid{grid-template-columns:minmax(0,1.65fr) minmax(260px,.9fr);gap:14px}.ana-bars,.ana-day-labels{gap:12px}}
+@media(max-width:1010px){.ana-header{flex-wrap:wrap}.ana-header-tools{flex-direction:row;justify-content:space-between;width:100%;align-items:center}.ana-detail-grid{grid-template-columns:1fr}.ana-occupancy-panel{min-height:0}.ana-occupancy-details{max-width:450px;margin:auto}.ana-metric-head{font-size:15px}.ana-panel{padding:22px}}
+@media(max-width:760px){.ana-app{grid-template-columns:minmax(0,1fr)}.ana-sidebar{padding:12px}.ana-sidebar .ld-brand{font-size:21px;margin-bottom:14px;padding-left:4px}.ana-sidebar .ld-side-nav{gap:5px}.ana-sidebar .ld-nav-link{font-size:12px;min-height:40px;padding:8px 11px}.ana-sidebar .ld-nav-link svg{width:17px;height:17px;flex-basis:17px}.ana-sidebar .ld-logout{display:none}.ana-header{padding:20px 17px}.ana-heading h1{font-size:22px}.ana-heading p{font-size:15px}.ana-header-tools{align-items:flex-start;flex-wrap:wrap}.ana-controls{gap:7px;justify-content:flex-start;flex-wrap:wrap}.ana-range-wrap{min-height:40px;padding:0 8px}.ana-range-wrap select{min-width:115px;font-size:13px}.ana-export{min-height:40px;font-size:13px;padding:0 11px}.ana-icon-button{height:40px}.ana-account strong{font-size:15px}.ana-content{padding:20px 14px 40px}.ana-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}.ana-metric{min-height:137px;padding:15px 11px}.ana-metric-head{font-size:13px}.ana-metric-head svg{width:19px;height:19px}.ana-metric-number{font-size:27px;margin-top:8px}.ana-metric-note{font-size:11px;padding-top:10px}.ana-panel{padding:17px}.ana-panel h2{font-size:18px}.ana-panel p{font-size:14px}.ana-views-heading{min-height:104px}.ana-peak{font-size:11px;max-width:95px}.ana-chart-grid{height:170px}.ana-bars,.ana-day-labels{gap:3px;padding-left:0;padding-right:0}.ana-day b{font-size:12px}.ana-day span{font-size:10px;margin-top:7px}.ana-donut{width:172px;height:172px}.ana-donut-inner{width:129px;height:129px}.ana-occupancy-details>div{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.ana-bar,.ana-donut{transition:none}}
+/* A landlord with no recorded units should see an empty ring, not a false 100% value. */
+.ana-donut.ana-no-units{background:#dfe5eb}
+
+.ana-account [data-landlord-verification]{display:inline-flex;gap:5px;align-items:center;color:#65736b;font-size:12px}
+.ana-account [data-landlord-verification].is-verified{color:#08764c}
+.ana-account [data-landlord-verification].is-declined{color:#b13838}
+.ana-account [data-verification-icon]{width:14px;height:14px}
+.ana-account [data-verification-icon][hidden]{display:none!important}

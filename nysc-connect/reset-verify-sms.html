@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check Your SMS - NYSC Connect</title>
+<link rel="stylesheet" href="reset-verify.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+        <span class="logo-text"><strong>NYSC</strong> Connect</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link">Find Accommodation</a>
+        <a href="community.html" class="nav-link">Community</a>
+        <a href="community.html" class="nav-link">Explore</a>
+        <a href="landlord.html" class="nav-link">Landlord</a>
+        <a href="index.html" class="nav-link">About</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="link-login">Log In</a>
+        <a href="signup.html" class="btn btn-primary">Get Started</a>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CHECK EMAIL SPLIT SECTION ===== -->
+  <section class="forgot-split">
+
+    <!-- Left: message -->
+    <div class="forgot-form-panel">
+      <div class="forgot-form-wrap">
+        <div class="mail-badge" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span class="mail-check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </span>
+        </div>
+
+        <h1 id="pageTitle">Check Your SMS</h1>
+        <p class="forgot-intro"><span id="sentLine">We've dispatched password recovery instructions to your inbox at:</span> <strong class="sent-to" id="sentTo">your phone number</strong></p>
+
+        <a href="sms:" class="btn btn-primary btn-block open-mail" id="openSms">Open SMS</a>
+
+        <p class="resend-line">Didn't receive the SMS? <button type="button" class="resend-btn" id="resendBtn" disabled>Resend</button>
+          <span class="resend-timer" id="resendTimer">Resend available in 00:45</span>
+        </p>
+        <p class="resend-message" id="resendMessage" role="status"></p>
+
+        <a href="login.html" class="back-login">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+          Back to Log In
+        </a>
+        <p class="wrong-email">Entered wrong Phone Number? <a href="forgot.html" class="link-accent">Change it</a></p>
+      </div>
+    </div>
+
+    <!-- Right: green panel -->
+    <div class="forgot-panel">
+      <div class="forgot-panel-inner">
+        <span class="step-pill">2 OF 3</span>
+
+        <div class="illustration-wrap">
+          <img src="https://i.postimg.cc/QxMJ96QG/2.png" alt="Envelope with a green tick surrounded by padlock shields">
+        </div>
+
+        <h2>Check Your SMS</h2>
+        <p class="forgot-panel-text">Follow the link sent to your verified phone number to proceed with setting your new secure password.</p>
+
+        <p class="panel-foot">NYSC Connect Authorization Security</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-footer">
+          <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect Logo" />
+          <span class="logo-text"><strong>NYSC</strong> Connect</span>
+        </a>
+        <p>Helping corps members find home, community and confidence throughout their service year.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>PRODUCT</h4>
+        <a href="index.html">Find Accommodation</a>
+        <a href="community.html">Community</a>
+        <a href="community.html">Explore Your Area</a>
+        <a href="index.html">NYSC Guide</a>
+        <a href="landlord.html">For Landlords</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <a href="index.html">About Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>SUPPORT</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer-col footer-connect">
+        <h4>CONNECT</h4>
+        <a href="#" class="btn btn-footer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2"/>
+            <line x1="11" y1="18" x2="13" y2="18"/>
+          </svg>
+          Download App
+        </a>
+        <a href="landlord.html" class="btn btn-footer">🤝 For Landlords</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 NYSC Connect. All rights reserved.</p>
+      <p>Made with ♥ for Nigerian Corps Members</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== Mobile nav ===== */
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      navToggle.classList.toggle("is-open", isOpen);
+      navToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    mainNav.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("is-open");
+        navToggle.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* ===== Show the phone number entered on the forgot password page ===== */
+    function formatPhone(raw) {
+      let digits = raw.replace(/\D/g, "");
+      if (digits.startsWith("234")) digits = digits.slice(3);
+      else if (digits.startsWith("0")) digits = digits.slice(1);
+      if (digits.length !== 10) return null;
+      return `+234 ${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
+    }
+
+    try {
+      const saved = sessionStorage.getItem("resetIdentifier");
+      if (saved) {
+        document.getElementById("sentTo").textContent = formatPhone(saved) || saved;
+      }
+    } catch (err) {
+      /* storage blocked, keep the default wording */
+    }
+
+    /* ===== Resend countdown ===== */
+    const RESEND_SECONDS = 45;
+    const resendBtn = document.getElementById("resendBtn");
+    const resendTimer = document.getElementById("resendTimer");
+    const resendMessage = document.getElementById("resendMessage");
+    let remaining = RESEND_SECONDS;
+    let timerId = null;
+
+    function renderTimer() {
+      const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
+      const secs = String(remaining % 60).padStart(2, "0");
+      resendTimer.textContent = `Resend available in ${mins}:${secs}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      remaining = RESEND_SECONDS;
+      resendBtn.disabled = true;
+      resendTimer.style.display = "block";
+      renderTimer();
+      timerId = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(timerId);
+          resendBtn.disabled = false;
+          resendTimer.style.display = "none";
+        } else {
+          renderTimer();
+        }
+      }, 1000);
+    }
+
+    startTimer();
+
+    resendBtn.addEventListener("click", () => {
+      /* Placeholder: a real backend must send a new link here */
+      resendMessage.textContent = "A new link has been sent.";
+      startTimer();
+    });
+  </script>
+</body>
+</html>

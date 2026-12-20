@@ -1,0 +1,168 @@
+/* LANDLORD LANDING PAGE: styling is intentionally scoped to this page. */
+:root { --landlord-green: #218060; --landlord-dark: #171e2f; --landlord-muted: #717984; --landlord-border: #d5dcdb; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--landlord-dark); background: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid #67c6ac; outline-offset: 3px; }
+.landlord-header { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 clamp(20px, 2.2vw, 38px); border-bottom: 1px solid #dedede; background: #fff; }
+.brand { display: inline-flex; align-items: center; gap: 7px; color: #207d5a; text-decoration: none; }
+.brand img { display: block; width: 37px; height: 43px; object-fit: contain; }
+.brand-name { display: flex; flex-direction: column; font-size: 10px; line-height: 1.12; letter-spacing: -.01em; }
+.brand-name strong { font-weight: 800; }
+.brand-name small { font-size: 7px; font-weight: 700; letter-spacing: .08em; }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.action-btn { border: 1px solid var(--landlord-green); padding: 10px 19px; min-height: 38px; border-radius: 6px; font-size: 12px; font-weight: 700; transition: background .2s, box-shadow .2s, transform .2s; }
+.action-btn:hover, .hero-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(20, 75, 52, .12); }
+.action-outline { color: var(--landlord-green); background: #fff; }
+.action-primary { color: #fff; background: var(--landlord-green); }
+main { width: 100%; }
+.landlord-hero { max-width: 1168px; min-height: 710px; margin: 0 auto; padding: 86px 32px 100px; display: grid; grid-template-columns: minmax(320px, 394px) minmax(400px, 550px); align-items: center; justify-content: space-between; gap: clamp(48px, 5.6vw, 87px); }
+.hero-copy { min-width: 0; }
+.portal-badge { display: inline-flex; align-items: center; gap: 7px; width: fit-content; background: #a7f4d5; border-radius: 99px; padding: 6px 11px; color: #18372f; font-size: 10px; font-weight: 750; letter-spacing: .075em; }
+.hero-copy h1 { margin: 20px 0 18px; color: #171e2f; font-size: clamp(30px, 2.85vw, 39px); line-height: 1.12; letter-spacing: -.045em; font-weight: 800; }
+.hero-description { margin: 0; max-width: 375px; color: #717985; font-size: 16px; line-height: 1.42; }
+.hero-actions { display: grid; grid-template-columns: 1.15fr .85fr; gap: 12px; margin-top: 27px; }
+.hero-btn { min-height: 43px; padding: 9px 13px; border-radius: 6px; border: 1.5px solid var(--landlord-green); font-size: 12px; font-weight: 700; white-space: nowrap; transition: background .2s, box-shadow .2s, transform .2s; }
+.hero-btn-primary { color: #fff; background: var(--landlord-green); }
+.hero-btn-outline { background: #fff; color: var(--landlord-green); }
+.trust-list { display: grid; gap: 13px; border-top: 1px solid #dedede; padding: 19px 0 0; margin: 40px 0 0; list-style: none; }
+.trust-list li { display: flex; align-items: center; gap: 9px; font-size: 13px; line-height: 1.4; font-weight: 500; color: #25292e; }
+.trust-list svg { flex-shrink: 0; width: 17px; height: 17px; color: #218060; }
+.hero-media { position: relative; width: 100%; height: 412px; border-radius: 11px; isolation: isolate; background: #e7ece9; border: 3px solid #fff; box-shadow: 0 16px 28px rgba(11, 30, 24, .14); }
+.property-photo { display: block; width: 100%; height: 100%; border-radius: 8px; object-fit: cover; object-position: center; }
+.verified-card, .status-card { position: absolute; display: flex; align-items: center; gap: 11px; background: rgba(255,255,255,.95); border: 1px solid rgba(255,255,255,.5); border-radius: 11px; padding: 13px 15px; box-shadow: 0 4px 19px rgba(26,35,39,.08); }
+.verified-card { top: 16px; left: 16px; }
+.verified-card > span:last-child, .status-card > span:last-child { display: grid; gap: 3px; }
+.verified-card strong, .status-card strong { font-size: 14px; font-weight: 750; line-height: 1.3; white-space: nowrap; }
+.verified-card small, .status-card small { color: #525a5e; font-size: 13px; white-space: nowrap; }
+.verified-icon, .status-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 33px; height: 33px; background: #d9efe9; color: var(--landlord-green); border-radius: 7px; }
+.quick-actions { position: absolute; bottom: 16px; left: 16px; width: 188px; padding: 17px 19px 12px; color: #fff; border-radius: 11px; background: #228361; box-shadow: 0 10px 18px rgba(0,0,0,.13); }
+.quick-actions h2 { margin: 0 0 12px; display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 750; letter-spacing: .055em; white-space: nowrap; }
+.quick-dot { color: #ff515d; font-size: 9px; }
+.quick-actions button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 2px; background: none; border: none; border-bottom: 1px solid rgba(255,255,255,.18); font-size: 12px; text-align: left; color: #f9fffd; }
+.quick-actions button:last-child { border: none; }
+.quick-actions button:hover { color: #c9fbe5; }
+.quick-actions button span:last-child { font-size: 21px; line-height: 13px; }
+.status-card { bottom: 51px; right: 16px; }
+.status-icon { background: #a3f1d1; color: #087b4e; }
+.status-dot { color: #058c56; font-size: 10px; }
+.status-card small { color: #217c5c; }
+.landlord-footer { display: grid; place-items: center; min-height: 64px; margin: 0; border-top: 1px solid #ddd; color: #333; font-size: 11px; }
+/* Action preview exists only until landlord-specific screens are provided. */
+.action-dialog { width: min(90vw, 410px); padding: 26px 28px 28px; border: none; border-radius: 14px; color: var(--landlord-dark); box-shadow: 0 24px 75px rgba(15,23,42,.2); }
+.action-dialog::backdrop { background: rgba(24,39,46,.37); backdrop-filter: blur(4px); }
+.dialog-top { display: flex; align-items: center; justify-content: space-between; }
+.dialog-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #e6f7ef; color: var(--landlord-green); }
+.dialog-close { border: none; background: transparent; font-size: 26px; color: #687176; width: 34px; height: 34px; border-radius: 6px; }
+.dialog-close:hover { background: #f0f4f2; }
+.action-dialog h2 { font-size: 21px; margin: 20px 0 10px; }
+.action-dialog p { color: #69747b; font-size: 14px; line-height: 1.55; margin: 0 0 22px; }
+.dialog-ok { width: 100%; min-height: 43px; border-radius: 7px; border: none; background: var(--landlord-green); color: white; font-size: 14px; font-weight: 650; }
+.dialog-ok:hover { background: #146747; }
+@media (max-width: 1040px) { .landlord-hero { min-height: 640px; grid-template-columns: minmax(280px, .95fr) minmax(390px, 1.1fr); gap: 32px; padding-inline: 26px; } .hero-copy h1 { font-size: 32px; } .hero-media { height: 386px; } .status-card { right: 10px; bottom: 15px; } .status-card strong, .verified-card strong { font-size: 12px; } .status-card small, .verified-card small { font-size: 11px; } .quick-actions { left: 10px; bottom: 10px; } }
+@media (max-width: 770px) { .landlord-hero { padding: 55px 24px 74px; min-height: 0; display: grid; grid-template-columns: 1fr; gap: 48px; justify-items: stretch; } .hero-copy { max-width: 560px; } .hero-copy h1 { font-size: clamp(30px, 6vw, 42px); } .hero-media { max-width: 610px; height: 410px; } .trust-list { max-width: 450px; } }
+@media (max-width: 520px) { .landlord-header { padding: 0 15px; height: 64px; } .brand img { width: 33px; height: 37px; } .action-btn { padding: 8px 10px; min-height: 35px; font-size: 11px; } .header-actions { gap: 8px; } .landlord-hero { padding: 48px 18px 58px; gap: 37px; } .hero-copy h1 { font-size: 32px; } .hero-description { font-size: 15px; } .hero-actions { grid-template-columns: 1fr 1fr; gap: 9px; } .hero-btn { font-size: 11px; white-space: normal; padding: 8px; } .hero-media { height: 360px; } .verified-card { top: 10px; left: 10px; padding: 8px 10px; gap: 6px; } .verified-card strong { font-size: 10px; } .verified-card small { font-size: 9px; } .verified-icon { flex-basis: 26px; height: 26px; } .quick-actions { width: 154px; padding: 12px 13px 8px; } .quick-actions h2 { font-size: 10px; } .quick-actions button { font-size: 10px; padding: 8px 0; } .status-card { right: 8px; bottom: 12px; padding: 9px 10px; gap: 7px; } .status-icon { flex-basis: 25px; height: 25px; } .status-card strong { font-size: 10px; } .status-card small { font-size: 10px; } }
+@media (max-width: 360px) { .status-card { right: 8px; bottom: 160px; } .hero-media { height: 355px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+
+/* Full site footer: deliberately scoped so the landlord header and hero remain unchanged. */
+.landlord-site-footer {
+  width: calc(100% - 40px);
+  max-width: 1040px;
+  margin: 50px auto 0;
+  padding: 32px 54px 22px;
+  background: #111827;
+  color: rgba(255, 255, 255, .74);
+}
+
+.landlord-site-footer a { color: inherit; text-decoration: none; }
+.landlord-site-footer a:hover { color: #fff; }
+.landlord-site-footer-inner {
+  display: grid;
+  grid-template-columns: 2.1fr 1.2fr .85fr 1.2fr 1fr;
+  gap: 25px;
+  align-items: start;
+  padding-bottom: 46px;
+}
+.landlord-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 9px;
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.landlord-footer-logo img { width: 26px; height: 30px; object-fit: contain; }
+.landlord-footer-brand p {
+  margin: 0;
+  color: rgba(255,255,255,.6);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.landlord-footer-column h2 {
+  margin: 5px 0 15px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: rgba(255,255,255,.48);
+}
+.landlord-footer-column > a:not(.landlord-footer-button) {
+  display: block;
+  width: fit-content;
+  margin-bottom: 13px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.landlord-footer-connect { min-width: 0; }
+.landlord-footer-connect .landlord-footer-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 115px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 6px;
+  background: rgba(255,255,255,.09);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.landlord-footer-button:hover { background: rgba(255,255,255,.16); }
+.landlord-site-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: rgba(255,255,255,.38);
+  font-size: 10px;
+  line-height: 1.5;
+}
+@media (max-width: 940px) {
+  .landlord-site-footer { padding: 32px 36px 22px; margin-top: 48px; }
+  .landlord-site-footer-inner { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .landlord-footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 650px) {
+  .landlord-site-footer { width: calc(100% - 28px); padding: 30px 24px 20px; margin-top: 38px; }
+  .landlord-site-footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 22px; padding-bottom: 28px; }
+  .landlord-footer-brand { grid-column: 1 / -1; }
+  .landlord-footer-brand p br { display: none; }
+  .landlord-footer-brand p { max-width: 280px; }
+  .landlord-site-footer-bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+@media (max-width: 350px) {
+  .landlord-site-footer-inner { grid-template-columns: 1fr; }
+  .landlord-footer-brand { grid-column: 1; }
+}
+/* Allow the landlord registration link to match the existing button style. */
+.landlord-header .action-btn[href] { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.landlord-hero .hero-btn[href] { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }

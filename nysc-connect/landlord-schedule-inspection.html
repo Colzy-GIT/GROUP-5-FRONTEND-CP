@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Schedule a property inspection on NYSC Connect">
+  <link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <title>Schedule Property Inspection | NYSC Connect</title>
+  <link rel="stylesheet" href="landlord-schedule-inspection.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+<svg class="si-sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="si-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="si-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></symbol>
+  <symbol id="si-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6 8 7 8-7"/></symbol>
+  <symbol id="si-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.2 8.5-8 11-4.8-2.5-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="si-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2c0-4 3.4-7 8-7s8 3 8 7v2"/></symbol>
+  <symbol id="si-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m10 2-.5 2.1-2.3 1-2-.9-2 3.4 1.6 1.6-.2 2.7-1.6 1.6 2 3.4 2-.8 2.3 1 .5 2.1h4l.5-2.1 2.3-1 2 .8 2-3.4-1.6-1.6.2-2.7 1.6-1.6-2-3.4-2 .9-2.3-1L14 2z"/></symbol>
+  <symbol id="si-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.2c.6-3.5 6-3.1 6 .5 0 2-3 2.6-3 4.5M12 18h.01"/></symbol>
+  <symbol id="si-logout" viewBox="0 0 24 24"><path d="M12 3H4v18h8M16 7l5 5-5 5M21 12H9"/></symbol>
+  <symbol id="si-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-2.5 8.5-2.5 8.5h17S18 14 18 8ZM10 21h4"/></symbol>
+  <symbol id="si-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M3 21h18M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"/></symbol>
+  <symbol id="si-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></symbol>
+  <symbol id="si-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="si-location" viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></symbol>
+  <symbol id="si-badge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
+  <symbol id="si-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="si-magic" viewBox="0 0 24 24"><path d="m12 3 1.3 4.7L18 9l-4.7 1.3L12 15l-1.3-4.7L6 9l4.7-1.3zM19 15v6M16 18h6M5 3v5M2.5 5.5h5"/></symbol>
+  <symbol id="si-back" viewBox="0 0 24 24"><path d="m12 5-7 7 7 7M5 12h15"/></symbol>
+  <symbol id="si-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></symbol>
+  <symbol id="si-chat" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4V4z"/></symbol>
+  <symbol id="si-foot" viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="m11 7-3 6 4 2 2 6M11 7l4 4 4 1M8 13l-5 7M16 8l-2 6"/></symbol>
+</defs></svg>
+<div class="si-app">
+  <aside class="si-sidebar" aria-label="Landlord navigation">
+    <a href="landlord.html" class="si-brand nysc-brand-inline"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC<br>Connect</span></a>
+    <nav class="si-nav" aria-label="Portal pages">
+      <a href="landlord-dashboard.html"><svg><use href="#si-grid"/></svg>Dashboard</a>
+      <a href="landlord-listings.html"><svg><use href="#si-home"/></svg>My Listings</a>
+      <a href="landlord-messages.html" class="is-active" aria-current="page"><svg><use href="#si-mail"/></svg>Messages</a>
+      <a href="landlord-verification-dashboard.html"><svg><use href="#si-shield"/></svg>Verification</a>
+      <a href="landlord-profile-overview.html"><svg><use href="#si-user"/></svg>Profile</a>
+      <button type="button" data-info="Settings"><svg><use href="#si-settings"/></svg>Settings</button>
+      <a href="landlord-support.html"><svg><use href="#si-help"/></svg>Support</a>
+    </nav>
+    <a class="si-logout" href="landlord-login.html"><svg><use href="#si-logout"/></svg>Logout</a>
+  </aside>
+  <div class="si-main">
+    <header class="si-topbar">
+      <nav aria-label="Breadcrumb"><a href="landlord-dashboard.html">Dashboard</a><span>›</span><a href="landlord-messages.html">Messages</a><span>›</span><strong>Schedule Inspection</strong></nav>
+      <div class="si-top-actions"><button type="button" id="siBell" aria-label="Notifications"><svg><use href="#si-bell"/></svg><i></i></button><button type="button" data-info="Support" aria-label="Help"><svg><use href="#si-help"/></svg></button><a href="landlord-profile-overview.html" class="si-profile" aria-label="Landlord profile"><svg><use href="#si-user"/></svg></a></div>
+    </header>
+    <main class="si-content">
+      <div class="si-backrow"><a id="siBack" href="landlord-messages.html" class="si-back"><svg><use href="#si-back"/></svg>Back to Conversation (<span id="siBackName">Emeka Okafor</span>)</a><span class="si-reply-tag" id="siReply" hidden><i></i><span>Responding to request from 10:22 AM</span></span></div>
+      <h1>Schedule Property Inspection</h1>
+      <p class="si-subtitle">Set up an in-person or virtual property walkthrough with <span id="siSubtitleName">Emeka Okafor</span></p>
+      <div id="siEmpty" class="si-empty"><p>No conversation is selected.</p><a href="landlord-messages.html">Back to Messages</a></div>
+      <div class="si-columns" id="siColumns" hidden>
+        <div class="si-left">
+          <section class="si-summary" aria-label="Property and applicant">
+            <div class="si-summary-head"><span class="si-building-icon"><svg><use href="#si-building"/></svg></span><div><div class="si-name-line"><strong id="siPropertyTitle">2-Bedroom Flat in Kubwa</strong><span class="si-ref" id="siPropertyRef">Ref: #KUB-22</span></div><strong class="si-price-small" id="siSmallPrice">₦450,000 / year</strong></div></div>
+            <div class="si-applicant"><svg><use href="#si-badge"/></svg><div><strong>Applicant</strong><span id="siApplicant">Emeka Okafor (Batch A Corps Member)</span></div></div>
+          </section>
+          <form id="siForm" class="si-form">
+            <fieldset class="si-method"><legend>Inspection Method</legend><button type="button" class="si-method-choice" aria-pressed="true"><svg><use href="#si-location"/></svg><span><strong>In-Person Visit</strong><small>Meet at property location</small></span></button></fieldset>
+            <div class="si-fields">
+              <div class="si-field"><label for="siDate">Scheduled Date</label><div class="si-control si-date-control"><svg><use href="#si-calendar"/></svg><input id="siDate" name="inspectionDate" type="date" required aria-label="Scheduled Date" title="Choose an inspection date"></div><p class="si-field-hint" id="siDateHint"><svg><use href="#si-magic"/></svg>Agreed day based on recent conversation</p></div>
+              <div class="si-field"><label for="siTime">Selected Time Slot</label><div class="si-control si-time-control"><svg><use href="#si-clock"/></svg><input id="siTime" name="inspectionTime" type="time" value="14:00" step="60" required aria-label="Selected Time Slot" title="Choose an inspection time"><span class="si-timezone">West Africa Time</span></div><p class="si-field-hint" id="siTimeHint"><svg><use href="#si-check"/></svg>Matched Emeka's proposed time</p></div>
+            </div>
+            <fieldset class="si-slots"><legend>Quick Availability Slots</legend><div class="si-slot-list" role="group" aria-label="Choose an inspection time"><button type="button" data-time="10:00">10:00 AM</button><button type="button" data-time="12:00">12:00 PM</button><button type="button" data-time="14:00" class="is-selected" aria-pressed="true">02:00 PM (Selected)</button><button type="button" data-time="16:00">04:00 PM</button></div></fieldset>
+            <div class="si-field si-field-full"><label for="siAddress">Meeting Point &amp; Arrival Landmark</label><div class="si-control"><svg><use href="#si-location"/></svg><input id="siAddress" name="meetingPoint" type="text" maxlength="250" required value="Plot 142, Cadastral Zone B07, Kubwa (Opposite NYSC Orientation Camp)"></div><p class="si-muted">Precise arrival spot so the corps member easily navigates from the orientation camp route.</p></div>
+            <div class="si-field si-field-full"><div class="si-label-row"><label for="siNotes">Access Instructions &amp; Caretaker Notes</label><span>Optional</span></div><textarea id="siNotes" name="notes" maxlength="1000" rows="4">Gate code 4082 or call estate security on arrival. Caretaker will be on standby to unlock the flat.</textarea></div>
+            <p class="si-error" id="siError" role="alert" hidden></p>
+            <div class="si-actions"><a id="siCancel" href="landlord-messages.html">Cancel</a><button type="submit" id="siConfirm"><svg><use href="#si-calendar"/></svg>Confirm &amp; Send Invitation</button></div>
+          </form>
+        </div>
+        <aside class="si-right" aria-label="Inspection information">
+          <section class="si-property-card"><div class="si-cover"><img id="siCover" alt="Property photograph" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=800&amp;q=80"><span id="siVerifiedLabel" class="si-verified"><svg><use href="#si-badge"/></svg>Verified Listing</span><span id="siPhotoRef" class="si-cover-ref">#KUB-22</span></div><div class="si-property-info"><div class="si-annual-price"><strong id="siPrice">₦450,000</strong><span>/ per annum</span></div><h2 id="siSideTitle">2-Bedroom Flat, Kubwa</h2><p id="siSideLocation"><svg><use href="#si-location"/></svg>Phase 4, Near NYSC Secretariat, Abuja</p><div class="si-feature-grid" id="siFeatureGrid"><div><svg><use href="#si-foot"/></svg>5 min to Road</div><div><svg><use href="#si-shield"/></svg>Gated Security</div></div></div></section>
+          <section class="si-tenant-card"><div class="si-tenant-heading"><strong>PROSPECTIVE<br>TENANT</strong><span id="siTenantVerified" class="si-tenant-verified"><svg><use href="#si-shield"/></svg>Verified</span></div><div class="si-tenant-body"><span class="si-tenant-avatar" id="siTenantAvatar"></span><div><strong id="siTenantName">Emeka Okafor</strong><span id="siTenantBatch">Batch A, 2026</span><small id="siTenantCode">NYSC/ABJ/2024/18294</small></div></div></section>
+          <section class="si-guidelines"><h2><svg><use href="#si-info"/></svg>Landlord Guidelines</h2><div><svg><use href="#si-clock"/></svg><p>Arrive or ensure your designated caretaker is present 10 minutes prior to the confirmed schedule.</p></div><div><svg><use href="#si-chat"/></svg><p id="siGuidelineChat">Inspection confirmation and GPS landmark pin will sync automatically into Emeka's active message thread.</p></div><div><svg><use href="#si-calendar"/></svg><p>Check the corps member's valid State NYSC ID card upon arrival for compliance and safety.</p></div></section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+<dialog class="si-dialog" id="siDialog" aria-labelledby="siDialogTitle"><h2 id="siDialogTitle">Inspection</h2><p id="siDialogMessage"></p><div class="si-dialog-actions"><button id="siDialogClose" type="button">Close</button><a href="landlord-messages.html" id="siDialogBack">Back to Conversation</a></div></dialog>
+<script src="landlord-verification-ui.js"></script>
+<script src="landlord-schedule-inspection.js"></script>
+</body>
+</html>

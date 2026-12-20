@@ -1,0 +1,82 @@
+/* Landlord account recovery. All selectors are scoped to this page. */
+.lf-page {background:#f4f7f4; color:#202c27;}
+.lf-page a {color:inherit;}
+.lf-header {height:76px; display:flex; align-items:center; justify-content:space-between; padding:0 2.15%; border-bottom:1px solid #e4e8e5; background:#fff;}
+.lf-brand img {display:block; width:56px; height:60px; object-fit:contain;}
+.lf-account-links {display:flex; align-items:center; gap:16px;}
+.lf-account-links a {text-decoration:none; display:inline-flex; align-items:center; justify-content:center; min-height:40px; border-radius:7px; padding:9px 18px; font-size:13px; font-weight:700;}
+.lf-top-login {border:1px solid #cbd5e2; color:#263d59 !important; background:#fff;}
+.lf-top-signup {background:#1d7a58; color:#fff !important; border:1px solid #1d7a58;}
+.lf-account-links a:hover {filter:brightness(.95);}
+.lf-hero {display:grid; grid-template-columns: minmax(0, 44%) minmax(0, 56%); min-height:765px;}
+.lf-image-panel {position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; min-height:765px; padding:60px clamp(26px,3.4vw,67px) 46px; color:#fff; background:#10503c;}
+.lf-photo {position:absolute; inset:0; height:100%; width:100%; z-index:-2; object-fit:cover; object-position:center;}
+.lf-image-shade {position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(0,66,46,.68) 0%,rgba(0,72,49,.65) 40%,rgba(0,51,36,.96) 100%);}
+.lf-photo-top {display:flex; flex-wrap:wrap; align-items:center; gap:9px;}
+.lf-pill {display:inline-flex; align-items:center; gap:7px; max-width:310px; min-height:38px; padding:9px 15px; border-radius:100px; background:rgba(255,255,255,.9); color:#056649; font-weight:650; font-size:12px; line-height:1.45;}
+.lf-pill-secondary {color:#42524d;max-width:180px;}
+.lf-pill svg {width:18px; height:18px; flex:0 0 18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+.lf-pill .stroke-light {stroke:#056649;}
+.lf-photo-bottom {max-width:630px;}
+.lf-kicker {display:flex; align-items:center; gap:7px; margin-bottom:12px; color:#c4ebdc; font-size:12px; letter-spacing:.095em;}
+.lf-kicker span {width:8px; height:8px; background:#77e9b4; border-radius:50%;}
+.lf-photo-bottom h1 {color:#fff; font-size:clamp(30px,2.9vw,45px); letter-spacing:-.04em; line-height:1.15; margin:0 0 18px; font-weight:800;}
+.lf-photo-bottom>p {font-size:clamp(14px,1.15vw,17px); line-height:1.55; color:#d4e5db; margin:0 0 45px;}
+.lf-benefits {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.lf-benefits>div {display:flex;gap:9px;align-items:center;border-radius:8px;min-height:55px;padding:10px;background:rgba(255,255,255,.095);font-size:13px;color:#f7fffc;}
+.lf-benefit-icon {display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:rgba(143,247,198,.19);color:#b2f2d5;font-size:22px;}
+.lf-benefits small {display:block;margin-top:3px;color:#a8c6bb;font-size:11px;}
+.lf-form-area {display:flex;align-items:center;justify-content:center;padding:48px clamp(24px,4.3vw,84px);background:#f1f5f1;}
+.lf-card {width:min(100%,570px);padding:30px 30px 31px;border-radius:13px;background:#fff;box-shadow:0 14px 27px rgba(9,34,24,.12);}
+.lf-card-icon {width:62px;height:62px;display:grid;place-items:center;margin:0 auto 24px;border-radius:50%;background:#e7f2ee;color:#006c4d;}
+.lf-card-icon svg {width:31px;height:31px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;}
+.lf-card h2 {margin:0 0 10px;text-align:center;font-size:clamp(25px,2.1vw,31px);font-weight:750;letter-spacing:-.03em;color:#17201d;}
+.lf-card-intro {max-width:460px;text-align:center;margin:0 auto 32px;color:#49554e;font-size:14px;line-height:1.45;}
+.lf-label-row {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px;font-size:13px;font-weight:700;}
+.lf-label-row span {font-weight:500;color:#43504a;}
+.lf-input-wrap {position:relative;}
+.lf-input-mark {position:absolute;left:18px;top:50%;transform:translateY(-50%);font-weight:700;color:#394943;font-size:22px;}
+.lf-input-wrap input {width:100%;min-height:54px;display:block;padding:12px 15px 12px 46px;border:1px solid #d3ddd8;border-radius:7px;outline:none;color:#20322a;font:inherit;font-size:15px;background:#fff;}
+.lf-input-wrap input::placeholder {color:#9aa6a1;}
+.lf-input-wrap input:focus {border-color:#20835e;box-shadow:0 0 0 3px rgba(13,133,88,.1);}
+.lf-input-wrap input[aria-invalid=true] {border-color:#d33238;}
+.lf-field-error {margin:5px 0 0;font-size:12px;color:#c62b31;}
+.lf-field-error:empty {display:none;}
+.lf-hint {display:flex;align-items:flex-start;gap:7px;margin:14px 0 24px;color:#34453c;font-size:13px;line-height:1.4;}
+.lf-hint span {color:#0e7e56;font-size:16px;line-height:1;}
+.lf-channel {display:grid;grid-template-columns:1fr 1fr;gap:0;padding:4px;margin-bottom:24px;background:#e7ece7;border-radius:9px;}
+.lf-channel button {display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border:0;background:transparent;border-radius:6px;color:#3e4b45;font-size:13px;}
+.lf-channel button.is-selected {color:#00664a;background:#fff;box-shadow:0 1px 3px rgba(21,49,36,.05);font-weight:700;}
+.lf-channel svg {width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.lf-submit {width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:7px;background:#006747;color:#fff;font-weight:750;font-size:14px;box-shadow:0 3px 6px rgba(13,57,36,.1);}
+.lf-submit:hover {background:#05583f;}
+.lf-submit span {font-size:23px;font-weight:400;}
+.lf-form-status {color:#275f4c;font-size:13px;line-height:1.5;margin:9px 0 0;}
+.lf-form-status:empty {display:none;}
+.lf-divider {display:flex;align-items:center;gap:14px;margin:26px 0 21px;color:#78817a;font-size:13px;}
+.lf-divider span {height:1px;background:#e0e5e0;flex:1;}
+.lf-sub-action {text-align:center;margin:0 0 17px;font-size:13px;color:#3e4b43;line-height:1.5;}
+.lf-sub-action a {color:#006747;text-decoration:none;font-weight:650;}
+.lf-sub-action a:hover {text-decoration:underline;}
+.lf-security {display:flex;align-items:center;justify-content:center;gap:6px;max-width:420px;margin:31px auto 0;padding:10px 12px;background:#f0f3f0;border-radius:100px;color:#66736c;text-align:center;font-size:12px;line-height:1.4;}
+.lf-security svg {width:17px;height:17px;fill:none;stroke:#09815a;stroke-width:1.7;flex:0 0 17px;}
+.lf-help-section {display:grid;grid-template-columns:1fr 1fr;gap:23px;padding:30px clamp(24px,4.3vw,84px);background:#e9efeb;}
+.lf-help-card {display:flex;align-items:flex-start;gap:14px;min-height:128px;padding:19px;background:#fff;border-radius:12px;}
+.lf-help-icon {display:grid;place-items:center;flex:0 0 39px;height:39px;border-radius:8px;background:#e8efec;color:#007450;}
+.lf-help-icon svg {width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;}
+.lf-help-card h3 {margin:0 0 4px;font-size:19px;line-height:1.3;font-weight:750;}
+.lf-help-card p {margin:0;font-size:14px;line-height:1.4;color:#46554d;max-width:480px;}
+.lf-footer {padding:30px clamp(24px,1.8vw,50px) 24px;background:#f3f7f4;color:#42524b;}
+.lf-footer-top {display:flex;justify-content:space-between;align-items:center;gap:35px;padding:0 0 24px;border-bottom:1px solid #e0e9e2;}
+.lf-footer-top>div {max-width:460px;}
+.lf-footer-top strong {display:flex;align-items:center;gap:7px;font-size:20px;color:#005e45;}
+.lf-footer-square {width:23px;height:23px;display:inline-grid;place-items:center;border-radius:4px;background:#00714b;color:#fff;font-size:14px;}
+.lf-footer-top p {margin:5px 0 0;line-height:1.42;font-size:14px;}
+.lf-footer-top nav {display:flex;flex-wrap:wrap;gap:14px 25px;}
+.lf-footer-top nav a {color:#31423c;font-size:13px;font-weight:600;text-decoration:none;}
+.lf-footer-top nav a:hover {text-decoration:underline;}
+.lf-footer-bottom {padding-top:18px;font-size:13px;}
+@media(max-width:1050px) {.lf-hero {grid-template-columns:43% 57%;}.lf-image-panel {padding-inline:26px;}.lf-photo-top {align-items:flex-start;flex-direction:column;}.lf-form-area {padding:33px 22px;}.lf-card {padding:27px 24px;}.lf-benefits {grid-template-columns:1fr;gap:6px;}.lf-benefits>div {min-height:38px;}}
+@media(max-width:740px) {.lf-hero {grid-template-columns:1fr;}.lf-image-panel {min-height:480px;padding:30px 22px;}.lf-photo-bottom>p {margin-bottom:18px;}.lf-benefits {grid-template-columns:repeat(3,1fr);}.lf-form-area {padding:30px 20px 40px;}.lf-help-section {grid-template-columns:1fr;gap:14px;padding:24px 20px;}.lf-footer-top {flex-direction:column;align-items:flex-start;}.lf-header {height:66px;}}
+@media(max-width:520px) {.lf-brand img {width:43px;height:48px;}.lf-account-links {gap:7px;}.lf-account-links a {min-height:35px;padding:8px 10px;font-size:11px;}.lf-image-panel {min-height:470px;}.lf-pill {font-size:10px;padding:7px 11px;min-height:32px;}.lf-pill-secondary {max-width:200px;}.lf-photo-bottom h1 {font-size:30px;}.lf-photo-bottom>p {font-size:13px;}.lf-kicker {font-size:10px;}.lf-benefits {gap:5px;}.lf-benefits>div {font-size:10px;gap:4px;padding:7px 5px;}.lf-benefits small {font-size:9px;}.lf-benefit-icon {flex-basis:22px;height:22px;font-size:15px;}.lf-card {padding:27px 18px;}.lf-card-intro {font-size:13px;}.lf-card h2 {font-size:26px;}.lf-help-card h3 {font-size:17px;}.lf-help-card p {font-size:13px;}.lf-footer-top nav {gap:12px 16px;}.lf-footer-top nav a {font-size:12px;}}
+@media(prefers-reduced-motion:reduce) {*,*::before,*::after {scroll-behavior:auto!important;transition:none!important;}}

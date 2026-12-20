@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Capture or upload a selfie during NYSC Connect landlord identity verification.">
+  <title>Take a Selfie | NYSC Connect Landlord</title>
+  <link rel="stylesheet" href="landlord-selfie.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+  <header class="ls-header">
+    <a class="ls-brand" href="landlord.html" aria-label="NYSC Connect Landlord home">
+      <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="42" height="49">
+      <span class="ls-brand-name"><strong>NYSC</strong><small>CONNECT</small></span>
+    </a>
+    <div class="ls-progress" aria-label="Verification step 2 of 2">
+      <span class="ls-step-number">2</span>
+      <strong>Landlord Identity Verification</strong>
+      <span class="ls-separator" aria-hidden="true">•</span>
+      <span>Step 2 of 2 (Biometrics)</span>
+    </div>
+    <nav class="ls-header-actions" aria-label="Selfie screen actions">
+      <button type="button" class="ls-support-link" id="lsHelp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.4a2.7 2.7 0 1 1 4.2 2.3c-1.2.8-1.7 1.3-1.7 2.3"/><path d="M12 17h.01"/></svg> Help &amp; Support</button>
+      <button type="button" class="ls-save-exit" id="lsSaveExit">Exit</button>
+    </nav>
+  </header>
+
+  <main class="ls-main">
+    <div class="ls-toprow">
+      <button type="button" id="lsBack" class="ls-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg> Back to Verification Overview</button>
+      <span class="ls-session-chip">ID: PENDING</span>
+    </div>
+    <h1>Take a Selfie</h1>
+    <p class="ls-lead">Position your face within the frame and follow the instructions below to verify your landlord identity.</p>
+
+    <div class="ls-layout">
+      <div class="ls-left">
+        <section class="ls-camera" aria-label="Selfie camera preview">
+          <div class="ls-camera-tools">
+            <button type="button" id="lsTorch" class="ls-camera-tool" aria-label="Toggle camera torch" title="Toggle camera torch">
+              <svg viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="1.4" aria-hidden="true"><path d="m13 2-8 11h6l-1 9 9-12h-6z"/></svg>
+            </button>
+            <div class="ls-live" id="lsLiveBadge"><span class="ls-live-dot" aria-hidden="true"></span><span id="lsLiveText">CAMERA OFF</span></div>
+            <button type="button" id="lsFlip" class="ls-camera-tool" aria-label="Switch front or rear camera" title="Switch camera">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-5l2 2V3M20 13a8 8 0 0 1-14 5l-2-2v5"/><path d="M20 3v5h-5M4 21v-5h5"/></svg>
+            </button>
+          </div>
+          <div class="ls-face-guide" id="lsFaceGuide" aria-hidden="true">
+            <svg viewBox="0 0 280 340" fill="none" aria-hidden="true">
+              <ellipse cx="140" cy="123" rx="52" ry="70" stroke="#8190a8" stroke-width="2" opacity=".75"/>
+              <path d="M40 288c3-69 42-110 100-110s97 41 100 110" stroke="#8190a8" stroke-width="2" opacity=".65"/>
+            </svg>
+          </div>
+          <video id="lsVideo" autoplay muted playsinline hidden></video>
+          <img id="lsPreview" alt="Selected selfie preview" hidden>
+          <div class="ls-frame" aria-hidden="true"><i class="ls-tl"></i><i class="ls-tr"></i><i class="ls-bl"></i><i class="ls-br"></i></div>
+          <div class="ls-steady" id="lsSteady"><span aria-hidden="true"></span> Keep steady</div>
+        </section>
+        <div class="ls-controls">
+          <div class="ls-capture-tools">
+            <button type="button" class="ls-upload-control" id="lsUploadBtn">
+              <span class="ls-upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m5 18 5-5 4 4 3-3 2 2"/></svg></span>
+              Upload Photo
+            </button>
+            <button type="button" class="ls-shutter" id="lsShutter" aria-label="Start camera" title="Start camera">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="11" cy="14" r="3.3"/></svg>
+            </button>
+            <button type="button" class="ls-retake" id="lsRetake" hidden>Retake Photo</button>
+          </div>
+          <input type="file" id="lsFile" accept="image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
+          <p class="ls-camera-status" id="lsStatus" role="status" aria-live="polite">Choose the camera button to start, or upload an existing photo.</p>
+          <button type="button" class="ls-continue" id="lsContinue">Capture &amp; Continue <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <aside class="ls-aside" aria-label="Selfie guidance">
+        <section class="ls-info-card ls-guidelines">
+          <h2><span class="ls-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 11l-3 3 3 3M16 11l3 3-3 3M5 14h14"/></svg></span> QUICK GUIDELINES</h2>
+          <ul>
+            <li><span class="ls-check" aria-hidden="true">✓</span> Good natural lighting without harsh glare or dark backlights</li>
+            <li><span class="ls-check" aria-hidden="true">✓</span> Remove sunglasses, face caps, hats, or masks</li>
+            <li><span class="ls-check" aria-hidden="true">✓</span> Keep neutral expression with eyes fully open and visible</li>
+            <li><span class="ls-check" aria-hidden="true">✓</span> Ensure your face is centred inside the dashed oval frame</li>
+          </ul>
+        </section>
+        <section class="ls-info-card ls-privacy">
+          <div class="ls-privacy-heading"><span class="ls-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.1-8 10-4.5-1.9-8-5-8-10V6z"/><path d="m8.5 12 2.5 2.5 5-5"/></svg></span><div><h2>Biometric Encryption Guarantee</h2><p>Your biometric photo is encrypted and strictly used for landlord identity verification. We do not share your private data with third parties.</p><div class="ls-privacy-note"><span aria-hidden="true">●</span> Complies with NDPR &amp; NYSC Verification Standards</div></div></div>
+        </section>
+        <section class="ls-info-card ls-help-note"><span class="ls-mini-help" aria-hidden="true">♧</span><p>Having camera issues? You can <button type="button" id="lsHelpUpload">upload a portrait</button> or contact <button type="button" id="lsHelpSupport">Liaison Support</button>.</p></section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="ls-footer"><span><strong>NYSC Connect Portal</strong><span class="ls-dot">•</span> © 2026 NYSC Connect. All rights reserved.</span><nav><a href="landlord.html">Privacy Policy</a><a href="landlord.html">Terms of Service</a><button type="button" id="lsFooterHelp">Help Center</button></nav></footer>
+
+  <dialog class="ls-dialog" id="lsDialog" aria-labelledby="lsDialogTitle" aria-describedby="lsDialogText">
+    <h2 id="lsDialogTitle">NYSC Connect</h2>
+    <p id="lsDialogText"></p>
+    <div class="ls-dialog-actions"><button type="button" class="ls-dialog-cancel" id="lsDialogCancel" hidden>Cancel</button><button type="button" class="ls-dialog-okay" id="lsDialogOkay">OK</button></div>
+  </dialog>
+  <script src="landlord-selfie.js"></script>
+</body>
+</html>

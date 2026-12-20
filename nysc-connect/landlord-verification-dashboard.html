@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NYSC Connect landlord verification dashboard">
+  <title>Verification Dashboard | NYSC Connect</title>
+  <link rel="stylesheet" href="landlord-verification-dashboard.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+<div class="vd-app">
+  <aside class="vd-sidebar" aria-label="Landlord portal navigation">
+    <a class="vd-logo" href="landlord.html" aria-label="NYSC Connect home">
+      <img src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="NYSC Connect" width="37" height="39">
+      <small>OFFICIAL PARTNER</small>
+    </a>
+    <nav class="vd-nav" aria-label="Landlord portal sections">
+      <a href="landlord-dashboard.html" class="vd-nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard
+      </a>
+      <a href="landlord-listings.html" class="vd-nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-7v-7h-4v7H3z"/><path d="M17 3h4v5"/></svg>My Listings</a>
+      <a href="landlord-messages.html" class="vd-nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m4 6 8 7 8-7"/></svg>Messages</a>
+      <a href="landlord-verification-dashboard.html" aria-current="page" class="vd-nav-item vd-active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.2 8.5-8 11-4.8-2.5-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/></svg>Verification</a>
+      <div class="vd-nav-separator"></div>
+      <a href="landlord-profile-overview.html" class="vd-nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-4.2 3.3-7 8-7s8 2.8 8 7v2"/></svg>Profile</a>
+      <button type="button" class="vd-nav-item" data-vd-unavailable="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="m10 2-.5 2.1-2.3 1-2-.9-2 3.4 1.6 1.6-.2 2.7-1.6 1.6 2 3.4 2-.8 2.3 1 .5 2.1h4l.5-2.1 2.3-1 2 .8 2-3.4-1.6-1.6.2-2.7 1.6-1.6-2-3.4-2 .9-2.3-1L14 2z"/></svg>Settings</button>
+    </nav>
+    <nav class="vd-bottom-links" aria-label="Account links">
+      <a href="landlord-support.html" class="vd-nav-item" id="vdSupport"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.5a2.7 2.7 0 0 1 5.2.9c0 2-2.6 2.3-2.6 4.3M12 18h.01"/></svg>Support</a>
+      <a href="landlord-login.html" class="vd-nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H4v18h8M16 7l5 5-5 5M21 12H9"/></svg>Log Out</a>
+    </nav>
+  </aside>
+  <div class="vd-main">
+    <header class="vd-topbar">
+      <a class="vd-mobile-brand nysc-brand-inline" href="landlord.html"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC Connect</span></a>
+      <div class="vd-top-actions">
+        <button id="vdNotifications" type="button" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 6-2.5 8.5-2.5 8.5h17S18 14 18 8ZM10 21h4"/></svg></button>
+        <button id="vdAccount" class="vd-account" type="button" aria-label="Account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+      </div>
+    </header>
+    <main class="vd-content">
+      <h1>Verification Dashboard</h1>
+      <p class="vd-greeting" id="vdGreeting">Welcome back.</p>
+      <section class="vd-stats" aria-label="Account overview">
+        <div class="vd-stat"><span>Verified Listings</span><strong id="vdListings">0</strong></div>
+        <div class="vd-stat"><span>Messages</span><strong id="vdMessages">0</strong></div>
+        <div class="vd-stat"><span>Verification Progress</span><strong class="vd-green" id="vdProgressStat">0%</strong></div>
+        <div class="vd-stat"><span>Property Views</span><strong id="vdViews">0</strong></div>
+      </section>
+      <div class="vd-content-columns">
+        <div class="vd-left-column">
+          <section class="vd-panel vd-review" aria-labelledby="vdReviewHeading">
+            <span class="vd-status-tag" id="vdStatusTag">PENDING</span>
+            <h2 id="vdReviewHeading">Verification Pending</h2>
+            <p id="vdStatusDescription">Complete your identity verification information to prepare your account for review.</p>
+            <div class="vd-timeline" aria-label="Verification stages">
+              <div class="vd-timeline-line" aria-hidden="true"></div>
+              <div class="vd-stage" id="vdStageSubmitted"><span class="vd-dot vd-dot-first">1</span><strong>Prepared</strong></div>
+              <div class="vd-stage" id="vdStageReview"><span class="vd-dot vd-dot-second">2</span><strong>Under Review</strong></div>
+              <div class="vd-stage" id="vdStageDecision"><span class="vd-dot">3</span><strong>Decision</strong></div>
+            </div>
+          </section>
+          <section class="vd-panel vd-checklist" aria-labelledby="vdChecklistHeading">
+            <h2 id="vdChecklistHeading">Verification Checklist</h2>
+            <div class="vd-checklist-grid">
+              <div class="vd-check"><span class="vd-checkmark" aria-hidden="true">✓</span><strong>Government-issued ID</strong><span class="vd-check-label" id="vdCheckId">PENDING</span></div>
+              <div class="vd-check"><span class="vd-checkmark" aria-hidden="true">✓</span><strong>Property Ownership Proof</strong><span class="vd-check-label" id="vdCheckOwnership">PENDING</span></div>
+              <div class="vd-check"><span class="vd-checkmark" aria-hidden="true">✓</span><strong>Landlord Verification</strong><span class="vd-check-label" id="vdCheckVerification">PENDING</span></div>
+              <div class="vd-check"><span class="vd-checkmark" aria-hidden="true">✓</span><strong>Contact Information</strong><span class="vd-check-label" id="vdCheckContact">PENDING</span></div>
+            </div>
+          </section>
+          <section class="vd-panel vd-assistance"><div><h2>Need assistance?</h2><p>Our support team is available to help you with the process.</p></div><button id="vdContactSupport" type="button">Contact Support</button></section>
+        </div>
+        <aside class="vd-visual" aria-label="Property and verification overview">
+          <div class="vd-photo-wrap"><img src="https://i.postimg.cc/tCZ0BQGL/Property-Collaboration.png" alt="Property agent and corps member reviewing property information" loading="eager"/></div>
+          <div class="vd-visual-bottom">
+            <div class="vd-progress-card"><span class="vd-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.2 8.5-8 11-4.8-2.5-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/></svg></span><div class="vd-progress-details"><div class="vd-progress-header"><strong id="vdProgressCard">0%</strong><span id="vdProgressCaption">PENDING</span></div><div class="vd-meter" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="vdProgressMeter"><span id="vdProgressFill"></span></div></div></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+<dialog class="vd-dialog" id="vdDialog" aria-labelledby="vdDialogTitle" aria-describedby="vdDialogText"><h2 id="vdDialogTitle"></h2><p id="vdDialogText"></p><button type="button" id="vdDialogClose">Close</button></dialog>
+<script src="landlord-verification-ui.js"></script>
+<script src="landlord-verification-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track the status and progress of your NYSC Connect property listing">
+  <title>Property Status | NYSC Connect</title>
+  <link rel="icon" href="https://i.postimg.cc/D0ymNXCG/image.png" type="image/png">
+  <link rel="stylesheet" href="landlord-dashboard.css">
+  <link rel="stylesheet" href="landlord-property-status.css">
+<link rel="stylesheet" href="nysc-brand.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="ll-sprite" aria-hidden="true"><defs>
+  <symbol id="l-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="l-building" viewBox="0 0 24 24"><path d="M3 21V8l8-5 8 5v13M8 21v-7h6v7M19 9l2 1v11H3"/></symbol>
+  <symbol id="l-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6 8 7 8-7"/></symbol>
+  <symbol id="l-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.2 8.5-8 11-4.8-2.5-8-11V5z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="l-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2c0-4 3.3-7 8-7s8 3 8 7v2"/></symbol>
+  <symbol id="l-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.2c.6-3.5 6-3.1 6 .5 0 2-3 2.6-3 4.5M12 18h.01"/></symbol>
+  <symbol id="l-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M10 2h4l.5 2.3 2 .9 2-.9 2 3.6-1.7 1.5v3.1l1.7 1.5-2 3.6-2-.9-2 .9L14 21h-4l-.5-2.4-2-.9-2 .9-2-3.6 1.7-1.5v-3.1L3.5 8.9l2-3.6 2 .9 2-.9z"/></symbol>
+  <symbol id="l-logout" viewBox="0 0 24 24"><path d="M12 3H4v18h8M16 7l5 5-5 5M21 12H9"/></symbol>
+  <symbol id="l-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-2.5 8.5-2.5 8.5h17S18 14 18 8ZM10 21h4"/></symbol>
+  <symbol id="l-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="l-back" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></symbol>
+  <symbol id="l-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="l-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+  <symbol id="l-pin" viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></symbol>
+  <symbol id="l-edit" viewBox="0 0 24 24"><path d="m4 16 11-11 4 4-11 11-5 1zM13 7l4 4"/></symbol>
+  <symbol id="l-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v7M14 11v7"/></symbol>
+  <symbol id="l-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="l-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="l-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 17 6-6 4 4 3-3 5 5"/></symbol>
+  <symbol id="l-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5 10 6.5 10 6.5-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="l-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v5M12 7.5h.01"/></symbol>
+  <symbol id="l-bulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 15.5c0-1.5-4-3.2-4-7.2a7 7 0 0 1 14 0c0 4-4 5.7-4 7.2v1H9v-1Z"/></symbol>
+  <symbol id="l-headset" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H4a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2ZM20 13h-3v6h3a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2ZM17 20c-1 1-3 2-6 2"/></symbol>
+  <symbol id="l-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="l-image-ok" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 17 6-6 4 4 3-3 5 5"/></symbol>
+</defs></svg>
+<div class="ld-app ps-app">
+  <aside class="ld-sidebar ps-sidebar" aria-label="Landlord portal navigation">
+    <a class="ld-brand nysc-brand-inline" href="landlord.html" aria-label="NYSC Connect landlord home"><img class="nysc-brand-symbol" src="https://i.postimg.cc/xdgYkkQT/NYSC-CONNECT-Logo.png" alt="" width="36" height="42"><span class="nysc-brand-wordmark">NYSC<br>Connect</span></a>
+    <nav class="ld-side-nav" aria-label="Landlord sections">
+      <a class="ld-nav-link" href="landlord-dashboard.html"><svg aria-hidden="true"><use href="#l-grid"/></svg>Dashboard</a>
+      <a class="ld-nav-link is-active" href="landlord-listings.html" aria-current="page"><svg aria-hidden="true"><use href="#l-building"/></svg>My Listings</a>
+      <a class="ld-nav-link" href="landlord-messages.html"><svg aria-hidden="true"><use href="#l-mail"/></svg>Messages</a>
+      <a class="ld-nav-link" href="landlord-verification-dashboard.html"><svg aria-hidden="true"><use href="#l-shield"/></svg>Verification</a>
+      <a class="ld-nav-link" href="landlord-profile-overview.html"><svg aria-hidden="true"><use href="#l-user"/></svg>Profile</a>
+      <button class="ld-nav-link" type="button" data-ps-info="settings"><svg aria-hidden="true"><use href="#l-settings"/></svg>Settings</button>
+      <a class="ld-nav-link" href="landlord-support.html"><svg aria-hidden="true"><use href="#l-help"/></svg>Support</a>
+    </nav>
+    <a class="ld-nav-link ld-logout" href="landlord-login.html"><svg aria-hidden="true"><use href="#l-logout"/></svg>Logout</a>
+  </aside>
+  <div class="ld-main ps-main">
+    <header class="ps-topbar">
+      <nav class="ps-breadcrumb" aria-label="Breadcrumb"><a href="landlord-dashboard.html">Dashboard</a><span>›</span><a href="landlord-listings.html">My Listings</a><span>›</span><b>Property Status</b></nav>
+      <div class="ps-top-actions">
+        <button id="psBell" type="button" class="ps-bell" aria-label="Notifications"><svg aria-hidden="true"><use href="#l-bell"/></svg></button>
+        <span class="ps-user"><b id="psName">David</b><small class="ps-verified-status is-pending" data-landlord-verification><span class="ps-verified-icon" data-verification-icon aria-hidden="true" hidden><svg><use href="#l-check"/></svg></span><span data-verification-label>Pending verification</span></small></span>
+        <span class="ps-avatar" aria-hidden="true"><svg><use href="#l-user"/></svg></span>
+      </div>
+    </header>
+    <main class="ps-content">
+      <div class="ps-titlebar"><div><h1>Property Status</h1><p>Track the verification progress and publication status of your property listing.</p></div><a href="landlord-listings.html" class="ps-button ps-button-outline"><svg aria-hidden="true"><use href="#l-back"/></svg> Back to My Listings</a></div>
+      <div id="psMissing" class="ps-missing" role="status"><h2>Choose a property to view its status</h2><p>Open My Listings and select View Status on a property to see its progress. If you have not created a property yet, use Add New Property.</p><a class="ps-button ps-button-primary" href="landlord-listings.html">Open My Listings</a></div>
+      <div id="psProperty" hidden>
+        <section class="ps-summary ps-panel" aria-label="Selected property">
+          <div id="psPhotoFrame" class="ps-photo-frame"><svg aria-hidden="true"><use href="#l-image"/></svg><img id="psPhoto" alt="Property cover photograph" hidden></div>
+          <div class="ps-summary-content"><div class="ps-summary-upper"><div class="ps-summary-copy"><h2 id="psTitle">Property title</h2><p class="ps-location"><svg aria-hidden="true"><use href="#l-pin"/></svg><span id="psLocation">Location</span></p></div><span id="psStatusBadge" class="ps-status-pill" aria-live="polite">Status</span></div><div class="ps-price" id="psPrice">Price not set</div></div>
+        </section>
+        <section class="ps-steps ps-panel" aria-label="Property verification timeline">
+          <ol class="ps-track"><li id="psStepSubmitted" class="ps-step"><span class="ps-step-marker"><svg aria-hidden="true"><use href="#l-check"/></svg></span><b>Property Submitted</b></li><li id="psStepReview" class="ps-step"><span class="ps-step-marker"><svg aria-hidden="true"><use href="#l-eye"/></svg></span><b>Under Review</b></li><li id="psStepPublished" class="ps-step"><span class="ps-step-marker"><svg aria-hidden="true"><use href="#l-check"/></svg></span><b>Approved &amp; Published</b></li></ol>
+        </section>
+        <div class="ps-two-column">
+          <div class="ps-left-column">
+            <section class="ps-performance ps-panel" aria-labelledby="psPerformanceTitle"><h2 id="psPerformanceTitle">Performance Overview</h2><div class="ps-metrics"><div class="ps-metric"><svg aria-hidden="true"><use href="#l-check"/></svg><span><b id="psViews">0</b> Views</span></div><div class="ps-metric"><svg aria-hidden="true"><use href="#l-check"/></svg><span><b id="psSaves">0</b> Saves</span></div><div class="ps-metric"><svg aria-hidden="true"><use href="#l-check"/></svg><span id="psPhotos">0 Property Photos</span></div><div class="ps-metric"><svg aria-hidden="true"><use href="#l-check"/></svg><span><b id="psInquiries">0</b> Inquiries</span></div></div></section>
+            <section class="ps-process-info"><div class="ps-process-icon"><svg aria-hidden="true"><use href="#l-info"/></svg></div><div><h2>Verification Process Information</h2><p id="psVerificationInfo">All properties listed on the NYSC Landlord connect undergo a rigorous 48-hour manual inspection process. This ensures that the housing provided to National Youth Service Corps members meets our safety and quality standards. You will receive an email notification once the status is updated.</p></div></section>
+          </div>
+          <div class="ps-right-column">
+            <section class="ps-integrity ps-panel"><h2>Listing Integrity</h2><strong id="psIntegrityScore">0%</strong><small id="psIntegrityLabel">Pending verification</small><p id="psIntegrityNote">Your listing information is mostly complete. Verification is pending.</p></section>
+            <section class="ps-current ps-panel"><h2>CURRENT STAGE</h2><strong id="psCurrentStage">Awaiting final approval</strong><p id="psStageMessage">Our team is currently reviewing your property photos and ownership documents.</p><button id="psSupport" type="button" class="ps-button ps-button-support"><svg aria-hidden="true"><use href="#l-headset"/></svg>Contact Support</button></section>
+            <section class="ps-tip"><h2><svg aria-hidden="true"><use href="#l-bulb"/></svg>Pro Tip</h2><p>Verified listings receive 4x more views and are 2.5x more likely to be selected by corps members during the call-up season.</p><div class="ps-tip-extra"><small>Standard Review Time</small><strong>24-48 Hours</strong></div></section>
+          </div>
+        </div>
+        <footer class="ps-footer"><a href="landlord-listings.html" class="ps-button ps-button-outline ps-footer-back">Back to My Listings</a><a id="psEdit" href="landlord-manage-listing.html" class="ps-button ps-button-primary"><svg aria-hidden="true"><use href="#l-edit"/></svg>Edit Property</a></footer>
+      </div>
+    </main>
+  </div>
+</div>
+<dialog id="psDialog" class="ps-dialog" aria-labelledby="psDialogTitle"><h2 id="psDialogTitle">Information</h2><p id="psDialogText"></p><button id="psDialogClose" type="button" class="ps-button ps-button-primary">Close</button></dialog>
+<script src="landlord-verification-ui.js"></script>
+<script src="landlord-property-status.js"></script>
+</body>
+</html>
